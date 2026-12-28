@@ -1,5 +1,5 @@
-const CACHE_NAME = 'yks-asistan-v1';
-const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
+const CACHE_NAME = 'yks-asistan-v3';
+const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './bg.jpg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -15,20 +15,18 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Network-first: çevrimiçiyken her zaman en güncel siteyi yükle, çevrimdışıysa önbellekten aç
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const fetchPromise = fetch(event.request)
-        .then((response) => {
-          if (response && response.status === 200 && response.type === 'basic') {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached);
-      return cached || fetchPromise;
-    })
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.status === 200 && response.type === 'basic') {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
