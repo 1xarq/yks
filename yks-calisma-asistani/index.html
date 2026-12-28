@@ -7,25 +7,25 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="YKS Asistan" />
-  <link rel="manifest" href="./manifest.json?v=10" />
-  <link rel="icon" href="./logo-icon.png?v=10" type="image/png" />
-  <link rel="apple-touch-icon" href="./logo-icon.png?v=10" />
+  <link rel="manifest" href="./manifest.json?v=11" />
+  <link rel="icon" href="./logo-icon.png?v=11" type="image/png" />
+  <link rel="apple-touch-icon" href="./logo-icon.png?v=11" />
   <title>YKS Sayısal Çalışma Asistanı</title>
   <style>
     :root {
-      --bg: #050507;
-      --surface: #0e1015;
-      --surface-solid: #0e1015;
-      --surface-2: #161922;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(239, 68, 68, 0.45);
-      --text: #f4f4f6;
-      --muted: #989ca8;
-      --primary: #f4f4f6;
-      --primary-2: #d4d4dc;
-      --primary-glow: rgba(255, 255, 255, 0.16);
-      --primary-soft: rgba(255, 255, 255, 0.09);
-      --primary-fg: #09090b;
+      --bg: #0b0d11;
+      --surface: rgba(13, 15, 20, 0.72);
+      --surface-solid: #11141b;
+      --surface-2: rgba(24, 27, 34, 0.68);
+      --border: rgba(226, 232, 240, 0.14);
+      --border-strong: rgba(235, 224, 202, 0.42);
+      --text: #f3f4f6;
+      --muted: #a1a8b5;
+      --primary: #e7dfd0;
+      --primary-2: #cbd5e1;
+      --primary-glow: rgba(231, 223, 208, 0.28);
+      --primary-soft: rgba(231, 223, 208, 0.14);
+      --primary-fg: #0b0d11;
       --spotify: #1db954;
       --spotify-soft: rgba(29, 185, 84, 0.16);
       --success: #4ade80;
@@ -79,52 +79,44 @@
 
     button, input, select, textarea { font: inherit; color: inherit; }
 
-    /* Temiz Mat Obsidyen Arka Plan + İnce Derinlik Işığı */
+    /* Kış Gecesi + Gökyüzüne Gömülü Atatürk İmzası Arka Plan */
     .bg-stage {
       position: fixed;
       inset: 0;
       z-index: 0;
       overflow: hidden;
       pointer-events: none;
+      background: #0b0d11;
+    }
+    .bg-photo {
+      position: absolute;
+      inset: -16px;
+      background-image: url('./bg.jpg?v=11');
+      background-size: cover;
+      background-position: center 45%;
+      transform: scale(1.02);
+      animation: slowZoom 34s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    @media (min-aspect-ratio: 6/5), (min-width: 769px) {
+      .bg-photo {
+        background-image: url('./bg-desktop.jpg?v=11');
+        background-position: center center;
+      }
+    }
+    .bg-scrim {
+      position: absolute;
+      inset: 0;
       background:
-        radial-gradient(ellipse 65% 40% at 50% -5%, rgba(220, 38, 38, 0.11), transparent 65%),
-        radial-gradient(ellipse 50% 45% at 88% 18%, rgba(29, 185, 84, 0.06), transparent 60%),
-        radial-gradient(ellipse 55% 45% at 12% 85%, rgba(255, 255, 255, 0.04), transparent 60%),
-        #050507;
+        radial-gradient(circle at 50% 24%, rgba(11, 13, 17, 0.16), rgba(8, 10, 14, 0.7) 88%),
+        linear-gradient(180deg, rgba(8, 10, 14, 0.42) 0%, rgba(8, 10, 14, 0.36) 45%, rgba(8, 10, 14, 0.74) 100%);
     }
-    .bg-photo, .bg-scrim { display: none; }
-    html[data-theme="light"] .bg-stage {
-      background:
-        radial-gradient(ellipse 65% 40% at 50% -5%, rgba(220, 38, 38, 0.06), transparent 65%),
-        #f1f3f7;
+    html[data-theme="light"] .bg-scrim {
+      background: linear-gradient(180deg, rgba(241, 245, 249, 0.76) 0%, rgba(241, 245, 249, 0.7) 50%, rgba(226, 232, 240, 0.84) 100%);
     }
-
-    /* Atatürk Sözü + Kırmızı İmza Temiz Vitrin Şeridi */
-    .hero-quote {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 20px;
-      margin-bottom: 16px;
-      border-radius: var(--radius);
-      background:
-        radial-gradient(ellipse 55% 85% at 50% 55%, rgba(220, 38, 38, 0.08), transparent 72%),
-        #000000;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 28px rgba(0, 0, 0, 0.45);
-      overflow: hidden;
-    }
-    .hero-quote img {
-      width: 100%;
-      max-width: 470px;
-      max-height: 155px;
-      object-fit: contain;
-      display: block;
-    }
-    @media (max-width: 640px) {
-      .hero-quote { padding: 10px 12px; margin-bottom: 12px; }
-      .hero-quote img { max-height: 120px; }
+    @keyframes slowZoom {
+      0% { transform: scale(1.01) translateY(0px); }
+      100% { transform: scale(1.06) translateY(-8px); }
     }
     #bg-canvas, #confetti-canvas {
       position: fixed;
@@ -160,19 +152,18 @@
       padding: 16px 24px 56px;
     }
 
-    /* Sleek Solid-Feel Obsidian Cards */
+    /* Buzlu Cam Kartlar */
     .glass {
       background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 30px rgba(0, 0, 0, 0.42);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    html[data-theme="light"] .glass {
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
     .card { padding: 18px; }
-    .card:hover { border-color: rgba(255, 255, 255, 0.18); }
+    .card:hover { border-color: rgba(231, 223, 208, 0.28); }
 
     /* Header */
     .topbar {
@@ -371,7 +362,7 @@
     .center-col { min-width: 0; }
     @media (max-width: 1220px) {
       .grid-3 { grid-template-columns: 1.05fr 1fr; }
-      .left-col { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .left-col { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 900px) {
       .grid-3 { grid-template-columns: 1fr; }
@@ -705,14 +696,14 @@
     .sp-steps-box li { margin-bottom: 4px; }
     .sp-steps-box a { color: var(--spotify); font-weight: 600; }
 
-    /* FULLSCREEN FOCUS OVERLAY (Temiz OLED Siyah + Alt Atatürk İmzası) */
+    /* FULLSCREEN FOCUS OVERLAY */
     .focus-overlay {
       position: fixed;
       inset: 0;
       z-index: 1500;
       background:
-        radial-gradient(ellipse 60% 45% at 50% 45%, rgba(220, 38, 38, 0.08), transparent 65%),
-        #000000;
+        linear-gradient(180deg, rgba(6, 8, 12, 0.48) 0%, rgba(6, 8, 12, 0.46) 50%, rgba(6, 8, 12, 0.8) 100%),
+        url('./bg.jpg?v=11') center 45% / cover no-repeat;
       color: #f8fafc;
       display: flex;
       flex-direction: column;
@@ -722,19 +713,12 @@
       animation: fadeUp 0.28s ease both;
       overflow-y: auto;
     }
-    .focus-quote-footer {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .focus-quote-footer img {
-      max-width: min(360px, 86vw);
-      max-height: 115px;
-      object-fit: contain;
-      opacity: 0.92;
-      display: block;
+    @media (min-aspect-ratio: 6/5), (min-width: 769px) {
+      .focus-overlay {
+        background:
+          linear-gradient(180deg, rgba(6, 8, 12, 0.44) 0%, rgba(6, 8, 12, 0.44) 50%, rgba(6, 8, 12, 0.78) 100%),
+          url('./bg-desktop.jpg?v=11') center center / cover no-repeat;
+      }
     }
     .focus-top {
       width: 100%;
@@ -899,7 +883,7 @@
     <!-- Üst Başlık -->
     <header class="topbar anim-in">
       <div class="brand">
-        <div class="brand-icon"><img src="./logo.png?v=10" alt="Logo" /></div>
+        <div class="brand-icon"><img src="./logo.png?v=11" alt="Logo" /></div>
         <div>
           <h1>YKS Sayısal Çalışma Asistanı</h1>
           <small>Animasyonlu Odak Modu · Spotify · Program · Konu Takibi</small>
@@ -911,11 +895,6 @@
         <button id="theme-toggle" class="btn btn-secondary btn-sm" type="button">☀️ Açık</button>
       </div>
     </header>
-
-    <!-- Atatürk Sözü & İmza Vitrin Alanı (Çakışmasız, Net Siyah Zemin) -->
-    <section class="hero-quote anim-in" aria-label="Atatürk'ün Gençliğe Hitabesi">
-      <img src="./ataturk-soz.png?v=10" alt="Ey Türk gençliği! Birinci vazifen; Türk istiklalini, Türk Cumhuriyetini, ilelebet muhafaza ve müdafaa etmektir. — Gazi M. Kemal" />
-    </section>
 
     <!-- Özet Kartlar -->
     <section class="kpi-grid anim-in">
@@ -1000,15 +979,6 @@
               <button type="button" id="btn-goto-schedule" class="btn btn-ghost btn-xs">Tümü →</button>
             </div>
             <div id="mini-schedule-list" class="list" style="gap: 6px;"></div>
-          </section>
-
-          <!-- Hızlı Not Defteri -->
-          <section class="glass card">
-            <div class="card-header" style="margin-bottom: 8px;">
-              <h2 class="card-title">📝 Hızlı Notlarım</h2>
-              <span id="notes-saved-hint" style="font-size: 11px; color: var(--muted);">Otomatik kayıt</span>
-            </div>
-            <textarea id="quick-notes-input" class="scratchpad" placeholder="Önemli formüller, yanlış yaptığın noktalar veya kendine notlar yaz..."></textarea>
           </section>
         </div>
 
@@ -1443,11 +1413,8 @@
       </div>
     </div>
 
-    <div class="focus-quote-footer">
-      <img src="./ataturk-soz.png?v=10" alt="Ey Türk gençliği! — Gazi M. Kemal" />
-      <div style="font-size: 11px; color: rgba(226, 232, 240, 0.55); text-align: center;">
-        Space: Başlat / Duraklat · Esc: Tam ekrandan çık
-      </div>
+    <div style="font-size: 12px; color: rgba(226, 232, 240, 0.72); text-align: center;">
+      Space: Başlat / Duraklat · Esc: Tam ekrandan çık
     </div>
   </div>
 
@@ -2780,11 +2747,9 @@
         showToast('CSV indirildi');
       });
 
-      // ==================== SOL SÜTUN WIDGETLARI (HEDEFLER, MİNİ PROGRAM, NOTLAR) ====================
+      // ==================== SOL SÜTUN WIDGETLARI (HEDEFLER & MİNİ PROGRAM) ====================
       const inputGoalMin = document.getElementById('input-goal-min');
       const inputGoalQ = document.getElementById('input-goal-q');
-      const quickNotesEl = document.getElementById('quick-notes-input');
-      const notesSavedHint = document.getElementById('notes-saved-hint');
 
       inputGoalMin.addEventListener('change', () => {
         state.dailyGoalMin = Math.max(30, Math.min(960, parseInt(inputGoalMin.value, 10) || 360));
@@ -2808,18 +2773,6 @@
       document.getElementById('btn-quick-q10').addEventListener('click', () => addQuickQuestions(10));
       document.getElementById('btn-quick-q20').addEventListener('click', () => addQuickQuestions(20));
       document.getElementById('btn-goto-schedule').addEventListener('click', () => switchTab('schedule'));
-
-      quickNotesEl.value = state.quickNotes || '';
-      let noteDebounce = null;
-      quickNotesEl.addEventListener('input', () => {
-        state.quickNotes = quickNotesEl.value;
-        notesSavedHint.textContent = 'Kaydediliyor...';
-        clearTimeout(noteDebounce);
-        noteDebounce = setTimeout(() => {
-          saveState();
-          notesSavedHint.textContent = 'Kaydedildi ✓';
-        }, 400);
-      });
 
       function renderMiniSchedule() {
         const box = document.getElementById('mini-schedule-list');
@@ -2901,7 +2854,7 @@
 
       // Service Worker (eski önbellekleri temizleyip en güncel sürümü yükler)
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js?v=10').then((reg) => { reg.update(); }).catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=11').then((reg) => { reg.update(); }).catch(() => {});
       }
 
       // Init
