@@ -894,13 +894,13 @@
               </div>
               <div class="row" style="gap: 6px;">
                 <button id="btn-ambient-toggle" type="button" class="chip" title="İnternetsiz odak yağmur/kahverengi gürültü sesi">🌧️ Odak Sesi</button>
-                <button id="btn-sp-mode-embed" type="button" class="chip active">Çalma Listesi</button>
-                <button id="btn-sp-mode-api" type="button" class="chip">👤 Hesabım (Giriş)</button>
+                <button id="btn-sp-mode-api" type="button" class="chip active">🎧 Cihaz Kontrolü</button>
+                <button id="btn-sp-mode-embed" type="button" class="chip">Çalma Listesi</button>
               </div>
             </div>
 
             <!-- Mod A: Anında Çalışan Spotify Embed -->
-            <div id="sp-embed-panel">
+            <div id="sp-embed-panel" class="hidden">
               <div class="row" style="margin-bottom: 8px;">
                 <button type="button" class="chip sp-preset" data-url="https://open.spotify.com/playlist/37i9dQZF1DX8NTLI2TtZa6">🎧 Intense Studying</button>
                 <button type="button" class="chip sp-preset" data-url="https://open.spotify.com/playlist/37i9dQZF1DWWQRwui0ExPn">☕ Lo-Fi Beats</button>
@@ -922,8 +922,8 @@
               </div>
             </div>
 
-            <!-- Mod B: Kendi Spotify Hesabınla Giriş (Profil + Kendi Listelerin + Şarkı Ara + Canlı Kontrol) -->
-            <div id="sp-api-panel" class="hidden">
+            <!-- Mod B: Kendi Spotify Hesabınla Giriş (O An Cihazda Çalan Müziği Yönet) -->
+            <div id="sp-api-panel">
               <div id="sp-api-disconnected">
                 <div class="sp-steps-box">
                   <strong style="color: var(--text);">Kendi Spotify Hesabını Bağla (Ücretsiz, 1 Dakika)</strong>
@@ -959,6 +959,13 @@
                   </div>
                 </div>
 
+                <!-- Aktif Cihaz Seçici (Telefon / PC) -->
+                <div class="row" style="gap: 6px;">
+                  <select id="sp-device-select" class="select" style="flex: 1; font-size: 12px; padding: 6px 9px;" aria-label="Spotify cihazı">
+                    <option value="">🎧 Aktif cihaz aranıyor...</option>
+                  </select>
+                </div>
+
                 <!-- Şu An Çalan + Kontroller -->
                 <div class="sp-now-playing" style="margin-top: 0; flex-direction: column; align-items: stretch; gap: 8px;">
                   <div class="row-between" style="flex-wrap: nowrap; gap: 10px;">
@@ -969,18 +976,19 @@
                           <div id="sp-eq" class="eq-bars paused"><span></span><span></span><span></span></div>
                           <div id="sp-track-name" class="sp-track-name">Spotify'da bir şarkı başlat</div>
                         </div>
-                        <div id="sp-track-artist" class="sp-track-artist">Bağlı · Canlı kontrol hazır</div>
+                        <div id="sp-track-artist" class="sp-track-artist">Bağlı · Cihaz kontrolü hazır</div>
                       </div>
                     </div>
-                    <div class="row" style="gap: 5px; flex-wrap: nowrap;">
+                    <div class="row" style="gap: 4px; flex-wrap: nowrap;">
                       <button id="btn-sp-shuffle" class="sp-ctrl-btn" type="button" title="Karıştır">🔀</button>
                       <button id="btn-sp-prev" class="sp-ctrl-btn" type="button" title="Önceki şarkı">⏮</button>
                       <button id="btn-sp-playpause" class="sp-ctrl-btn play" type="button" title="Oynat / Duraklat">⏯</button>
                       <button id="btn-sp-next" class="sp-ctrl-btn" type="button" title="Sonraki şarkı">⏭</button>
+                      <button id="btn-sp-repeat" class="sp-ctrl-btn" type="button" title="Tekrarla">🔁</button>
                     </div>
                   </div>
                   <div>
-                    <div class="sp-prog-track"><div id="sp-prog-fill" class="sp-prog-fill" style="width: 0%;"></div></div>
+                    <div id="sp-prog-track" class="sp-prog-track" style="cursor: pointer; height: 7px;" title="Şarkıda ileri/geri sarmak için tıkla"><div id="sp-prog-fill" class="sp-prog-fill" style="width: 0%;"></div></div>
                     <div class="row-between" style="font-size: 11px; color: var(--muted); margin-top: 4px;">
                       <span id="sp-time-cur" style="font-family: monospace;">0:00</span>
                       <label class="row" style="gap: 5px; font-size: 11px;">
@@ -1986,7 +1994,36 @@
 
       let spPlayingState = false;
       let spShuffleState = false;
+      let spRepeatState = 'off';
+      let spTrackDurationMs = 0;
+      let spTrackProgressMs = 0;
       let spPollTimer = null;
+      let spTickTimer = null;
+
+      async function loadSpotifyDevices() {
+        const res = await spApiFetch('/me/player/devices');
+        const sel = document.getElementById('sp-device-select');
+        const list = res && Array.isArray(res.devices) ? res.devices : [];
+        if (!list.length) {
+          sel.innerHTML = `<option value="">📱 Aktif cihaz yok — Spotify uygulamasını aç</option>`;
+          return;
+        }
+        sel.innerHTML = list.map((d) => {
+          const ico = d.type === 'Smartphone' ? '📱' : (d.type === 'Computer' ? '💻' : '🔊');
+          return `<option value="${esc(d.id)}" ${d.is_active ? 'selected' : ''}>${ico} ${esc(d.name)}${d.is_active ? ' (Aktif)' : ''}</option>`;
+        }).join('');
+      }
+
+      document.getElementById('sp-device-select').addEventListener('change', async (e) => {
+        const devId = e.target.value;
+        if (!devId) return;
+        const res = await spApiFetch('/me/player', 'PUT', { device_ids: [devId], play: true });
+        if (res && res.error === 403) showToast('Cihaz değiştirme Spotify Premium gerektirir');
+        else {
+          showToast('Cihaz değiştirildi 🎧');
+          setTimeout(() => { loadSpotifyDevices(); pollSpotifyNowPlaying(); }, 450);
+        }
+      });
 
       function fmtMsMinSec(ms) {
         const s = Math.max(0, Math.floor((ms || 0) / 1000));
@@ -2070,6 +2107,7 @@
         }
         spPlayingState = Boolean(data.is_playing);
         spShuffleState = Boolean(data.shuffle_state);
+        spRepeatState = data.repeat_state || 'off';
         const name = data.item.name || 'Bilinmeyen Şarkı';
         const artist = (data.item.artists || []).map((a) => a.name).join(', ');
         const img = (data.item.album && data.item.album.images && data.item.album.images[0] && data.item.album.images[0].url) || './icon.svg';
@@ -2083,16 +2121,36 @@
         document.getElementById('btn-sp-playpause').textContent = spPlayingState ? '⏸' : '▶';
         document.getElementById('focus-sp-play').textContent = spPlayingState ? '⏸' : '▶';
         document.getElementById('btn-sp-shuffle').style.borderColor = spShuffleState ? 'var(--spotify)' : 'var(--border)';
+        const repBtn = document.getElementById('btn-sp-repeat');
+        repBtn.textContent = spRepeatState === 'track' ? '🔂' : '🔁';
+        repBtn.style.borderColor = spRepeatState !== 'off' ? 'var(--spotify)' : 'var(--border)';
 
-        const dur = data.item.duration_ms || 1;
-        const prog = data.progress_ms || 0;
-        document.getElementById('sp-prog-fill').style.width = `${Math.min(100, Math.round((prog / dur) * 100))}%`;
-        document.getElementById('sp-time-cur').textContent = fmtMsMinSec(prog);
-        document.getElementById('sp-time-tot').textContent = fmtMsMinSec(dur);
+        spTrackDurationMs = data.item.duration_ms || 1;
+        spTrackProgressMs = data.progress_ms || 0;
+        renderSpProgress();
         if (data.device && typeof data.device.volume_percent === 'number') {
           document.getElementById('sp-volume').value = String(data.device.volume_percent);
         }
       }
+
+      function renderSpProgress() {
+        const dur = spTrackDurationMs || 1;
+        const prog = Math.min(dur, spTrackProgressMs || 0);
+        document.getElementById('sp-prog-fill').style.width = `${Math.min(100, (prog / dur) * 100)}%`;
+        document.getElementById('sp-time-cur').textContent = fmtMsMinSec(prog);
+        document.getElementById('sp-time-tot').textContent = fmtMsMinSec(dur);
+      }
+
+      document.getElementById('sp-prog-track').addEventListener('click', async (e) => {
+        if (!spTrackDurationMs) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const targetMs = Math.floor(spTrackDurationMs * ratio);
+        spTrackProgressMs = targetMs;
+        renderSpProgress();
+        const res = await spApiFetch(`/me/player/seek?position_ms=${targetMs}`, 'PUT');
+        if (res && res.error === 403) showToast('İleri/geri sarma Spotify Premium gerektirir');
+      });
 
       async function spCommand(action) {
         let res = null;
@@ -2100,6 +2158,10 @@
         else if (action === 'next') res = await spApiFetch('/me/player/next', 'POST');
         else if (action === 'toggle') res = await spApiFetch(spPlayingState ? '/me/player/pause' : '/me/player/play', 'PUT');
         else if (action === 'shuffle') res = await spApiFetch(`/me/player/shuffle?state=${!spShuffleState}`, 'PUT');
+        else if (action === 'repeat') {
+          const nextRep = spRepeatState === 'off' ? 'context' : (spRepeatState === 'context' ? 'track' : 'off');
+          res = await spApiFetch(`/me/player/repeat?state=${nextRep}`, 'PUT');
+        }
         if (res && res.error === 404) showToast("Önce telefon/PC'de Spotify uygulamasını açıp bir şarkı başlat");
         else if (res && res.error === 403) showToast('Uzaktan oynatma kontrolü Spotify Premium gerektirir');
         setTimeout(pollSpotifyNowPlaying, 350);
@@ -2109,6 +2171,7 @@
       ['btn-sp-playpause', 'focus-sp-play'].forEach((id) => document.getElementById(id).addEventListener('click', () => spCommand('toggle')));
       ['btn-sp-next', 'focus-sp-next'].forEach((id) => document.getElementById(id).addEventListener('click', () => spCommand('next')));
       document.getElementById('btn-sp-shuffle').addEventListener('click', () => spCommand('shuffle'));
+      document.getElementById('btn-sp-repeat').addEventListener('click', () => spCommand('repeat'));
       document.getElementById('sp-volume').addEventListener('change', (e) => {
         spApiFetch(`/me/player/volume?volume_percent=${e.target.value}`, 'PUT');
       });
@@ -2151,6 +2214,7 @@
 
       document.getElementById('btn-sp-refresh').addEventListener('click', () => {
         loadSpotifyProfileAndPlaylists();
+        loadSpotifyDevices();
         pollSpotifyNowPlaying();
       });
       document.getElementById('btn-sp-disconnect').addEventListener('click', () => {
@@ -2167,11 +2231,19 @@
         document.getElementById('focus-sp-live').classList.toggle('hidden', !connected);
         document.getElementById('focus-sp-embed-wrap').classList.toggle('hidden', connected);
         clearInterval(spPollTimer);
+        clearInterval(spTickTimer);
         if (connected) {
           btnSpModeApi.click();
           loadSpotifyProfileAndPlaylists();
+          loadSpotifyDevices();
           pollSpotifyNowPlaying();
-          spPollTimer = setInterval(pollSpotifyNowPlaying, 5000);
+          spPollTimer = setInterval(pollSpotifyNowPlaying, 4000);
+          spTickTimer = setInterval(() => {
+            if (spPlayingState && spTrackDurationMs > 0) {
+              spTrackProgressMs = Math.min(spTrackDurationMs, spTrackProgressMs + 1000);
+              renderSpProgress();
+            }
+          }, 1000);
         }
       }
 
