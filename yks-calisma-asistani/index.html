@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="YKS Asistan" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="icon" href="./logo-icon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./logo-icon.png" />
   <title>YKS Sayısal Çalışma Asistanı</title>
   <style>
     :root {
@@ -174,17 +174,45 @@
     }
     .brand { display: flex; align-items: center; gap: 11px; }
     .brand-icon {
-      width: 42px; height: 42px;
+      width: 48px; height: 48px;
       border-radius: 13px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #fff;
+      background: #0b0d11;
+      border: 1px solid var(--border-strong);
       display: grid;
       place-items: center;
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: -0.02em;
-      box-shadow: 0 6px 20px var(--primary-glow);
+      padding: 5px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
       flex-shrink: 0;
+      overflow: hidden;
+    }
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    html[data-theme="light"] .brand-icon {
+      background: #f8fafc;
+    }
+    html[data-theme="light"] .brand-icon img {
+      filter: invert(1);
+    }
+    .ataturk-banner {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #000000;
+      border: 1px solid rgba(226, 232, 240, 0.16);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .ataturk-banner img {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      display: block;
     }
     .brand h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
     .brand small { color: var(--muted); font-size: 12px; display: block; }
@@ -759,7 +787,7 @@
     <!-- Üst Başlık -->
     <header class="topbar anim-in">
       <div class="brand">
-        <div class="brand-icon">YKS</div>
+        <div class="brand-icon"><img src="./logo.png" alt="Logo" /></div>
         <div>
           <h1>YKS Sayısal Çalışma Asistanı</h1>
           <small>Animasyonlu Odak Modu · Spotify · Program · Konu Takibi</small>
@@ -892,6 +920,11 @@
               <button id="btn-cancel-save" type="button" class="btn btn-ghost btn-sm">Vazgeç</button>
               <button id="btn-confirm-save" type="button" class="btn btn-primary btn-sm">Kaydet 🎉</button>
             </div>
+          </div>
+
+          <!-- Ey Türk Gençliği! Motivasyon Çerçevesi -->
+          <div class="ataturk-banner">
+            <img src="./ataturk-soz.png" alt="Ey Türk gençliği! Birinci vazifen; Türk istiklalini, Türk Cumhuriyetini, ilelebet muhafaza ve müdafaa etmektir. — Gazi M. Kemal" />
           </div>
         </section>
 

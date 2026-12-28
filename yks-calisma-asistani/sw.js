@@ -1,5 +1,15 @@
-const CACHE_NAME = 'yks-asistan-v4';
-const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './bg.jpg', './bg-desktop.jpg'];
+const CACHE_NAME = 'yks-asistan-v5';
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon.svg',
+  './bg.jpg',
+  './bg-desktop.jpg',
+  './logo.png',
+  './logo-icon.png',
+  './ataturk-soz.png'
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
