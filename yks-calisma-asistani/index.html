@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="YKS Asistan" />
-  <link rel="manifest" href="./manifest.json?v=13" />
-  <link rel="icon" href="./logo-icon.png?v=13" type="image/png" />
-  <link rel="apple-touch-icon" href="./logo-icon.png?v=13" />
+  <link rel="manifest" href="./manifest.json?v=14" />
+  <link rel="icon" href="./logo-icon.png?v=14" type="image/png" />
+  <link rel="apple-touch-icon" href="./logo-icon.png?v=14" />
   <title>YKS Sayısal Çalışma Asistanı</title>
   <style>
     :root {
@@ -91,14 +91,14 @@
     .bg-photo {
       position: absolute;
       inset: 0;
-      background-image: url('./bg.jpg?v=13');
+      background-image: url('./bg.jpg?v=14');
       background-size: contain;
       background-repeat: no-repeat;
       background-position: center center;
     }
     @media (min-aspect-ratio: 6/5), (min-width: 769px) {
       .bg-photo {
-        background-image: url('./bg-desktop.jpg?v=13');
+        background-image: url('./bg-desktop.jpg?v=14');
         background-size: contain;
         background-position: center center;
       }
@@ -697,7 +697,7 @@
       z-index: 1500;
       background:
         radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.5)),
-        url('./bg.jpg?v=13') center center / contain no-repeat #000000;
+        url('./bg.jpg?v=14') center center / contain no-repeat #000000;
       color: #f8fafc;
       display: flex;
       flex-direction: column;
@@ -711,7 +711,7 @@
       .focus-overlay {
         background:
           radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.5)),
-          url('./bg-desktop.jpg?v=13') center center / contain no-repeat #000000;
+          url('./bg-desktop.jpg?v=14') center center / contain no-repeat #000000;
       }
     }
     .focus-top {
@@ -876,7 +876,7 @@
     <!-- Üst Başlık -->
     <header class="topbar anim-in">
       <div class="brand">
-        <div class="brand-icon"><img src="./logo.png?v=13" alt="Logo" /></div>
+        <div class="brand-icon"><img src="./logo.png?v=14" alt="Logo" /></div>
         <div>
           <h1>YKS Sayısal Çalışma Asistanı</h1>
           <small>Animasyonlu Odak Modu · Spotify · Program · Konu Takibi</small>
@@ -2801,7 +2801,7 @@
 
       // Service Worker (eski önbellekleri temizleyip en güncel sürümü yükler)
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js?v=13').then((reg) => { reg.update(); }).catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=14').then((reg) => { reg.update(); }).catch(() => {});
       }
 
       // Init
