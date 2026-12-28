@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yks-asistan-v11';
+const CACHE_NAME = 'yks-asistan-v12';
 const ASSETS = [
   './',
   './index.html',
