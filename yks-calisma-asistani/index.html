@@ -7,24 +7,24 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="YKS Asistan" />
-  <link rel="manifest" href="./manifest.json?v=8" />
-  <link rel="icon" href="./logo-icon.png?v=8" type="image/png" />
-  <link rel="apple-touch-icon" href="./logo-icon.png?v=8" />
+  <link rel="manifest" href="./manifest.json?v=10" />
+  <link rel="icon" href="./logo-icon.png?v=10" type="image/png" />
+  <link rel="apple-touch-icon" href="./logo-icon.png?v=10" />
   <title>YKS Sayısal Çalışma Asistanı</title>
   <style>
     :root {
-      --bg: #000000;
-      --surface: rgba(8, 8, 12, 0.42);
-      --surface-solid: #0a0a0e;
-      --surface-2: rgba(16, 16, 22, 0.48);
-      --border: rgba(255, 255, 255, 0.16);
-      --border-strong: rgba(239, 68, 68, 0.55);
-      --text: #f8fafc;
-      --muted: #a1a1aa;
-      --primary: #f4f4f5;
-      --primary-2: #d4d4d8;
-      --primary-glow: rgba(255, 255, 255, 0.22);
-      --primary-soft: rgba(255, 255, 255, 0.12);
+      --bg: #050507;
+      --surface: #0e1015;
+      --surface-solid: #0e1015;
+      --surface-2: #161922;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(239, 68, 68, 0.45);
+      --text: #f4f4f6;
+      --muted: #989ca8;
+      --primary: #f4f4f6;
+      --primary-2: #d4d4dc;
+      --primary-glow: rgba(255, 255, 255, 0.16);
+      --primary-soft: rgba(255, 255, 255, 0.09);
       --primary-fg: #09090b;
       --spotify: #1db954;
       --spotify-soft: rgba(29, 185, 84, 0.16);
@@ -79,41 +79,52 @@
 
     button, input, select, textarea { font: inherit; color: inherit; }
 
-    /* Siyah Arka Plan: Ey Türk Gençliği! + Kırmızı Gazi M. Kemal İmzası */
+    /* Temiz Mat Obsidyen Arka Plan + İnce Derinlik Işığı */
     .bg-stage {
       position: fixed;
       inset: 0;
       z-index: 0;
       overflow: hidden;
       pointer-events: none;
-      background: #000000;
+      background:
+        radial-gradient(ellipse 65% 40% at 50% -5%, rgba(220, 38, 38, 0.11), transparent 65%),
+        radial-gradient(ellipse 50% 45% at 88% 18%, rgba(29, 185, 84, 0.06), transparent 60%),
+        radial-gradient(ellipse 55% 45% at 12% 85%, rgba(255, 255, 255, 0.04), transparent 60%),
+        #050507;
     }
-    .bg-photo {
-      position: absolute;
-      inset: 0;
-      background-image: url('./bg.jpg?v=8');
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center center;
-      opacity: 1;
-      will-change: transform;
+    .bg-photo, .bg-scrim { display: none; }
+    html[data-theme="light"] .bg-stage {
+      background:
+        radial-gradient(ellipse 65% 40% at 50% -5%, rgba(220, 38, 38, 0.06), transparent 65%),
+        #f1f3f7;
     }
-    @media (min-aspect-ratio: 6/5), (min-width: 769px) {
-      .bg-photo {
-        background-image: url('./bg-desktop.jpg?v=8');
-        background-size: contain;
-        background-position: center center;
-      }
+
+    /* Atatürk Sözü + Kırmızı İmza Temiz Vitrin Şeridi */
+    .hero-quote {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px;
+      margin-bottom: 16px;
+      border-radius: var(--radius);
+      background:
+        radial-gradient(ellipse 55% 85% at 50% 55%, rgba(220, 38, 38, 0.08), transparent 72%),
+        #000000;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 28px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
     }
-    .bg-scrim {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.25) 100%);
+    .hero-quote img {
+      width: 100%;
+      max-width: 470px;
+      max-height: 155px;
+      object-fit: contain;
+      display: block;
     }
-    html[data-theme="light"] .bg-stage { background: #f4f4f5; }
-    html[data-theme="light"] .bg-photo { filter: invert(1); opacity: 0.25; }
-    html[data-theme="light"] .bg-scrim {
-      background: linear-gradient(180deg, rgba(244, 244, 245, 0.55) 0%, rgba(244, 244, 245, 0.72) 100%);
+    @media (max-width: 640px) {
+      .hero-quote { padding: 10px 12px; margin-bottom: 12px; }
+      .hero-quote img { max-height: 120px; }
     }
     #bg-canvas, #confetti-canvas {
       position: fixed;
@@ -149,18 +160,19 @@
       padding: 16px 24px 56px;
     }
 
-    /* Glassmorphism Cards */
+    /* Sleek Solid-Feel Obsidian Cards */
     .glass {
       background: var(--surface);
-      backdrop-filter: blur(2.5px);
-      -webkit-backdrop-filter: blur(2.5px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 30px rgba(0, 0, 0, 0.42);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    html[data-theme="light"] .glass {
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
     }
     .card { padding: 18px; }
-    .card:hover { border-color: rgba(129, 140, 248, 0.28); }
+    .card:hover { border-color: rgba(255, 255, 255, 0.18); }
 
     /* Header */
     .topbar {
@@ -693,14 +705,14 @@
     .sp-steps-box li { margin-bottom: 4px; }
     .sp-steps-box a { color: var(--spotify); font-weight: 600; }
 
-    /* FULLSCREEN FOCUS OVERLAY */
+    /* FULLSCREEN FOCUS OVERLAY (Temiz OLED Siyah + Alt Atatürk İmzası) */
     .focus-overlay {
       position: fixed;
       inset: 0;
       z-index: 1500;
       background:
-        radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.55)),
-        url('./bg.jpg?v=8') center center / contain no-repeat #000000;
+        radial-gradient(ellipse 60% 45% at 50% 45%, rgba(220, 38, 38, 0.08), transparent 65%),
+        #000000;
       color: #f8fafc;
       display: flex;
       flex-direction: column;
@@ -710,12 +722,19 @@
       animation: fadeUp 0.28s ease both;
       overflow-y: auto;
     }
-    @media (min-aspect-ratio: 6/5), (min-width: 769px) {
-      .focus-overlay {
-        background:
-          radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.55)),
-          url('./bg-desktop.jpg?v=8') center center / contain no-repeat #000000;
-      }
+    .focus-quote-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .focus-quote-footer img {
+      max-width: min(360px, 86vw);
+      max-height: 115px;
+      object-fit: contain;
+      opacity: 0.92;
+      display: block;
     }
     .focus-top {
       width: 100%;
@@ -880,7 +899,7 @@
     <!-- Üst Başlık -->
     <header class="topbar anim-in">
       <div class="brand">
-        <div class="brand-icon"><img src="./logo.png?v=8" alt="Logo" /></div>
+        <div class="brand-icon"><img src="./logo.png?v=10" alt="Logo" /></div>
         <div>
           <h1>YKS Sayısal Çalışma Asistanı</h1>
           <small>Animasyonlu Odak Modu · Spotify · Program · Konu Takibi</small>
@@ -892,6 +911,11 @@
         <button id="theme-toggle" class="btn btn-secondary btn-sm" type="button">☀️ Açık</button>
       </div>
     </header>
+
+    <!-- Atatürk Sözü & İmza Vitrin Alanı (Çakışmasız, Net Siyah Zemin) -->
+    <section class="hero-quote anim-in" aria-label="Atatürk'ün Gençliğe Hitabesi">
+      <img src="./ataturk-soz.png?v=10" alt="Ey Türk gençliği! Birinci vazifen; Türk istiklalini, Türk Cumhuriyetini, ilelebet muhafaza ve müdafaa etmektir. — Gazi M. Kemal" />
+    </section>
 
     <!-- Özet Kartlar -->
     <section class="kpi-grid anim-in">
@@ -1419,8 +1443,11 @@
       </div>
     </div>
 
-    <div style="font-size: 12px; color: rgba(226, 232, 240, 0.7); text-align: center;">
-      Space: Başlat / Duraklat · Esc: Tam ekrandan çık
+    <div class="focus-quote-footer">
+      <img src="./ataturk-soz.png?v=10" alt="Ey Türk gençliği! — Gazi M. Kemal" />
+      <div style="font-size: 11px; color: rgba(226, 232, 240, 0.55); text-align: center;">
+        Space: Başlat / Duraklat · Esc: Tam ekrandan çık
+      </div>
     </div>
   </div>
 
@@ -2874,7 +2901,7 @@
 
       // Service Worker (eski önbellekleri temizleyip en güncel sürümü yükler)
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js?v=9').then((reg) => { reg.update(); }).catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=10').then((reg) => { reg.update(); }).catch(() => {});
       }
 
       // Init
