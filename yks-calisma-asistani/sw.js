@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yks-asistan-v14';
+const CACHE_NAME = 'yks-asistan-v18';
 const ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,10 @@ const ASSETS = [
   './bg-desktop.jpg',
   './logo.png',
   './logo-icon.png',
-  './ataturk-soz.png'
+  './clock-frame.png',
+  './ataturk-goz.png',
+  './hand-hour.png',
+  './hand-min.png'
 ];
 
 self.addEventListener('install', (event) => {

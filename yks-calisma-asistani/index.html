@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="YKS Asistan" />
-  <link rel="manifest" href="./manifest.json?v=14" />
-  <link rel="icon" href="./logo-icon.png?v=14" type="image/png" />
-  <link rel="apple-touch-icon" href="./logo-icon.png?v=14" />
+  <link rel="manifest" href="./manifest.json?v=18" />
+  <link rel="icon" href="./logo-icon.png?v=18" type="image/png" />
+  <link rel="apple-touch-icon" href="./logo-icon.png?v=18" />
   <title>YKS Sayısal Çalışma Asistanı</title>
   <style>
     :root {
@@ -91,14 +91,14 @@
     .bg-photo {
       position: absolute;
       inset: 0;
-      background-image: url('./bg.jpg?v=14');
+      background-image: url('./bg.jpg?v=18');
       background-size: contain;
       background-repeat: no-repeat;
       background-position: center center;
     }
     @media (min-aspect-ratio: 6/5), (min-width: 769px) {
       .bg-photo {
-        background-image: url('./bg-desktop.jpg?v=14');
+        background-image: url('./bg-desktop.jpg?v=18');
         background-size: contain;
         background-position: center center;
       }
@@ -143,7 +143,7 @@
       max-width: 1760px;
       width: 100%;
       margin: 0 auto;
-      padding: 16px 24px 56px;
+      padding: 10px 22px 40px;
     }
 
     /* Buzlu Cam Kartlar */
@@ -156,7 +156,7 @@
       box-shadow: var(--shadow);
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .card { padding: 18px; }
+    .card { padding: 14px 16px; }
     .card:hover { border-color: rgba(231, 223, 208, 0.28); }
 
     /* Header */
@@ -165,8 +165,8 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 10px;
     }
     .brand { display: flex; align-items: center; gap: 11px; }
     .brand-icon {
@@ -233,22 +233,22 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
     @media (max-width: 760px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .kpi-card { padding: 13px 15px; }
+    .kpi-card { padding: 9px 13px; }
     .kpi-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
-    .kpi-label { font-size: 12px; color: var(--muted); }
-    .kpi-value { font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; }
-    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .kpi-label { font-size: 11px; color: var(--muted); }
+    .kpi-value { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 1px; }
+    .kpi-sub { font-size: 11px; color: var(--muted); }
 
     /* Tabs */
     .nav-tabs {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding: 6px;
-      margin-bottom: 16px;
+      padding: 5px;
+      margin-bottom: 12px;
     }
     .nav-btn {
       flex: 1 0 auto;
@@ -298,8 +298,10 @@
       .kpi-card { padding: 10px 12px; }
       .kpi-value { font-size: 18px; }
       .card { padding: 14px; }
-      .ring-wrap { width: 192px; height: 192px; }
-      .timer-digits { font-size: 40px; }
+      .ring-wrap { width: 185px; }
+      .ring-stage { flex-direction: column; gap: 10px; }
+      .ring-side-controls { align-items: center; text-align: center; }
+      .timer-inputs-row { grid-template-columns: 1fr; }
       .ataturk-banner { padding: 10px 12px; margin-top: 14px; }
       /* Spotify 5-button layout stacks cleanly on phones */
       .sp-now-top { flex-direction: column; align-items: stretch; gap: 10px; }
@@ -309,9 +311,9 @@
       #add-sched-form > *, #topic-search { width: 100% !important; min-width: 0 !important; flex: 1 1 100% !important; }
       #sched-dur-input { max-width: 110px; }
       /* Mobile Fullscreen Focus Mode */
-      .focus-overlay { padding: max(14px, env(safe-area-inset-top, 14px)) 14px max(18px, env(safe-area-inset-bottom, 18px)); }
-      .focus-ring-wrap { width: min(260px, 68vw); height: min(260px, 68vw); }
-      .focus-digits { font-size: clamp(2.8rem, 12vw, 4rem); }
+      .focus-overlay { padding: max(12px, env(safe-area-inset-top, 12px)) 12px max(16px, env(safe-area-inset-bottom, 16px)); }
+      .focus-eyes-img { max-height: 125px; }
+      .focus-ring-wrap { height: min(335px, 43vh); }
       .focus-spotify-dock { padding: 8px 10px; }
       .mobile-nav {
         display: grid;
@@ -345,18 +347,34 @@
       display: grid;
       grid-template-columns: 330px minmax(0, 1.15fr) 390px;
       gap: 16px;
-      align-items: start;
+      align-items: stretch;
     }
     .left-col {
       display: flex;
       flex-direction: column;
       gap: 16px;
       min-width: 0;
+      height: 100%;
     }
-    .center-col { min-width: 0; }
+    .left-col > .card:last-child { flex: 1; display: flex; flex-direction: column; }
+    .center-col {
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+      height: 100%;
+    }
+    .right-col > .card:last-child { flex: 1; display: flex; flex-direction: column; }
     @media (max-width: 1220px) {
-      .grid-3 { grid-template-columns: 1.05fr 1fr; }
-      .left-col { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1.05fr 1fr; align-items: start; }
+      .left-col { grid-column: 1 / -1; height: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .center-col, .right-col { height: auto; }
     }
     @media (max-width: 900px) {
       .grid-3 { grid-template-columns: 1fr; }
@@ -392,10 +410,16 @@
       line-height: 1.5;
     }
     .scratchpad:focus { border-color: var(--primary); }
-    .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .card-title { margin: 0; font-size: 15px; font-weight: 700; }
 
-    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+    .timer-inputs-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
     .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
     .input, .select {
       width: 100%; padding: 9px 11px; border-radius: 10px;
@@ -452,19 +476,24 @@
       color: var(--text); font-weight: 600;
     }
 
-    /* Animated Circular Timer Ring */
+    /* Antika Analog Saat (Barok Akrep + Yelkovan + Beyaz İlerleme Halkası) */
     .ring-stage {
       position: relative;
+      flex: 1;
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       align-items: center;
       justify-content: center;
-      padding: 14px 10px;
+      gap: 22px;
+      padding: 12px 16px;
       border-radius: 16px;
-      background: var(--surface-2);
+      background: rgba(5, 5, 8, 0.72);
       border: 1px solid var(--border);
-      margin-bottom: 14px;
+      margin-bottom: 0;
       transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    html[data-theme="light"] .ring-stage {
+      background: var(--surface-2);
     }
     .ring-stage.is-running {
       border-color: var(--border-strong);
@@ -472,50 +501,79 @@
     }
     .ring-wrap {
       position: relative;
-      width: 210px;
-      height: 210px;
-      display: grid;
-      place-items: center;
+      width: 192px;
+      aspect-ratio: 714 / 1251;
+      display: block;
+      flex-shrink: 0;
     }
-    .ring-svg {
+    .ring-side-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      flex: 1;
+      min-width: 155px;
+    }
+    .clock-frame-img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      transform: rotate(-90deg);
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      display: block;
+    }
+    html[data-theme="light"] .ring-stage .clock-frame-img,
+    html[data-theme="light"] .ring-stage .analog-hand-img {
+      filter: invert(1);
+    }
+    /* Akrep + Yelkovan + Beyaz İlerleme Halkası tam kadran merkezinde (Romen rakamlarına değmeden) */
+    .clock-dial-inner {
+      position: absolute;
+      left: 49.9%;
+      top: 50.65%;
+      width: 72%;
+      aspect-ratio: 1 / 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+    .analog-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
     }
     .ring-track {
       fill: none;
-      stroke: var(--border);
-      stroke-width: 8;
+      stroke: rgba(255, 255, 255, 0.14);
+      stroke-width: 2.8;
     }
     .ring-fill {
       fill: none;
-      stroke: url(#ringGrad);
-      stroke-width: 8;
+      stroke: #f8fafc;
+      stroke-width: 3;
       stroke-linecap: round;
       transition: stroke-dashoffset 0.25s linear;
     }
-    .ring-center {
-      position: relative;
-      text-align: center;
-      z-index: 2;
-      padding: 0 12px;
-    }
-    .timer-digits {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 44px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.05;
-    }
+    html[data-theme="light"] .ring-stage .ring-track { stroke: rgba(15, 23, 42, 0.14); }
+    html[data-theme="light"] .ring-stage .ring-fill { stroke: #0f172a; }
     .timer-meta {
       font-size: 12px;
       color: var(--muted);
-      margin-top: 8px;
-      text-align: center;
-      max-width: 100%;
+      line-height: 1.4;
+    }
+    .timer-small-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      opacity: 0.85;
     }
 
     /* Spotify Dock */
@@ -690,46 +748,50 @@
     .sp-steps-box li { margin-bottom: 4px; }
     .sp-steps-box a { color: var(--spotify); font-weight: 600; }
 
-    /* FULLSCREEN FOCUS OVERLAY */
+    /* FULLSCREEN FOCUS OVERLAY (Saf Siyah + Üstte Atatürk'ün Gözü + Ortada Antika Saat) */
     .focus-overlay {
       position: fixed;
       inset: 0;
       z-index: 1500;
-      background:
-        radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.5)),
-        url('./bg.jpg?v=14') center center / contain no-repeat #000000;
+      background: #000000;
       color: #f8fafc;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: max(20px, env(safe-area-inset-top, 20px)) 20px max(22px, env(safe-area-inset-bottom, 22px));
+      padding: max(16px, env(safe-area-inset-top, 16px)) 20px max(18px, env(safe-area-inset-bottom, 18px));
       animation: fadeUp 0.28s ease both;
       overflow-y: auto;
     }
-    @media (min-aspect-ratio: 6/5), (min-width: 769px) {
-      .focus-overlay {
-        background:
-          radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.5)),
-          url('./bg-desktop.jpg?v=14') center center / contain no-repeat #000000;
-      }
-    }
     .focus-top {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1360px;
       display: flex;
       flex-wrap: wrap;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      z-index: 5;
     }
     .focus-top-right {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 10px;
-      max-width: 390px;
+      gap: 8px;
+      max-width: 360px;
       width: 100%;
+    }
+    @media (min-width: 960px) {
+      .focus-top {
+        position: fixed;
+        top: 18px;
+        left: 24px;
+        right: 24px;
+        width: auto;
+        max-width: none;
+        pointer-events: none;
+      }
+      .focus-top > * { pointer-events: auto; }
     }
     @media (max-width: 640px) {
       .focus-top-right { align-items: stretch; max-width: 100%; }
@@ -740,32 +802,30 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 16px;
+      gap: 8px;
       margin: auto 0;
-      padding: 16px 0;
+      padding: 6px 0;
+      z-index: 2;
+    }
+    .focus-eyes-img {
+      width: min(580px, 92vw);
+      max-height: 175px;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      user-select: none;
     }
     .focus-ring-wrap {
       position: relative;
-      width: min(330px, 76vw);
-      height: min(330px, 76vw);
-      display: grid;
-      place-items: center;
-    }
-    .focus-digits {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: clamp(3.2rem, 11vw, 5.4rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-      text-shadow: 0 0 36px rgba(231, 223, 208, 0.35);
+      height: min(445px, 47vh);
+      aspect-ratio: 714 / 1251;
+      display: block;
     }
     .focus-goal {
-      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
       font-weight: 600;
-      color: #f1f5f9;
-      max-width: 620px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+      color: #e2e8f0;
+      max-width: 580px;
     }
     .focus-spotify-dock {
       width: 100%;
@@ -776,12 +836,6 @@
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(29, 185, 84, 0.38);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-    }
-    .right-col {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      min-width: 0;
     }
 
     /* Badges, Lists, Schedule, Topics */
@@ -876,7 +930,7 @@
     <!-- Üst Başlık -->
     <header class="topbar anim-in">
       <div class="brand">
-        <div class="brand-icon"><img src="./logo.png?v=14" alt="Logo" /></div>
+        <div class="brand-icon"><img src="./logo.png?v=18" alt="Logo" /></div>
         <div>
           <h1>YKS Sayısal Çalışma Asistanı</h1>
           <small>Animasyonlu Odak Modu · Spotify · Program · Konu Takibi</small>
@@ -986,54 +1040,72 @@
             </div>
           </div>
 
-          <div class="field">
-            <label for="timer-subject">Ders</label>
-            <select id="timer-subject" class="select"></select>
-          </div>
-          <div class="field">
-            <label for="timer-reason">Bu zamanı niye tutuyorsun? (Hedef / Konu / Not)</label>
-            <input id="timer-reason" class="input" type="text" placeholder="Örn: 1. Dereceden Denklemler 40 soru + yanlış analizi" />
-            <div class="row" style="margin-top: 6px;">
-              <button type="button" class="chip reason-chip" data-text="Konu çalışması + örnek soru">Konu Çalışma</button>
-              <button type="button" class="chip reason-chip" data-text="Soru çözümü">Soru Çözümü</button>
-              <button type="button" class="chip reason-chip" data-text="Paragraf hız testi">Paragraf</button>
-              <button type="button" class="chip reason-chip" data-text="Yanlış ve boş soru analizi">Yanlış Analizi</button>
-              <button type="button" class="chip reason-chip" data-text="Süreli branş denemesi">Branş Denemesi</button>
+          <div class="timer-inputs-row">
+            <div class="field" style="margin-bottom:0;">
+              <label for="timer-subject">Ders</label>
+              <select id="timer-subject" class="select" style="padding: 7px 9px;"></select>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="timer-reason">Bu zamanı niye tutuyorsun?</label>
+              <input id="timer-reason" class="input" type="text" style="padding: 7px 10px;" placeholder="Örn: 1. Dereceden Denklemler 40 soru" />
             </div>
           </div>
+          <div class="row" style="margin-bottom: 8px; gap: 5px;">
+            <button type="button" class="chip reason-chip" data-text="Konu çalışması + örnek soru">Konu Çalışma</button>
+            <button type="button" class="chip reason-chip" data-text="Soru çözümü">Soru Çözümü</button>
+            <button type="button" class="chip reason-chip" data-text="Paragraf hız testi">Paragraf</button>
+            <button type="button" class="chip reason-chip" data-text="Yanlış ve boş soru analizi">Yanlış Analizi</button>
+            <button type="button" class="chip reason-chip" data-text="Süreli branş denemesi">Branş Denemesi</button>
+          </div>
 
-          <div id="countdown-presets" class="field">
-            <label>Süre Seçimi</label>
-            <div class="row">
+          <div id="countdown-presets" class="field" style="margin-bottom: 8px;">
+            <div class="row" style="gap: 5px;">
               <button type="button" class="chip preset-min" data-min="25">25 dk</button>
               <button type="button" class="chip preset-min" data-min="40">40 dk</button>
               <button type="button" class="chip preset-min active" data-min="50">50 dk</button>
               <button type="button" class="chip preset-min" data-min="10">10 dk Mola</button>
               <button type="button" class="chip preset-min" data-min="15">15 dk Mola</button>
-              <input id="custom-min" class="input" type="number" min="1" max="240" value="50" style="width: 74px; padding: 5px 8px;" aria-label="Özel dakika" />
+              <input id="custom-min" class="input" type="number" min="1" max="240" value="50" style="width: 66px; padding: 4px 7px; font-size: 12px;" aria-label="Özel dakika" />
               <span style="font-size: 12px; color: var(--muted);">dk</span>
             </div>
           </div>
 
-          <!-- Animasyonlu Halka Sayaç -->
+          <!-- Kompakt Antika Analog Saat (Barok İbreler + Beyaz Halka) -->
           <div id="ring-stage" class="ring-stage">
             <div class="ring-wrap">
-              <svg class="ring-svg" viewBox="0 0 200 200">
-                <circle class="ring-track" cx="100" cy="100" r="88"></circle>
-                <circle id="ring-fill" class="ring-fill" cx="100" cy="100" r="88" stroke-dasharray="552.92" stroke-dashoffset="0"></circle>
-              </svg>
-              <div class="ring-center">
-                <div id="timer-display" class="timer-digits">50:00</div>
-                <div id="ring-sub" style="font-size: 12px; color: var(--muted); margin-top: 4px;">Geri Sayım</div>
+              <img class="clock-frame-img" src="./clock-frame.png?v=18" alt="" />
+              <div class="clock-dial-inner">
+                <svg class="analog-svg" viewBox="0 0 200 200">
+                  <circle class="ring-track" cx="100" cy="100" r="75.5" transform="rotate(-90 100 100)"></circle>
+                  <circle id="ring-fill" class="ring-fill" cx="100" cy="100" r="75.5" stroke-dasharray="474.38" stroke-dashoffset="0" transform="rotate(-90 100 100)"></circle>
+                  <!-- Barok Akrep -->
+                  <g id="hand-hour" transform="rotate(0 100 100)">
+                    <image class="analog-hand-img" href="./hand-hour.png?v=18" x="17" y="17" width="166" height="166" />
+                  </g>
+                  <!-- Barok Yelkovan -->
+                  <g id="hand-min" transform="rotate(300 100 100)">
+                    <image class="analog-hand-img" href="./hand-min.png?v=18" x="17" y="17" width="166" height="166" />
+                  </g>
+                  <!-- İnce Saniye İbresi -->
+                  <g id="hand-sec" transform="rotate(0 100 100)">
+                    <line x1="100" y1="118" x2="100" y2="30" stroke="rgba(248, 250, 252, 0.85)" stroke-width="1.5" stroke-linecap="round" />
+                    <circle cx="100" cy="113" r="2.8" fill="none" stroke="rgba(248, 250, 252, 0.85)" stroke-width="1.2" />
+                  </g>
+                  <circle cx="100" cy="100" r="3.4" fill="#f8fafc" stroke="#000000" stroke-width="1" />
+                </svg>
               </div>
             </div>
-            <div id="timer-meta" class="timer-meta">Hazır · Tam ekran odak için <strong>F</strong> tuşuna basabilirsin</div>
-          </div>
 
-          <div class="row" style="justify-content: center;">
-            <button id="btn-start-pause" type="button" class="btn btn-primary" style="min-width: 126px;">▶ Başlat</button>
-            <button id="btn-finish-log" type="button" class="btn btn-success" disabled>✓ Bitir &amp; Not Et</button>
-            <button id="btn-reset-timer" type="button" class="btn btn-ghost">Sıfırla</button>
+            <div class="ring-side-controls">
+              <div id="ring-sub" class="badge badge-tyt">Geri Sayım</div>
+              <div id="timer-display" class="timer-small-readout">50:00</div>
+              <div id="timer-meta" class="timer-meta">Hazır · Tam ekran odak için <strong>F</strong> tuşuna bas</div>
+              <div class="row" style="gap: 6px; margin-top: 2px;">
+                <button id="btn-start-pause" type="button" class="btn btn-primary btn-sm" style="min-width: 106px;">▶ Başlat</button>
+                <button id="btn-finish-log" type="button" class="btn btn-success btn-sm" disabled>✓ Bitir &amp; Not Et</button>
+                <button id="btn-reset-timer" type="button" class="btn btn-ghost btn-sm">Sıfırla</button>
+              </div>
+            </div>
           </div>
 
           <!-- Kayıt Tamamlama Paneli -->
@@ -1387,22 +1459,40 @@
     </div>
 
     <div class="focus-center">
+      <!-- ÜSTTE ATATÜRK'ÜN GÖZÜ (Şeffaf, Işık Sızmasız, Büyük) -->
+      <img class="focus-eyes-img" src="./ataturk-goz.png?v=18" alt="Atatürk'ün gözleri — açtığın yolda gösterdiğin hedefe" />
+
+      <!-- ORTADA ANTİKA ANALOG SAAT (Barok Akrep + Yelkovan + Beyaz Halka) -->
       <div class="focus-ring-wrap">
-        <svg class="ring-svg" viewBox="0 0 200 200">
-          <circle class="ring-track" cx="100" cy="100" r="88" style="stroke: rgba(255,255,255,0.14);"></circle>
-          <circle id="focus-ring-fill" class="ring-fill" cx="100" cy="100" r="88" stroke-dasharray="552.92" stroke-dashoffset="0"></circle>
-        </svg>
-        <div class="ring-center">
-          <div id="focus-digits" class="focus-digits">50:00</div>
-          <div id="focus-elapsed-sub" style="font-size: 13px; color: #cbd5e1; margin-top: 6px; font-family: monospace;">Geçen: 00:00</div>
+        <img class="clock-frame-img" src="./clock-frame.png?v=18" alt="" />
+        <div class="clock-dial-inner">
+          <svg class="analog-svg" viewBox="0 0 200 200">
+            <circle class="ring-track" cx="100" cy="100" r="75.5" transform="rotate(-90 100 100)"></circle>
+            <circle id="focus-ring-fill" class="ring-fill" cx="100" cy="100" r="75.5" stroke-dasharray="474.38" stroke-dashoffset="0" transform="rotate(-90 100 100)"></circle>
+            <!-- Barok Akrep -->
+            <g id="focus-hand-hour" transform="rotate(0 100 100)">
+              <image href="./hand-hour.png?v=18" x="17" y="17" width="166" height="166" />
+            </g>
+            <!-- Barok Yelkovan -->
+            <g id="focus-hand-min" transform="rotate(300 100 100)">
+              <image href="./hand-min.png?v=18" x="17" y="17" width="166" height="166" />
+            </g>
+            <!-- İnce Saniye İbresi -->
+            <g id="focus-hand-sec" transform="rotate(0 100 100)">
+              <line x1="100" y1="118" x2="100" y2="30" stroke="rgba(248, 250, 252, 0.85)" stroke-width="1.5" stroke-linecap="round" />
+              <circle cx="100" cy="113" r="2.8" fill="none" stroke="rgba(248, 250, 252, 0.85)" stroke-width="1.2" />
+            </g>
+            <circle cx="100" cy="100" r="3.4" fill="#f8fafc" stroke="#000000" stroke-width="1" />
+          </svg>
         </div>
       </div>
 
       <div id="focus-goal-text" class="focus-goal">Hedefini yaz ve odaklan</div>
+      <div id="focus-elapsed-sub" style="font-size: 12px; color: #94a3b8; font-family: monospace;">50:00 · Geçen: 00:00</div>
 
       <div class="row" style="justify-content: center;">
-        <button id="focus-start-pause" type="button" class="btn btn-primary" style="min-width: 140px; padding: 11px 20px; font-size: 15px;">▶ Başlat</button>
-        <button id="focus-finish-btn" type="button" class="btn btn-success" style="padding: 11px 18px; font-size: 14px;" disabled>✓ Bitir &amp; Not Et</button>
+        <button id="focus-start-pause" type="button" class="btn btn-primary" style="min-width: 140px; padding: 10px 20px; font-size: 15px;">▶ Başlat</button>
+        <button id="focus-finish-btn" type="button" class="btn btn-success" style="padding: 10px 18px; font-size: 14px;" disabled>✓ Bitir &amp; Not Et</button>
       </div>
     </div>
 
@@ -1426,7 +1516,7 @@
       const STORAGE_KEY = 'yks_sayisal_asistan_v1';
       const SP_TOKEN_KEY = 'yks_spotify_token_v1';
       const SP_VERIFIER_KEY = 'yks_spotify_verifier_v1';
-      const RING_CIRC = 2 * Math.PI * 88; // 552.92
+      const RING_CIRC = 2 * Math.PI * 75.5; // 474.38
 
       const SUBJECTS = [
         'TYT Türkçe', 'TYT Matematik', 'TYT Geometri', 'TYT Fizik', 'TYT Kimya', 'TYT Biyoloji', 'TYT Sosyal',
@@ -1715,9 +1805,16 @@
       const btnFinishLog = document.getElementById('btn-finish-log');
       const btnResetTimer = document.getElementById('btn-reset-timer');
 
+      // Analog hands elements
+      const elHandHour = document.getElementById('hand-hour');
+      const elHandMin = document.getElementById('hand-min');
+      const elHandSec = document.getElementById('hand-sec');
+
       // Fullscreen elements
       const focusOverlay = document.getElementById('focus-overlay');
-      const focusDigits = document.getElementById('focus-digits');
+      const focusHandHour = document.getElementById('focus-hand-hour');
+      const focusHandMin = document.getElementById('focus-hand-min');
+      const focusHandSec = document.getElementById('focus-hand-sec');
       const focusRingFill = document.getElementById('focus-ring-fill');
       const focusElapsedSub = document.getElementById('focus-elapsed-sub');
       const focusSubjectBadge = document.getElementById('focus-subject-badge');
@@ -1758,6 +1855,22 @@
       elTimerSubject.addEventListener('change', syncFocusHeader);
       elTimerReason.addEventListener('input', syncFocusHeader);
 
+      function setClockHands(totalSecFloat) {
+        const safeSec = Math.max(0, totalSecFloat);
+        const secDeg = (safeSec % 60) * 6;
+        const minDeg = ((safeSec / 60) % 60) * 6;
+        const hrDeg = ((safeSec / 3600) % 12) * 30;
+        const tSec = `rotate(${secDeg.toFixed(2)} 100 100)`;
+        const tMin = `rotate(${minDeg.toFixed(2)} 100 100)`;
+        const tHr  = `rotate(${hrDeg.toFixed(2)} 100 100)`;
+        elHandSec.setAttribute('transform', tSec);
+        elHandMin.setAttribute('transform', tMin);
+        elHandHour.setAttribute('transform', tHr);
+        focusHandSec.setAttribute('transform', tSec);
+        focusHandMin.setAttribute('transform', tMin);
+        focusHandHour.setAttribute('transform', tHr);
+      }
+
       function renderTimer() {
         const ms = curMs();
         let displayStr = '00:00';
@@ -1771,7 +1884,8 @@
           displayStr = h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
           const ratio = totalMs > 0 ? Math.min(1, ms / totalMs) : 0;
           offset = RING_CIRC * ratio;
-          elRingSub.textContent = 'Kalan Süre';
+          elRingSub.textContent = 'Geri Sayım';
+          setClockHands(remMs / 1000);
 
           if (running && remMs <= 0) {
             elapsedMs = totalMs; running = false; cancelAnimationFrame(rafId);
@@ -1787,18 +1901,18 @@
           const sec = Math.floor(ms / 1000);
           const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
           displayStr = h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
-          const secRatio = (sec % 60) / 60;
+          const secRatio = ((ms / 1000) % 60) / 60;
           offset = RING_CIRC * (1 - secRatio);
           elRingSub.textContent = 'Kronometre';
+          setClockHands(ms / 1000);
         }
 
         elTimerDisplay.textContent = displayStr;
         elRingFill.style.strokeDashoffset = String(offset);
-        focusDigits.textContent = displayStr;
         focusRingFill.style.strokeDashoffset = String(offset);
 
         const elapSec = Math.floor(ms / 1000);
-        focusElapsedSub.textContent = `Geçen: ${pad(Math.floor(elapSec / 60))}:${pad(elapSec % 60)}`;
+        focusElapsedSub.textContent = `${displayStr} · Geçen: ${pad(Math.floor(elapSec / 60))}:${pad(elapSec % 60)}`;
 
         const hasProgress = ms >= 1000;
         btnFinishLog.disabled = !hasProgress;
@@ -2801,7 +2915,7 @@
 
       // Service Worker (eski önbellekleri temizleyip en güncel sürümü yükler)
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js?v=14').then((reg) => { reg.update(); }).catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=18').then((reg) => { reg.update(); }).catch(() => {});
       }
 
       // Init
