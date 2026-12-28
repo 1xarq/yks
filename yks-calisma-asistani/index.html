@@ -7,29 +7,29 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="YKS Asistan" />
-  <link rel="manifest" href="./manifest.json?v=20" />
-  <link rel="icon" href="./logo-icon.png?v=20" type="image/png" />
-  <link rel="apple-touch-icon" href="./logo-icon.png?v=20" />
+  <link rel="manifest" href="./manifest.json?v=29" />
+  <link rel="icon" href="./logo-icon.png?v=29" type="image/png" />
+  <link rel="apple-touch-icon" href="./logo-icon.png?v=29" />
   <title>YKS Sayısal Çalışma Asistanı</title>
   <style>
     :root {
       --bg: #000000;
-      --surface: rgba(14, 14, 18, 0.72);
+      --surface: rgba(14, 14, 18, 0.78);
       --surface-solid: #0e0e12;
-      --surface-2: rgba(24, 24, 30, 0.72);
-      --border: rgba(255, 255, 255, 0.13);
-      --border-strong: rgba(232, 34, 42, 0.5);
+      --surface-2: rgba(24, 24, 30, 0.78);
+      --border: rgba(244, 240, 238, 0.44);
+      --border-strong: #f4f0ee;
       --text: #f3f4f6;
       --muted: #a1a8b5;
-      --primary: #f4f4f6;
-      --primary-2: #d4d4dc;
-      --primary-glow: rgba(255, 255, 255, 0.22);
-      --primary-soft: rgba(255, 255, 255, 0.12);
+      --primary: #f4f0ee;
+      --primary-2: #dad6d3;
+      --primary-glow: rgba(244, 240, 238, 0.24);
+      --primary-soft: rgba(244, 240, 238, 0.13);
       --primary-fg: #09090b;
-      --spotify: #1db954;
-      --spotify-soft: rgba(29, 185, 84, 0.16);
-      --success: #4ade80;
-      --success-soft: rgba(74, 222, 128, 0.15);
+      --spotify: #f4f0ee;
+      --spotify-soft: rgba(244, 240, 238, 0.14);
+      --success: #f4f0ee;
+      --success-soft: rgba(244, 240, 238, 0.14);
       --warning: #fbbf24;
       --warning-soft: rgba(251, 191, 36, 0.16);
       --danger: #f87171;
@@ -40,11 +40,11 @@
 
     html[data-theme="light"] {
       --bg: #e8ecf1;
-      --surface: rgba(255, 255, 255, 0.8);
+      --surface: rgba(255, 255, 255, 0.84);
       --surface-solid: #ffffff;
-      --surface-2: rgba(241, 245, 249, 0.78);
-      --border: rgba(15, 23, 42, 0.12);
-      --border-strong: rgba(30, 41, 59, 0.35);
+      --surface-2: rgba(241, 245, 249, 0.82);
+      --border: rgba(30, 41, 59, 0.34);
+      --border-strong: #1e293b;
       --text: #0f172a;
       --muted: #475569;
       --primary: #1e293b;
@@ -52,10 +52,10 @@
       --primary-glow: rgba(30, 41, 59, 0.22);
       --primary-soft: rgba(30, 41, 59, 0.1);
       --primary-fg: #f8fafc;
-      --spotify: #16a34a;
-      --spotify-soft: rgba(22, 163, 74, 0.12);
-      --success: #16a34a;
-      --success-soft: rgba(22, 163, 74, 0.12);
+      --spotify: #1e293b;
+      --spotify-soft: rgba(30, 41, 59, 0.1);
+      --success: #1e293b;
+      --success-soft: rgba(30, 41, 59, 0.1);
       --warning: #d97706;
       --warning-soft: rgba(217, 119, 6, 0.14);
       --danger: #dc2626;
@@ -91,14 +91,14 @@
     .bg-photo {
       position: absolute;
       inset: 0;
-      background-image: url('./bg.jpg?v=20');
+      background-image: url('./bg.jpg?v=29');
       background-size: contain;
       background-repeat: no-repeat;
       background-position: center center;
     }
     @media (min-aspect-ratio: 6/5), (min-width: 769px) {
       .bg-photo {
-        background-image: url('./bg-desktop.jpg?v=20');
+        background-image: url('./bg-desktop.jpg?v=29');
         background-size: contain;
         background-position: center center;
       }
@@ -112,6 +112,33 @@
     html[data-theme="light"] .bg-photo { opacity: 0.18; }
     html[data-theme="light"] .bg-scrim {
       background: rgba(244, 244, 246, 0.65);
+    }
+    /* En Dış Barok Gümüş Çerçeve (Arka plan görsellerini bozmadan 4 kenara tam oturur) */
+    .page-frame {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      border-style: solid;
+      border-color: transparent;
+      border-width: 112px;
+      border-image-source: url('./frame-border.png?v=29');
+      border-image-slice: 340;
+      border-image-repeat: round;
+      opacity: 0.82;
+    }
+    html[data-theme="light"] .page-frame {
+      filter: invert(1);
+      opacity: 0.45;
+    }
+    @media (max-width: 1440px) {
+      .page-frame { border-width: 86px; }
+    }
+    @media (max-width: 900px) {
+      .page-frame { border-width: 68px; }
+    }
+    @media (max-width: 640px) {
+      .page-frame { border-width: 48px; opacity: 0.75; }
     }
     #confetti-canvas {
       position: fixed;
@@ -143,10 +170,16 @@
       max-width: 1760px;
       width: 100%;
       margin: 0 auto;
-      padding: 10px 22px 40px;
+      padding: 46px 118px 54px;
+    }
+    @media (max-width: 1440px) {
+      .app-shell { padding: 38px 94px 48px; }
+    }
+    @media (max-width: 900px) {
+      .app-shell { padding: 34px 56px 46px; }
     }
 
-    /* Buzlu Cam Kartlar */
+    /* Buzlu Cam Kartlar (Kırmızı Çerçeveli) */
     .glass {
       background: var(--surface);
       backdrop-filter: blur(5px);
@@ -157,7 +190,7 @@
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
     .card { padding: 14px 16px; }
-    .card:hover { border-color: rgba(231, 223, 208, 0.28); }
+    .card:hover { border-color: var(--border-strong); box-shadow: 0 0 18px rgba(244, 240, 238, 0.16), var(--shadow); }
 
     /* Header */
     .topbar {
@@ -286,19 +319,19 @@
       flex-wrap: nowrap;
     }
     @media (max-width: 640px) {
-      .app-shell { padding: max(12px, env(safe-area-inset-top, 12px)) 12px calc(86px + env(safe-area-inset-bottom, 0px)); }
+      .app-shell { padding: max(26px, env(safe-area-inset-top, 26px)) 24px calc(92px + env(safe-area-inset-bottom, 0px)); }
       .nav-tabs { display: none; }
-      .topbar { gap: 10px; margin-bottom: 12px; }
-      .brand-icon { width: 42px; height: 42px; border-radius: 11px; }
-      .brand h1 { font-size: 16px; }
+      .topbar { gap: 8px; margin-bottom: 10px; }
+      .brand-icon { width: 40px; height: 40px; border-radius: 11px; }
+      .brand h1 { font-size: 15px; }
       .brand small { font-size: 11px; }
       .topbar-actions { width: 100%; justify-content: space-between; gap: 6px; }
       .topbar-actions .pill { flex: 1; justify-content: center; padding: 6px 8px; }
-      .kpi-grid { gap: 8px; margin-bottom: 12px; }
+      .kpi-grid { gap: 8px; margin-bottom: 10px; }
       .kpi-card { padding: 10px 12px; }
       .kpi-value { font-size: 18px; }
-      .card { padding: 14px; }
-      .ring-wrap { width: 185px; }
+      .card { padding: 13px; }
+      .ring-wrap { width: 175px; }
       .ring-stage { flex-direction: column; gap: 10px; }
       .ring-side-controls { align-items: center; text-align: center; }
       .timer-inputs-row { grid-template-columns: 1fr; }
@@ -310,10 +343,10 @@
       /* Mobile schedule & search forms */
       #add-sched-form > *, #topic-search { width: 100% !important; min-width: 0 !important; flex: 1 1 100% !important; }
       #sched-dur-input { max-width: 110px; }
-      /* Mobile Fullscreen Focus Mode */
-      .focus-overlay { padding: max(12px, env(safe-area-inset-top, 12px)) 12px max(16px, env(safe-area-inset-bottom, 16px)); }
-      .focus-eyes-img { max-height: 125px; }
-      .focus-ring-wrap { height: min(335px, 43vh); }
+      /* Mobile Fullscreen Focus Mode (çerçevenin içinde, köşelere değmeden) */
+      .focus-overlay { padding: max(30px, env(safe-area-inset-top, 30px)) 34px max(30px, env(safe-area-inset-bottom, 30px)); }
+      .focus-eyes-img { max-height: 115px; }
+      .focus-ring-wrap { height: min(325px, 41vh); }
       .focus-spotify-dock { padding: 8px 10px; }
       .mobile-nav {
         display: grid;
@@ -450,12 +483,18 @@
     }
     .btn-primary:hover:not(:disabled) { opacity: 0.94; }
     .btn-spotify {
-      background: var(--spotify);
-      color: #052e16;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: var(--primary-fg);
       font-weight: 700;
+      box-shadow: 0 4px 16px var(--primary-glow);
     }
-    .btn-spotify:hover:not(:disabled) { opacity: 0.92; }
-    .btn-success { background: var(--success); color: #fff; }
+    .btn-spotify:hover:not(:disabled) { opacity: 0.94; }
+    .btn-success {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: var(--primary-fg);
+      box-shadow: 0 4px 16px var(--primary-glow);
+    }
+    .btn-success:hover:not(:disabled) { opacity: 0.94; }
     .btn-secondary { background: var(--surface-2); border-color: var(--border); color: var(--text); }
     .btn-secondary:hover:not(:disabled) { border-color: var(--primary); }
     .btn-ghost { background: transparent; border-color: var(--border); color: var(--muted); }
@@ -582,7 +621,7 @@
       padding: 14px;
       border-radius: 14px;
       background: var(--surface-2);
-      border: 1px solid rgba(29, 185, 84, 0.32);
+      border: 1px solid var(--border);
     }
     .sp-dot {
       width: 9px; height: 9px; border-radius: 50%;
@@ -641,7 +680,7 @@
     }
     .sp-ctrl-btn:hover { background: var(--spotify-soft); border-color: var(--spotify); }
     .sp-ctrl-btn:active { transform: scale(0.92); }
-    .sp-ctrl-btn.play { background: var(--spotify); color: #052e16; border-color: transparent; font-weight: 800; }
+    .sp-ctrl-btn.play { background: var(--primary); color: var(--primary-fg); border-color: transparent; font-weight: 800; }
 
     .sp-iframe-wrap {
       margin-top: 10px;
@@ -665,9 +704,9 @@
       color: var(--muted);
     }
     .sp-tip-bar a {
-      color: var(--spotify);
+      color: var(--primary);
       font-weight: 700;
-      text-decoration: none;
+      text-decoration: underline;
     }
     .sp-tip-bar a:hover { text-decoration: underline; }
     .sp-profile-bar {
@@ -746,9 +785,9 @@
     }
     .sp-steps-box ol { margin: 6px 0 0 18px; padding: 0; }
     .sp-steps-box li { margin-bottom: 4px; }
-    .sp-steps-box a { color: var(--spotify); font-weight: 600; }
+    .sp-steps-box a { color: var(--primary); font-weight: 600; text-decoration: underline; }
 
-    /* FULLSCREEN FOCUS OVERLAY (Saf Siyah + Üstte Atatürk'ün Gözü + Ortada Antika Saat) */
+    /* FULLSCREEN FOCUS OVERLAY (Çerçevenin İçinde, Köşelere Değmeden Simetrik) */
     .focus-overlay {
       position: fixed;
       inset: 0;
@@ -759,7 +798,7 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: max(16px, env(safe-area-inset-top, 16px)) 20px max(18px, env(safe-area-inset-bottom, 18px));
+      padding: max(48px, env(safe-area-inset-top, 48px)) 122px max(48px, env(safe-area-inset-bottom, 48px));
       animation: fadeUp 0.28s ease both;
       overflow-y: auto;
     }
@@ -778,20 +817,24 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 8px;
-      max-width: 360px;
+      max-width: 340px;
       width: 100%;
     }
     @media (min-width: 960px) {
       .focus-top {
         position: fixed;
-        top: 18px;
-        left: 24px;
-        right: 24px;
+        top: 48px;
+        left: 122px;
+        right: 122px;
         width: auto;
         max-width: none;
         pointer-events: none;
       }
       .focus-top > * { pointer-events: auto; }
+    }
+    @media (min-width: 960px) and (max-width: 1440px) {
+      .focus-overlay { padding: 40px 96px 40px; }
+      .focus-top { top: 40px; left: 96px; right: 96px; }
     }
     @media (max-width: 640px) {
       .focus-top-right { align-items: stretch; max-width: 100%; }
@@ -834,7 +877,7 @@
       background: rgba(12, 14, 20, 0.78);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(29, 185, 84, 0.38);
+      border: 1px solid var(--border);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
 
@@ -902,17 +945,102 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
+    /* Tüm Butonlar ve Bütün Çerçeve/Kartlarda Dış Barok Çerçeve Rengi (#f4f0ee) */
+    .glass,
+    .card,
+    .kpi-card,
+    .ring-stage,
+    .spotify-card,
+    .focus-spotify-dock,
+    .pill,
+    .badge,
+    .brand-icon,
+    .log-item,
+    .sched-item,
+    .mini-sched-item,
+    .topic-row,
+    .sp-now-playing,
+    .sp-profile-bar,
+    .sp-steps-box,
+    .sp-tip-bar,
+    .sp-iframe-wrap,
+    .sp-search-item,
+    .save-banner,
+    .empty-state,
+    .input,
+    .select,
+    .topic-note-input,
+    .progress-track,
+    .mobile-nav {
+      border-color: rgba(244, 240, 238, 0.44) !important;
+    }
+    .input:focus,
+    .select:focus,
+    .topic-note-input:focus {
+      border-color: #f4f0ee !important;
+      box-shadow: 0 0 0 2px rgba(244, 240, 238, 0.24);
+    }
+    button,
+    label.btn,
+    .btn,
+    .chip,
+    .nav-btn,
+    .mobile-nav-btn,
+    .sp-ctrl-btn,
+    .sp-pl-chip {
+      border: 1px solid rgba(244, 240, 238, 0.68) !important;
+    }
+    button:hover:not(:disabled),
+    label.btn:hover,
+    .btn:hover:not(:disabled),
+    .chip:hover,
+    .nav-btn:hover,
+    .mobile-nav-btn:hover,
+    .sp-ctrl-btn:hover,
+    .sp-pl-chip:hover {
+      border-color: #f4f0ee !important;
+      box-shadow: 0 0 12px rgba(244, 240, 238, 0.3);
+    }
+    html[data-theme="light"] .glass,
+    html[data-theme="light"] .card,
+    html[data-theme="light"] .kpi-card,
+    html[data-theme="light"] .ring-stage,
+    html[data-theme="light"] .spotify-card,
+    html[data-theme="light"] .pill,
+    html[data-theme="light"] .badge,
+    html[data-theme="light"] .brand-icon,
+    html[data-theme="light"] .log-item,
+    html[data-theme="light"] .sched-item,
+    html[data-theme="light"] .mini-sched-item,
+    html[data-theme="light"] .topic-row,
+    html[data-theme="light"] .input,
+    html[data-theme="light"] .select,
+    html[data-theme="light"] .mobile-nav {
+      border-color: rgba(30, 41, 59, 0.34) !important;
+    }
+    html[data-theme="light"] button,
+    html[data-theme="light"] label.btn,
+    html[data-theme="light"] .btn,
+    html[data-theme="light"] .chip,
+    html[data-theme="light"] .nav-btn,
+    html[data-theme="light"] .mobile-nav-btn,
+    html[data-theme="light"] .sp-ctrl-btn,
+    html[data-theme="light"] .sp-pl-chip {
+      border-color: rgba(30, 41, 59, 0.6) !important;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .aurora, .anim-in, .ring-stage.is-running, .eq-bars span { animation: none !important; }
     }
   </style>
 </head>
 <body>
-  <!-- Saf Siyah Arka Plan & Kırmızı İmza -->
+  <!-- Saf Siyah Arka Plan + En Dış Barok Çerçeve -->
   <div class="bg-stage" aria-hidden="true">
     <div class="bg-photo"></div>
     <div class="bg-scrim"></div>
   </div>
+  <div class="page-frame" aria-hidden="true"></div>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
   <!-- SVG Gradient tanımı (halka sayacı için: kar ışığı + buz gümüşü) -->
@@ -920,7 +1048,7 @@
     <defs>
       <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#f8fafc" />
-        <stop offset="55%" stop-color="#e7dfd0" />
+        <stop offset="55%" stop-color="#f4f0ee" />
         <stop offset="100%" stop-color="#94a3b8" />
       </linearGradient>
     </defs>
@@ -930,7 +1058,7 @@
     <!-- Üst Başlık -->
     <header class="topbar anim-in">
       <div class="brand">
-        <div class="brand-icon"><img src="./logo.png?v=20" alt="Logo" /></div>
+        <div class="brand-icon"><img src="./logo.png?v=29" alt="Logo" /></div>
         <div>
           <h1>YKS Sayısal Çalışma Asistanı</h1>
           <small>Animasyonlu Odak Modu · Spotify · Program · Konu Takibi</small>
@@ -1000,7 +1128,7 @@
                 <span style="color: var(--muted);">Çözülen Soru</span>
                 <span id="goal-q-label" style="font-weight: 700; font-family: monospace;">0 / 150</span>
               </div>
-              <div class="progress-track"><div id="goal-q-bar" class="progress-fill" style="width: 0%; background: var(--success);"></div></div>
+              <div class="progress-track"><div id="goal-q-bar" class="progress-fill" style="width: 0%; background: var(--spotify);"></div></div>
             </div>
 
             <div class="row-between" style="gap: 6px; padding-top: 8px; border-top: 1px solid var(--border);">
@@ -1073,18 +1201,18 @@
           <!-- Kompakt Antika Analog Saat (Barok İbreler + Beyaz Halka) -->
           <div id="ring-stage" class="ring-stage">
             <div class="ring-wrap">
-              <img class="clock-frame-img" src="./clock-frame.png?v=20" alt="" />
+              <img class="clock-frame-img" src="./clock-frame.png?v=29" alt="" />
               <div class="clock-dial-inner">
                 <svg class="analog-svg" viewBox="0 0 200 200">
                   <circle class="ring-track" cx="100" cy="100" r="75.5" transform="rotate(-90 100 100)"></circle>
                   <circle id="ring-fill" class="ring-fill" cx="100" cy="100" r="75.5" stroke-dasharray="474.38" stroke-dashoffset="0" transform="rotate(-90 100 100)"></circle>
                   <!-- Barok Akrep -->
                   <g id="hand-hour" transform="rotate(0 100 100)">
-                    <image class="analog-hand-img" href="./hand-hour.png?v=20" x="17" y="17" width="166" height="166" />
+                    <image class="analog-hand-img" href="./hand-hour.png?v=29" x="17" y="17" width="166" height="166" />
                   </g>
                   <!-- Barok Yelkovan -->
                   <g id="hand-min" transform="rotate(300 100 100)">
-                    <image class="analog-hand-img" href="./hand-min.png?v=20" x="17" y="17" width="166" height="166" />
+                    <image class="analog-hand-img" href="./hand-min.png?v=29" x="17" y="17" width="166" height="166" />
                   </g>
                   <!-- İnce Saniye İbresi -->
                   <g id="hand-sec" transform="rotate(0 100 100)">
@@ -1417,8 +1545,9 @@
     </main>
   </div>
 
-  <!-- TAM EKRAN ODAK MODU (Spotify Sağ Üstte) -->
+  <!-- TAM EKRAN ODAK MODU (Spotify Sağ Üstte + En Dış Barok Çerçeve) -->
   <div id="focus-overlay" class="focus-overlay hidden" role="dialog" aria-modal="true" aria-label="Tam Ekran Odak Modu">
+    <div class="page-frame" aria-hidden="true"></div>
     <div class="focus-top">
       <div class="row">
         <span id="focus-subject-badge" class="badge badge-tyt" style="font-size: 13px; padding: 4px 12px;">TYT Matematik</span>
@@ -1460,22 +1589,22 @@
 
     <div class="focus-center">
       <!-- ÜSTTE ATATÜRK'ÜN GÖZÜ (Şeffaf, Işık Sızmasız, Büyük) -->
-      <img class="focus-eyes-img" src="./ataturk-goz.png?v=20" alt="Atatürk'ün gözleri — açtığın yolda gösterdiğin hedefe" />
+      <img class="focus-eyes-img" src="./ataturk-goz.png?v=29" alt="Atatürk'ün gözleri — açtığın yolda gösterdiğin hedefe" />
 
       <!-- ORTADA ANTİKA ANALOG SAAT (Barok Akrep + Yelkovan + Beyaz Halka) -->
       <div class="focus-ring-wrap">
-        <img class="clock-frame-img" src="./clock-frame.png?v=20" alt="" />
+        <img class="clock-frame-img" src="./clock-frame.png?v=29" alt="" />
         <div class="clock-dial-inner">
           <svg class="analog-svg" viewBox="0 0 200 200">
             <circle class="ring-track" cx="100" cy="100" r="75.5" transform="rotate(-90 100 100)"></circle>
             <circle id="focus-ring-fill" class="ring-fill" cx="100" cy="100" r="75.5" stroke-dasharray="474.38" stroke-dashoffset="0" transform="rotate(-90 100 100)"></circle>
             <!-- Barok Akrep -->
             <g id="focus-hand-hour" transform="rotate(0 100 100)">
-              <image href="./hand-hour.png?v=20" x="17" y="17" width="166" height="166" />
+              <image href="./hand-hour.png?v=29" x="17" y="17" width="166" height="166" />
             </g>
             <!-- Barok Yelkovan -->
             <g id="focus-hand-min" transform="rotate(300 100 100)">
-              <image href="./hand-min.png?v=20" x="17" y="17" width="166" height="166" />
+              <image href="./hand-min.png?v=29" x="17" y="17" width="166" height="166" />
             </g>
             <!-- İnce Saniye İbresi -->
             <g id="focus-hand-sec" transform="rotate(0 100 100)">
@@ -1692,7 +1821,7 @@
         const ctx = canvas.getContext('2d');
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
-        const colors = ['#6366f1', '#a855f7', '#22c55e', '#f59e0b', '#38bdf8'];
+        const colors = ['#f4f0ee', '#dad6d3', '#ffffff', '#cbd5e1', '#a1a8b5'];
         const pieces = Array.from({ length: 75 }, () => ({
           x: canvas.width / 2 + (Math.random() - 0.5) * 200,
           y: canvas.height * 0.45,
@@ -2920,7 +3049,7 @@
 
       // Service Worker (eski önbellekleri temizleyip en güncel sürümü yükler)
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js?v=20').then((reg) => { reg.update(); }).catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=29').then((reg) => { reg.update(); }).catch(() => {});
       }
 
       // Init
