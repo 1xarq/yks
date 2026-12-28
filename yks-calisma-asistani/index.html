@@ -97,6 +97,12 @@
       animation: slowZoom 32s ease-in-out infinite alternate;
       will-change: transform;
     }
+    @media (min-aspect-ratio: 6/5), (min-width: 769px) {
+      .bg-photo {
+        background-image: url('./bg-desktop.jpg');
+        background-position: center center;
+      }
+    }
     .bg-scrim {
       position: absolute;
       inset: 0;
@@ -582,6 +588,13 @@
       padding: max(20px, env(safe-area-inset-top, 20px)) 20px max(22px, env(safe-area-inset-bottom, 22px));
       animation: fadeUp 0.28s ease both;
       overflow-y: auto;
+    }
+    @media (min-aspect-ratio: 6/5), (min-width: 769px) {
+      .focus-overlay {
+        background:
+          linear-gradient(180deg, rgba(6, 8, 12, 0.7) 0%, rgba(6, 8, 12, 0.52) 50%, rgba(6, 8, 12, 0.84) 100%),
+          url('./bg-desktop.jpg') center center / cover no-repeat;
+      }
     }
     .focus-top {
       width: 100%;
