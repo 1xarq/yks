@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="YKS Asistan" />
-  <link rel="manifest" href="./manifest.json?v=31" />
-  <link rel="icon" href="./logo-icon.png?v=31" type="image/png" />
-  <link rel="apple-touch-icon" href="./logo-icon.png?v=31" />
+  <link rel="manifest" href="./manifest.json?v=32" />
+  <link rel="icon" href="./logo-icon.png?v=32" type="image/png" />
+  <link rel="apple-touch-icon" href="./logo-icon.png?v=32" />
   <title>YKS Sayısal Çalışma Asistanı</title>
   <style>
     :root {
@@ -99,14 +99,20 @@
     .bg-photo {
       position: absolute;
       inset: 0;
-      background-image: url('./bg.jpg?v=31');
+      background-image: url('./bg.jpg?v=32');
       background-size: contain;
       background-repeat: no-repeat;
       background-position: center center;
+      transition: opacity 0.35s ease, filter 0.35s ease;
+    }
+    .bg-photo.is-album-bg {
+      background-size: cover !important;
+      background-position: center center !important;
+      filter: brightness(0.72) contrast(1.05);
     }
     @media (min-aspect-ratio: 6/5), (min-width: 769px) {
       .bg-photo {
-        background-image: url('./bg-desktop.jpg?v=31');
+        background-image: url('./bg-desktop.jpg?v=32');
         background-size: contain;
         background-position: center center;
       }
@@ -130,7 +136,7 @@
       border-style: solid;
       border-color: transparent;
       border-width: 112px;
-      border-image-source: url('./frame-border.png?v=31');
+      border-image-source: url('./frame-border.png?v=32');
       border-image-slice: 340;
       border-image-repeat: round;
       opacity: 0.82;
@@ -706,7 +712,19 @@
       border-radius: 8px;
       object-fit: cover;
       background: var(--surface-2);
+      border: 1px solid var(--border);
       flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .sp-cover:hover {
+      transform: scale(1.06);
+      border-color: var(--border-strong);
+      box-shadow: 0 0 12px rgba(244, 240, 238, 0.38);
+    }
+    .sp-cover.bg-active {
+      border-color: #f4f0ee;
+      box-shadow: 0 0 0 2px #f4f0ee, 0 0 14px rgba(244, 240, 238, 0.55);
     }
     .sp-track-info { flex: 1; min-width: 0; }
     .sp-track-name { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1103,7 +1121,7 @@
     <!-- Üst Başlık -->
     <header class="topbar anim-in">
       <div class="brand">
-        <div class="brand-icon"><img src="./logo.png?v=31" alt="Logo" /></div>
+        <div class="brand-icon"><img src="./logo.png?v=32" alt="Logo" /></div>
         <div>
           <h1>YKS Sayısal Çalışma Asistanı</h1>
           <small>Animasyonlu Odak Modu · Spotify · Program · Konu Takibi</small>
@@ -1246,18 +1264,18 @@
           <!-- Kompakt Antika Analog Saat (Barok İbreler + Beyaz Halka) -->
           <div id="ring-stage" class="ring-stage">
             <div class="ring-wrap">
-              <img class="clock-frame-img" src="./clock-frame.png?v=31" alt="" />
+              <img class="clock-frame-img" src="./clock-frame.png?v=32" alt="" />
               <div class="clock-dial-inner">
                 <svg class="analog-svg" viewBox="0 0 200 200">
                   <circle class="ring-track" cx="100" cy="100" r="75.5" transform="rotate(-90 100 100)"></circle>
                   <circle id="ring-fill" class="ring-fill" cx="100" cy="100" r="75.5" stroke-dasharray="474.38" stroke-dashoffset="0" transform="rotate(-90 100 100)"></circle>
                   <!-- Barok Akrep -->
                   <g id="hand-hour" transform="rotate(0 100 100)">
-                    <image class="analog-hand-img" href="./hand-hour.png?v=31" x="17" y="17" width="166" height="166" />
+                    <image class="analog-hand-img" href="./hand-hour.png?v=32" x="17" y="17" width="166" height="166" />
                   </g>
                   <!-- Barok Yelkovan -->
                   <g id="hand-min" transform="rotate(300 100 100)">
-                    <image class="analog-hand-img" href="./hand-min.png?v=31" x="17" y="17" width="166" height="166" />
+                    <image class="analog-hand-img" href="./hand-min.png?v=32" x="17" y="17" width="166" height="166" />
                   </g>
                   <!-- İnce Saniye İbresi -->
                   <g id="hand-sec" transform="rotate(0 100 100)">
@@ -1395,7 +1413,7 @@
                 <div class="sp-now-playing" style="margin-top: 0; flex-direction: column; align-items: stretch; gap: 8px;">
                   <div class="sp-now-top">
                     <div class="row" style="flex: 1; min-width: 0; flex-wrap: nowrap; gap: 10px;">
-                      <img id="sp-cover" class="sp-cover" src="./icon.svg" alt="Albüm kapağı" />
+                      <img id="sp-cover" class="sp-cover" src="./icon.svg" alt="Albüm kapağı" title="Albüm kapağını arka plan yap / kaldır" />
                       <div class="sp-track-info">
                         <div class="row" style="gap: 6px; flex-wrap: nowrap;">
                           <div id="sp-eq" class="eq-bars paused"><span></span><span></span><span></span></div>
@@ -1609,7 +1627,7 @@
           <div id="focus-sp-live" class="hidden">
             <div class="row-between" style="flex-wrap: nowrap; gap: 8px;">
               <div class="row" style="min-width: 0; flex: 1; flex-wrap: nowrap; gap: 8px;">
-                <img id="focus-sp-cover" class="sp-cover" src="./icon.svg" alt="" style="width: 42px; height: 42px;" />
+                <img id="focus-sp-cover" class="sp-cover" src="./icon.svg" alt="Albüm kapağı" title="Albüm kapağını arka plan yap / kaldır" style="width: 42px; height: 42px;" />
                 <div class="sp-track-info">
                   <div id="focus-sp-track" class="sp-track-name" style="color: #fff;">Şarkı bekleniyor</div>
                   <div id="focus-sp-artist" class="sp-track-artist" style="color: #cbd5e1;">Spotify bağlı</div>
@@ -1634,22 +1652,22 @@
 
     <div class="focus-center">
       <!-- ÜSTTE ATATÜRK'ÜN GÖZÜ (Şeffaf, Işık Sızmasız, Büyük) -->
-      <img class="focus-eyes-img" src="./ataturk-goz.png?v=31" alt="Atatürk'ün gözleri — açtığın yolda gösterdiğin hedefe" />
+      <img class="focus-eyes-img" src="./ataturk-goz.png?v=32" alt="Atatürk'ün gözleri — açtığın yolda gösterdiğin hedefe" />
 
       <!-- ORTADA ANTİKA ANALOG SAAT (Barok Akrep + Yelkovan + Beyaz Halka) -->
       <div class="focus-ring-wrap">
-        <img class="clock-frame-img" src="./clock-frame.png?v=31" alt="" />
+        <img class="clock-frame-img" src="./clock-frame.png?v=32" alt="" />
         <div class="clock-dial-inner">
           <svg class="analog-svg" viewBox="0 0 200 200">
             <circle class="ring-track" cx="100" cy="100" r="75.5" transform="rotate(-90 100 100)"></circle>
             <circle id="focus-ring-fill" class="ring-fill" cx="100" cy="100" r="75.5" stroke-dasharray="474.38" stroke-dashoffset="0" transform="rotate(-90 100 100)"></circle>
             <!-- Barok Akrep -->
             <g id="focus-hand-hour" transform="rotate(0 100 100)">
-              <image href="./hand-hour.png?v=31" x="17" y="17" width="166" height="166" />
+              <image href="./hand-hour.png?v=32" x="17" y="17" width="166" height="166" />
             </g>
             <!-- Barok Yelkovan -->
             <g id="focus-hand-min" transform="rotate(300 100 100)">
-              <image href="./hand-min.png?v=31" x="17" y="17" width="166" height="166" />
+              <image href="./hand-min.png?v=32" x="17" y="17" width="166" height="166" />
             </g>
             <!-- İnce Saniye İbresi -->
             <g id="focus-hand-sec" transform="rotate(0 100 100)">
@@ -2561,6 +2579,10 @@
         focusTrack.textContent = name;
         focusArtist.textContent = artist;
         focusCover.src = img;
+        if (img && img !== './icon.svg') {
+          spCurrentCoverUrl = img;
+          if (spAlbumBgActive) applyAlbumBg(img);
+        }
         eqEl.classList.toggle('paused', !spPlayingState);
         document.getElementById('btn-sp-playpause').textContent = spPlayingState ? '⏸' : '▶';
         document.getElementById('focus-sp-play').textContent = spPlayingState ? '⏸' : '▶';
@@ -2613,6 +2635,60 @@
 
       ['btn-sp-prev', 'focus-sp-prev'].forEach((id) => document.getElementById(id).addEventListener('click', () => spCommand('prev')));
       ['btn-sp-playpause', 'focus-sp-play'].forEach((id) => document.getElementById(id).addEventListener('click', () => spCommand('toggle')));
+
+      // Spotify Albüm Kapağını Arka Plan Yap / Kaldır
+      const bgPhotoEl = document.querySelector('.bg-photo');
+      let spCurrentCoverUrl = localStorage.getItem('yks_sp_album_bg_url') || '';
+      let spAlbumBgActive = localStorage.getItem('yks_sp_album_bg_on') === '1';
+
+      function syncCoverBgRing() {
+        ['sp-cover', 'focus-sp-cover'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('bg-active', spAlbumBgActive);
+        });
+      }
+
+      function applyAlbumBg(url) {
+        if (!bgPhotoEl) return;
+        if (url) {
+          bgPhotoEl.style.backgroundImage = `url("${url.replace(/"/g, '\\"')}")`;
+          bgPhotoEl.classList.add('is-album-bg');
+          localStorage.setItem('yks_sp_album_bg_url', url);
+          localStorage.setItem('yks_sp_album_bg_on', '1');
+        } else {
+          bgPhotoEl.style.backgroundImage = '';
+          bgPhotoEl.classList.remove('is-album-bg');
+          localStorage.setItem('yks_sp_album_bg_on', '0');
+        }
+        syncCoverBgRing();
+      }
+
+      if (spAlbumBgActive && spCurrentCoverUrl) {
+        applyAlbumBg(spCurrentCoverUrl);
+      }
+
+      ['sp-cover', 'focus-sp-cover'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', () => {
+          const liveSrc = el.getAttribute('src') || '';
+          const validLive = (liveSrc && liveSrc !== './icon.svg' && /^https?:\/\//i.test(liveSrc)) ? liveSrc : spCurrentCoverUrl;
+          if (!validLive) {
+            showToast("Önce Spotify'da bir şarkı başlat, sonra albüm kapağına tıkla 🎵");
+            return;
+          }
+          if (spAlbumBgActive) {
+            spAlbumBgActive = false;
+            applyAlbumBg('');
+            showToast('Varsayılan arka plana dönüldü 🐎');
+          } else {
+            spAlbumBgActive = true;
+            spCurrentCoverUrl = validLive;
+            applyAlbumBg(validLive);
+            showToast('Albüm kapağı arka plan yapıldı! (Kaldırmak için tekrar tıkla) 🖼️');
+          }
+        });
+      });
       ['btn-sp-next', 'focus-sp-next'].forEach((id) => document.getElementById(id).addEventListener('click', () => spCommand('next')));
       document.getElementById('btn-sp-shuffle').addEventListener('click', () => spCommand('shuffle'));
       document.getElementById('btn-sp-repeat').addEventListener('click', () => spCommand('repeat'));
@@ -3104,7 +3180,7 @@
 
       // Service Worker (eski önbellekleri temizleyip en güncel sürümü yükler)
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js?v=31').then((reg) => { reg.update(); }).catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=32').then((reg) => { reg.update(); }).catch(() => {});
       }
 
       // Init
