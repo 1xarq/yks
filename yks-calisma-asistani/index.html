@@ -13,19 +13,19 @@
   <title>YKS Sayısal Çalışma Asistanı</title>
   <style>
     :root {
-      --bg: #0b0d11;
-      --surface: rgba(13, 15, 20, 0.72);
-      --surface-solid: #11141b;
-      --surface-2: rgba(24, 27, 34, 0.68);
-      --border: rgba(226, 232, 240, 0.14);
-      --border-strong: rgba(235, 224, 202, 0.42);
-      --text: #f3f4f6;
-      --muted: #a1a8b5;
-      --primary: #e7dfd0;
-      --primary-2: #cbd5e1;
-      --primary-glow: rgba(231, 223, 208, 0.28);
-      --primary-soft: rgba(231, 223, 208, 0.14);
-      --primary-fg: #0b0d11;
+      --bg: #000000;
+      --surface: rgba(12, 12, 16, 0.62);
+      --surface-solid: #0c0c10;
+      --surface-2: rgba(24, 24, 30, 0.58);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(239, 68, 68, 0.48);
+      --text: #f8fafc;
+      --muted: #a1a1aa;
+      --primary: #f4f4f5;
+      --primary-2: #d4d4d8;
+      --primary-glow: rgba(255, 255, 255, 0.22);
+      --primary-soft: rgba(255, 255, 255, 0.12);
+      --primary-fg: #09090b;
       --spotify: #1db954;
       --spotify-soft: rgba(29, 185, 84, 0.16);
       --success: #4ade80;
@@ -79,43 +79,41 @@
 
     button, input, select, textarea { font: inherit; color: inherit; }
 
-    /* Kış Gecesi Arka Plan Fotoğrafı + Sinematik Karartma */
+    /* Siyah Arka Plan: Ey Türk Gençliği! + Kırmızı Gazi M. Kemal İmzası */
     .bg-stage {
       position: fixed;
       inset: 0;
       z-index: 0;
       overflow: hidden;
       pointer-events: none;
+      background: #000000;
     }
     .bg-photo {
       position: absolute;
-      inset: -20px;
+      inset: 0;
       background-image: url('./bg.jpg');
-      background-size: cover;
-      background-position: center 48%;
-      transform: scale(1.03);
-      animation: slowZoom 32s ease-in-out infinite alternate;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center center;
+      opacity: 0.92;
       will-change: transform;
     }
     @media (min-aspect-ratio: 6/5), (min-width: 769px) {
       .bg-photo {
         background-image: url('./bg-desktop.jpg');
+        background-size: contain;
         background-position: center center;
       }
     }
     .bg-scrim {
       position: absolute;
       inset: 0;
-      background:
-        radial-gradient(circle at 50% 28%, rgba(11, 13, 17, 0.25), rgba(8, 10, 14, 0.78) 85%),
-        linear-gradient(180deg, rgba(8, 10, 14, 0.62) 0%, rgba(8, 10, 14, 0.48) 45%, rgba(8, 10, 14, 0.82) 100%);
+      background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.42) 100%);
     }
+    html[data-theme="light"] .bg-stage { background: #f4f4f5; }
+    html[data-theme="light"] .bg-photo { filter: invert(1); opacity: 0.25; }
     html[data-theme="light"] .bg-scrim {
-      background: linear-gradient(180deg, rgba(241, 245, 249, 0.78) 0%, rgba(241, 245, 249, 0.72) 50%, rgba(226, 232, 240, 0.86) 100%);
-    }
-    @keyframes slowZoom {
-      0% { transform: scale(1.02) translateY(0px); }
-      100% { transform: scale(1.08) translateY(-10px); }
+      background: linear-gradient(180deg, rgba(244, 244, 245, 0.55) 0%, rgba(244, 244, 245, 0.72) 100%);
     }
     #bg-canvas, #confetti-canvas {
       position: fixed;
@@ -153,8 +151,8 @@
     /* Glassmorphism Cards */
     .glass {
       background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
@@ -649,8 +647,8 @@
       inset: 0;
       z-index: 1500;
       background:
-        linear-gradient(180deg, rgba(6, 8, 12, 0.72) 0%, rgba(6, 8, 12, 0.56) 50%, rgba(6, 8, 12, 0.86) 100%),
-        url('./bg.jpg') center 48% / cover no-repeat;
+        radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.72)),
+        url('./bg.jpg') center center / contain no-repeat #000000;
       color: #f8fafc;
       display: flex;
       flex-direction: column;
@@ -663,8 +661,8 @@
     @media (min-aspect-ratio: 6/5), (min-width: 769px) {
       .focus-overlay {
         background:
-          linear-gradient(180deg, rgba(6, 8, 12, 0.7) 0%, rgba(6, 8, 12, 0.52) 50%, rgba(6, 8, 12, 0.84) 100%),
-          url('./bg-desktop.jpg') center center / cover no-repeat;
+          radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.72)),
+          url('./bg-desktop.jpg') center center / contain no-repeat #000000;
       }
     }
     .focus-top {
@@ -963,11 +961,6 @@
               <button id="btn-cancel-save" type="button" class="btn btn-ghost btn-sm">Vazgeç</button>
               <button id="btn-confirm-save" type="button" class="btn btn-primary btn-sm">Kaydet 🎉</button>
             </div>
-          </div>
-
-          <!-- Ey Türk Gençliği! Motivasyon Çerçevesi -->
-          <div class="ataturk-banner">
-            <img src="./ataturk-soz.png" alt="Ey Türk gençliği! Birinci vazifen; Türk istiklalini, Türk Cumhuriyetini, ilelebet muhafaza ve müdafaa etmektir. — Gazi M. Kemal" />
           </div>
         </section>
 
