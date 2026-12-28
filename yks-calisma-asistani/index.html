@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="YKS Asistan" />
-  <link rel="manifest" href="./manifest.json?v=32" />
-  <link rel="icon" href="./logo-icon.png?v=32" type="image/png" />
-  <link rel="apple-touch-icon" href="./logo-icon.png?v=32" />
+  <link rel="manifest" href="./manifest.json?v=33" />
+  <link rel="icon" href="./logo-icon.png?v=33" type="image/png" />
+  <link rel="apple-touch-icon" href="./logo-icon.png?v=33" />
   <title>YKS Sayısal Çalışma Asistanı</title>
   <style>
     :root {
@@ -99,7 +99,7 @@
     .bg-photo {
       position: absolute;
       inset: 0;
-      background-image: url('./bg.jpg?v=32');
+      background-image: url('./bg.jpg?v=33');
       background-size: contain;
       background-repeat: no-repeat;
       background-position: center center;
@@ -112,7 +112,7 @@
     }
     @media (min-aspect-ratio: 6/5), (min-width: 769px) {
       .bg-photo {
-        background-image: url('./bg-desktop.jpg?v=32');
+        background-image: url('./bg-desktop.jpg?v=33');
         background-size: contain;
         background-position: center center;
       }
@@ -136,7 +136,7 @@
       border-style: solid;
       border-color: transparent;
       border-width: 112px;
-      border-image-source: url('./frame-border.png?v=32');
+      border-image-source: url('./frame-border.png?v=33');
       border-image-slice: 340;
       border-image-repeat: round;
       opacity: 0.82;
@@ -865,6 +865,27 @@
       animation: fadeUp 0.28s ease both;
       overflow-y: auto;
     }
+    .focus-album-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      filter: brightness(0.48) contrast(1.06);
+      transition: opacity 0.4s ease;
+    }
+    .focus-album-bg.is-active {
+      opacity: 1;
+    }
+    .focus-album-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.58) 100%);
+    }
     .focus-top {
       width: 100%;
       max-width: 1360px;
@@ -1121,7 +1142,7 @@
     <!-- Üst Başlık -->
     <header class="topbar anim-in">
       <div class="brand">
-        <div class="brand-icon"><img src="./logo.png?v=32" alt="Logo" /></div>
+        <div class="brand-icon"><img src="./logo.png?v=33" alt="Logo" /></div>
         <div>
           <h1>YKS Sayısal Çalışma Asistanı</h1>
           <small>Animasyonlu Odak Modu · Spotify · Program · Konu Takibi</small>
@@ -1264,18 +1285,18 @@
           <!-- Kompakt Antika Analog Saat (Barok İbreler + Beyaz Halka) -->
           <div id="ring-stage" class="ring-stage">
             <div class="ring-wrap">
-              <img class="clock-frame-img" src="./clock-frame.png?v=32" alt="" />
+              <img class="clock-frame-img" src="./clock-frame.png?v=33" alt="" />
               <div class="clock-dial-inner">
                 <svg class="analog-svg" viewBox="0 0 200 200">
                   <circle class="ring-track" cx="100" cy="100" r="75.5" transform="rotate(-90 100 100)"></circle>
                   <circle id="ring-fill" class="ring-fill" cx="100" cy="100" r="75.5" stroke-dasharray="474.38" stroke-dashoffset="0" transform="rotate(-90 100 100)"></circle>
                   <!-- Barok Akrep -->
                   <g id="hand-hour" transform="rotate(0 100 100)">
-                    <image class="analog-hand-img" href="./hand-hour.png?v=32" x="17" y="17" width="166" height="166" />
+                    <image class="analog-hand-img" href="./hand-hour.png?v=33" x="17" y="17" width="166" height="166" />
                   </g>
                   <!-- Barok Yelkovan -->
                   <g id="hand-min" transform="rotate(300 100 100)">
-                    <image class="analog-hand-img" href="./hand-min.png?v=32" x="17" y="17" width="166" height="166" />
+                    <image class="analog-hand-img" href="./hand-min.png?v=33" x="17" y="17" width="166" height="166" />
                   </g>
                   <!-- İnce Saniye İbresi -->
                   <g id="hand-sec" transform="rotate(0 100 100)">
@@ -1610,6 +1631,7 @@
 
   <!-- TAM EKRAN ODAK MODU (Spotify Sağ Üstte + En Dış Barok Çerçeve) -->
   <div id="focus-overlay" class="focus-overlay hidden" role="dialog" aria-modal="true" aria-label="Tam Ekran Odak Modu">
+    <div id="focus-album-bg" class="focus-album-bg" aria-hidden="true"></div>
     <div class="page-frame" aria-hidden="true"></div>
     <div class="focus-top">
       <div class="row">
@@ -1652,22 +1674,22 @@
 
     <div class="focus-center">
       <!-- ÜSTTE ATATÜRK'ÜN GÖZÜ (Şeffaf, Işık Sızmasız, Büyük) -->
-      <img class="focus-eyes-img" src="./ataturk-goz.png?v=32" alt="Atatürk'ün gözleri — açtığın yolda gösterdiğin hedefe" />
+      <img class="focus-eyes-img" src="./ataturk-goz.png?v=33" alt="Atatürk'ün gözleri — açtığın yolda gösterdiğin hedefe" />
 
       <!-- ORTADA ANTİKA ANALOG SAAT (Barok Akrep + Yelkovan + Beyaz Halka) -->
       <div class="focus-ring-wrap">
-        <img class="clock-frame-img" src="./clock-frame.png?v=32" alt="" />
+        <img class="clock-frame-img" src="./clock-frame.png?v=33" alt="" />
         <div class="clock-dial-inner">
           <svg class="analog-svg" viewBox="0 0 200 200">
             <circle class="ring-track" cx="100" cy="100" r="75.5" transform="rotate(-90 100 100)"></circle>
             <circle id="focus-ring-fill" class="ring-fill" cx="100" cy="100" r="75.5" stroke-dasharray="474.38" stroke-dashoffset="0" transform="rotate(-90 100 100)"></circle>
             <!-- Barok Akrep -->
             <g id="focus-hand-hour" transform="rotate(0 100 100)">
-              <image href="./hand-hour.png?v=32" x="17" y="17" width="166" height="166" />
+              <image href="./hand-hour.png?v=33" x="17" y="17" width="166" height="166" />
             </g>
             <!-- Barok Yelkovan -->
             <g id="focus-hand-min" transform="rotate(300 100 100)">
-              <image href="./hand-min.png?v=32" x="17" y="17" width="166" height="166" />
+              <image href="./hand-min.png?v=33" x="17" y="17" width="166" height="166" />
             </g>
             <!-- İnce Saniye İbresi -->
             <g id="focus-hand-sec" transform="rotate(0 100 100)">
@@ -2636,8 +2658,9 @@
       ['btn-sp-prev', 'focus-sp-prev'].forEach((id) => document.getElementById(id).addEventListener('click', () => spCommand('prev')));
       ['btn-sp-playpause', 'focus-sp-play'].forEach((id) => document.getElementById(id).addEventListener('click', () => spCommand('toggle')));
 
-      // Spotify Albüm Kapağını Arka Plan Yap / Kaldır
+      // Spotify Albüm Kapağını Arka Plan Yap / Kaldır (Ana Sayfa + Tam Ekran Odak Modu)
       const bgPhotoEl = document.querySelector('.bg-photo');
+      const focusAlbumBgEl = document.getElementById('focus-album-bg');
       let spCurrentCoverUrl = localStorage.getItem('yks_sp_album_bg_url') || '';
       let spAlbumBgActive = localStorage.getItem('yks_sp_album_bg_on') === '1';
 
@@ -2649,15 +2672,27 @@
       }
 
       function applyAlbumBg(url) {
-        if (!bgPhotoEl) return;
         if (url) {
-          bgPhotoEl.style.backgroundImage = `url("${url.replace(/"/g, '\\"')}")`;
-          bgPhotoEl.classList.add('is-album-bg');
+          const safeUrl = `url("${url.replace(/"/g, '\\"')}")`;
+          if (bgPhotoEl) {
+            bgPhotoEl.style.backgroundImage = safeUrl;
+            bgPhotoEl.classList.add('is-album-bg');
+          }
+          if (focusAlbumBgEl) {
+            focusAlbumBgEl.style.backgroundImage = safeUrl;
+            focusAlbumBgEl.classList.add('is-active');
+          }
           localStorage.setItem('yks_sp_album_bg_url', url);
           localStorage.setItem('yks_sp_album_bg_on', '1');
         } else {
-          bgPhotoEl.style.backgroundImage = '';
-          bgPhotoEl.classList.remove('is-album-bg');
+          if (bgPhotoEl) {
+            bgPhotoEl.style.backgroundImage = '';
+            bgPhotoEl.classList.remove('is-album-bg');
+          }
+          if (focusAlbumBgEl) {
+            focusAlbumBgEl.style.backgroundImage = '';
+            focusAlbumBgEl.classList.remove('is-active');
+          }
           localStorage.setItem('yks_sp_album_bg_on', '0');
         }
         syncCoverBgRing();
@@ -3180,7 +3215,7 @@
 
       // Service Worker (eski önbellekleri temizleyip en güncel sürümü yükler)
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js?v=32').then((reg) => { reg.update(); }).catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=33').then((reg) => { reg.update(); }).catch(() => {});
       }
 
       // Init
