@@ -1,0 +1,20 @@
+{
+  "name": "YKS Sayısal Çalışma Asistanı",
+  "short_name": "YKS Asistan",
+  "description": "TYT + AYT Sayısal etüt sayacı, amaçlı süre kaydı, günlük program ve konu takip uygulaması.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1117",
+  "theme_color": "#6366f1",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
