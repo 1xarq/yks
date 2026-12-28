@@ -7,18 +7,18 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="YKS Asistan" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" href="./logo-icon.png" type="image/png" />
-  <link rel="apple-touch-icon" href="./logo-icon.png" />
+  <link rel="manifest" href="./manifest.json?v=8" />
+  <link rel="icon" href="./logo-icon.png?v=8" type="image/png" />
+  <link rel="apple-touch-icon" href="./logo-icon.png?v=8" />
   <title>YKS Sayısal Çalışma Asistanı</title>
   <style>
     :root {
       --bg: #000000;
-      --surface: rgba(12, 12, 16, 0.62);
-      --surface-solid: #0c0c10;
-      --surface-2: rgba(24, 24, 30, 0.58);
-      --border: rgba(255, 255, 255, 0.14);
-      --border-strong: rgba(239, 68, 68, 0.48);
+      --surface: rgba(8, 8, 12, 0.42);
+      --surface-solid: #0a0a0e;
+      --surface-2: rgba(16, 16, 22, 0.48);
+      --border: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(239, 68, 68, 0.55);
       --text: #f8fafc;
       --muted: #a1a1aa;
       --primary: #f4f4f5;
@@ -91,16 +91,16 @@
     .bg-photo {
       position: absolute;
       inset: 0;
-      background-image: url('./bg.jpg');
+      background-image: url('./bg.jpg?v=8');
       background-size: contain;
       background-repeat: no-repeat;
       background-position: center center;
-      opacity: 0.92;
+      opacity: 1;
       will-change: transform;
     }
     @media (min-aspect-ratio: 6/5), (min-width: 769px) {
       .bg-photo {
-        background-image: url('./bg-desktop.jpg');
+        background-image: url('./bg-desktop.jpg?v=8');
         background-size: contain;
         background-position: center center;
       }
@@ -108,7 +108,7 @@
     .bg-scrim {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.42) 100%);
+      background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.25) 100%);
     }
     html[data-theme="light"] .bg-stage { background: #f4f4f5; }
     html[data-theme="light"] .bg-photo { filter: invert(1); opacity: 0.25; }
@@ -143,16 +143,17 @@
     .app-shell {
       position: relative;
       z-index: 2;
-      max-width: 1180px;
+      max-width: 1760px;
+      width: 100%;
       margin: 0 auto;
-      padding: 16px 16px 56px;
+      padding: 16px 24px 56px;
     }
 
     /* Glassmorphism Cards */
     .glass {
       background: var(--surface);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(2.5px);
+      -webkit-backdrop-filter: blur(2.5px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
@@ -343,6 +344,57 @@
     /* Grid & Forms */
     .grid-2 { display: grid; grid-template-columns: 1.08fr 1fr; gap: 16px; align-items: start; }
     @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1.15fr) 390px;
+      gap: 16px;
+      align-items: start;
+    }
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+    .center-col { min-width: 0; }
+    @media (max-width: 1220px) {
+      .grid-3 { grid-template-columns: 1.05fr 1fr; }
+      .left-col { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .center-col { order: 1; }
+      .right-col { order: 2; }
+      .left-col { order: 3; grid-column: auto; display: flex; flex-direction: column; }
+    }
+    .mini-sched-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .mini-sched-item.done { opacity: 0.55; }
+    .mini-sched-item.done .mini-sched-title { text-decoration: line-through; }
+    .mini-sched-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .scratchpad {
+      width: 100%;
+      min-height: 118px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      resize: vertical;
+      outline: none;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .scratchpad:focus { border-color: var(--primary); }
     .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
     .card-title { margin: 0; font-size: 15px; font-weight: 700; }
 
@@ -647,8 +699,8 @@
       inset: 0;
       z-index: 1500;
       background:
-        radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.72)),
-        url('./bg.jpg') center center / contain no-repeat #000000;
+        radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.55)),
+        url('./bg.jpg?v=8') center center / contain no-repeat #000000;
       color: #f8fafc;
       display: flex;
       flex-direction: column;
@@ -661,8 +713,8 @@
     @media (min-aspect-ratio: 6/5), (min-width: 769px) {
       .focus-overlay {
         background:
-          radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.72)),
-          url('./bg-desktop.jpg') center center / contain no-repeat #000000;
+          radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.55)),
+          url('./bg-desktop.jpg?v=8') center center / contain no-repeat #000000;
       }
     }
     .focus-top {
@@ -828,7 +880,7 @@
     <!-- Üst Başlık -->
     <header class="topbar anim-in">
       <div class="brand">
-        <div class="brand-icon"><img src="./logo.png" alt="Logo" /></div>
+        <div class="brand-icon"><img src="./logo.png?v=8" alt="Logo" /></div>
         <div>
           <h1>YKS Sayısal Çalışma Asistanı</h1>
           <small>Animasyonlu Odak Modu · Spotify · Program · Konu Takibi</small>
@@ -873,11 +925,71 @@
       <button class="nav-btn" data-tab="stats" role="tab" type="button">📊 İstatistik &amp; Yedek</button>
     </nav>
 
-    <!-- TAB 1: SAYAÇ + SPOTIFY + ETÜT KAYDI -->
+    <!-- TAB 1: 3 SÜTUNLU GENİŞ EKRAN KOMUTA MERKEZİ -->
     <main id="tab-timer" class="tab-panel anim-in">
-      <div class="grid-2">
-        <!-- Sol: Animasyonlu Sayaç + Spotify -->
-        <section class="glass card">
+      <div class="grid-3">
+        <!-- SOL SÜTUN: Günlük Hedefler + Mini Program + Hızlı Notlar -->
+        <div class="left-col">
+          <!-- Günlük Hedeflerim -->
+          <section class="glass card">
+            <div class="card-header" style="margin-bottom: 10px;">
+              <h2 class="card-title">🎯 Günlük Hedeflerim</h2>
+              <span id="goal-streak-badge" class="badge badge-done">Aktif</span>
+            </div>
+
+            <div style="margin-bottom: 12px;">
+              <div class="row-between" style="font-size: 12px; margin-bottom: 4px;">
+                <span style="color: var(--muted);">Çalışma Süresi</span>
+                <span id="goal-time-label" style="font-weight: 700; font-family: monospace;">0 / 360 dk</span>
+              </div>
+              <div class="progress-track"><div id="goal-time-bar" class="progress-fill" style="width: 0%;"></div></div>
+            </div>
+
+            <div style="margin-bottom: 12px;">
+              <div class="row-between" style="font-size: 12px; margin-bottom: 4px;">
+                <span style="color: var(--muted);">Çözülen Soru</span>
+                <span id="goal-q-label" style="font-weight: 700; font-family: monospace;">0 / 150</span>
+              </div>
+              <div class="progress-track"><div id="goal-q-bar" class="progress-fill" style="width: 0%; background: var(--success);"></div></div>
+            </div>
+
+            <div class="row-between" style="gap: 6px; padding-top: 8px; border-top: 1px solid var(--border);">
+              <div class="row" style="gap: 4px;">
+                <button type="button" id="btn-quick-q10" class="btn btn-secondary btn-xs">+10 Soru</button>
+                <button type="button" id="btn-quick-q20" class="btn btn-secondary btn-xs">+20</button>
+              </div>
+              <div class="row" style="gap: 4px; font-size: 11px; color: var(--muted);">
+                <input id="input-goal-min" type="number" min="30" max="960" value="360" title="Günlük hedef dakika"
+                  class="input" style="width: 58px; padding: 3px 6px; font-size: 11px; text-align: center;" />
+                <span>dk</span>
+                <input id="input-goal-q" type="number" min="10" max="1000" value="150" title="Günlük hedef soru"
+                  class="input" style="width: 56px; padding: 3px 6px; font-size: 11px; text-align: center;" />
+                <span>soru</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bugünkü Program (Mini Hızlı Liste) -->
+          <section class="glass card">
+            <div class="card-header" style="margin-bottom: 10px;">
+              <h2 class="card-title">📋 Sıradaki Bloklar</h2>
+              <button type="button" id="btn-goto-schedule" class="btn btn-ghost btn-xs">Tümü →</button>
+            </div>
+            <div id="mini-schedule-list" class="list" style="gap: 6px;"></div>
+          </section>
+
+          <!-- Hızlı Not Defteri -->
+          <section class="glass card">
+            <div class="card-header" style="margin-bottom: 8px;">
+              <h2 class="card-title">📝 Hızlı Notlarım</h2>
+              <span id="notes-saved-hint" style="font-size: 11px; color: var(--muted);">Otomatik kayıt</span>
+            </div>
+            <textarea id="quick-notes-input" class="scratchpad" placeholder="Önemli formüller, yanlış yaptığın noktalar veya kendine notlar yaz..."></textarea>
+          </section>
+        </div>
+
+        <!-- ORTA SÜTUN: Animasyonlu Etüt & Pomodoro Sayacı -->
+        <section class="glass card center-col">
           <div class="card-header">
             <h2 class="card-title">Etüt &amp; Pomodoro Sayacı</h2>
             <div class="row">
@@ -1420,6 +1532,10 @@
         return {
           theme: 'dark',
           yksDate: '2027-06-19',
+          dailyGoalMin: 360,
+          dailyGoalQ: 150,
+          extraQuestionsToday: { date: todayStr(), count: 0 },
+          quickNotes: '',
           spotifyEmbed: 'https://open.spotify.com/embed/playlist/37i9dQZF1DWWQRwui0ExPn?utm_source=generator&theme=0',
           spotifyClientId: '',
           logs: [],
@@ -1436,6 +1552,12 @@
           return {
             theme: p.theme === 'light' ? 'light' : 'dark',
             yksDate: p.yksDate || '2027-06-19',
+            dailyGoalMin: Number(p.dailyGoalMin) || 360,
+            dailyGoalQ: Number(p.dailyGoalQ) || 150,
+            extraQuestionsToday: p.extraQuestionsToday && p.extraQuestionsToday.date === todayStr()
+              ? p.extraQuestionsToday
+              : { date: todayStr(), count: 0 },
+            quickNotes: typeof p.quickNotes === 'string' ? p.quickNotes : '',
             spotifyEmbed: p.spotifyEmbed || defaultState().spotifyEmbed,
             spotifyClientId: p.spotifyClientId || '',
             logs: Array.isArray(p.logs) ? p.logs : [],
@@ -2631,12 +2753,104 @@
         showToast('CSV indirildi');
       });
 
+      // ==================== SOL SÜTUN WIDGETLARI (HEDEFLER, MİNİ PROGRAM, NOTLAR) ====================
+      const inputGoalMin = document.getElementById('input-goal-min');
+      const inputGoalQ = document.getElementById('input-goal-q');
+      const quickNotesEl = document.getElementById('quick-notes-input');
+      const notesSavedHint = document.getElementById('notes-saved-hint');
+
+      inputGoalMin.addEventListener('change', () => {
+        state.dailyGoalMin = Math.max(30, Math.min(960, parseInt(inputGoalMin.value, 10) || 360));
+        inputGoalMin.value = state.dailyGoalMin;
+        saveState(); renderKPIs();
+      });
+      inputGoalQ.addEventListener('change', () => {
+        state.dailyGoalQ = Math.max(10, Math.min(1000, parseInt(inputGoalQ.value, 10) || 150));
+        inputGoalQ.value = state.dailyGoalQ;
+        saveState(); renderKPIs();
+      });
+      function addQuickQuestions(delta) {
+        const today = todayStr();
+        if (!state.extraQuestionsToday || state.extraQuestionsToday.date !== today) {
+          state.extraQuestionsToday = { date: today, count: 0 };
+        }
+        state.extraQuestionsToday.count = Math.max(0, state.extraQuestionsToday.count + delta);
+        saveState(); renderKPIs();
+        showToast(`+${delta} soru eklendi! 🎯`);
+      }
+      document.getElementById('btn-quick-q10').addEventListener('click', () => addQuickQuestions(10));
+      document.getElementById('btn-quick-q20').addEventListener('click', () => addQuickQuestions(20));
+      document.getElementById('btn-goto-schedule').addEventListener('click', () => switchTab('schedule'));
+
+      quickNotesEl.value = state.quickNotes || '';
+      let noteDebounce = null;
+      quickNotesEl.addEventListener('input', () => {
+        state.quickNotes = quickNotesEl.value;
+        notesSavedHint.textContent = 'Kaydediliyor...';
+        clearTimeout(noteDebounce);
+        noteDebounce = setTimeout(() => {
+          saveState();
+          notesSavedHint.textContent = 'Kaydedildi ✓';
+        }, 400);
+      });
+
+      function renderMiniSchedule() {
+        const box = document.getElementById('mini-schedule-list');
+        if (!state.schedule.length) {
+          box.innerHTML = `<div class="empty-state" style="padding:14px;">Program boş.</div>`;
+          return;
+        }
+        const pending = state.schedule.filter((i) => !i.done);
+        const list = (pending.length ? pending : state.schedule).slice(0, 6);
+        box.innerHTML = list.map((item) => `
+          <div class="mini-sched-item ${item.done ? 'done' : ''}">
+            <div class="row" style="gap: 7px; min-width: 0; flex: 1; flex-wrap: nowrap;">
+              <input type="checkbox" class="sched-check" style="margin-top:0;" data-mini-toggle="${item.id}" ${item.done ? 'checked' : ''} />
+              <div style="min-width: 0; flex: 1;">
+                <div style="font-size: 11px; color: var(--muted); font-family: monospace;">${esc(item.time)}</div>
+                <div class="mini-sched-title">${esc(item.title)}</div>
+              </div>
+            </div>
+            ${item.type === 'study' ? `<button type="button" class="btn btn-secondary btn-xs" data-mini-start="${item.id}" title="Sayaca gönder">▶</button>` : ''}
+          </div>
+        `).join('');
+        box.querySelectorAll('[data-mini-toggle]').forEach((c) => {
+          c.addEventListener('change', () => {
+            const t = state.schedule.find((i) => i.id === c.dataset.miniToggle);
+            if (t) { t.done = c.checked; saveState(); renderAll(); }
+          });
+        });
+        box.querySelectorAll('[data-mini-start]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const t = state.schedule.find((i) => i.id === b.dataset.miniStart);
+            if (t) launchTimerWith(t.subject, t.title, t.duration);
+          });
+        });
+      }
+
       function renderKPIs() {
         const today = todayStr(), tLogs = state.logs.filter((l) => l.date === today);
-        document.getElementById('kpi-today-time').textContent = fmtDuration(tLogs.reduce((a, l) => a + l.durationSec, 0));
+        const todaySec = tLogs.reduce((a, l) => a + l.durationSec, 0);
+        const todayMin = Math.round(todaySec / 60);
+        const extraQ = (state.extraQuestionsToday && state.extraQuestionsToday.date === today) ? state.extraQuestionsToday.count : 0;
+        const todayQ = tLogs.reduce((a, l) => a + (l.questions || 0), 0) + extraQ;
+        const totalQ = state.logs.reduce((a, l) => a + (l.questions || 0), 0) + extraQ;
+
+        document.getElementById('kpi-today-time').textContent = fmtDuration(todaySec);
         document.getElementById('kpi-today-sessions').textContent = `${tLogs.length} etüt kaydedildi`;
-        document.getElementById('kpi-today-questions').textContent = String(tLogs.reduce((a, l) => a + (l.questions || 0), 0));
-        document.getElementById('kpi-total-questions').textContent = `Toplam: ${state.logs.reduce((a, l) => a + (l.questions || 0), 0)} soru`;
+        document.getElementById('kpi-today-questions').textContent = String(todayQ);
+        document.getElementById('kpi-total-questions').textContent = `Toplam: ${totalQ} soru`;
+
+        // Left sidebar goal bars
+        inputGoalMin.value = state.dailyGoalMin;
+        inputGoalQ.value = state.dailyGoalQ;
+        const timePct = Math.min(100, Math.round((todayMin / (state.dailyGoalMin || 360)) * 100));
+        const qPct = Math.min(100, Math.round((todayQ / (state.dailyGoalQ || 150)) * 100));
+        document.getElementById('goal-time-label').textContent = `${todayMin} / ${state.dailyGoalMin} dk (${timePct}%)`;
+        document.getElementById('goal-time-bar').style.width = `${timePct}%`;
+        document.getElementById('goal-q-label').textContent = `${todayQ} / ${state.dailyGoalQ} (${qPct}%)`;
+        document.getElementById('goal-q-bar').style.width = `${qPct}%`;
+        document.getElementById('goal-streak-badge').textContent = (timePct >= 100 && qPct >= 100) ? 'Hedef Tamam! 🏆' : `%${Math.round((timePct + qPct) / 2)}`;
 
         const sTot = state.schedule.length, sDone = state.schedule.filter((i) => i.done).length;
         document.getElementById('kpi-sched-progress').textContent = `${sTot ? Math.round((sDone / sTot) * 100) : 0}%`;
@@ -2656,11 +2870,11 @@
         document.getElementById('yks-days-left').textContent = diffDays >= 0 ? String(diffDays) : '0';
       }
 
-      function renderAll() { renderKPIs(); renderLogs(); renderSchedule(); renderTopics(); renderStats(); }
+      function renderAll() { renderKPIs(); renderLogs(); renderSchedule(); renderMiniSchedule(); renderTopics(); renderStats(); }
 
-      // Service Worker
+      // Service Worker (eski önbellekleri temizleyip en güncel sürümü yükler)
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=9').then((reg) => { reg.update(); }).catch(() => {});
       }
 
       // Init
