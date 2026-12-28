@@ -1,0 +1,2589 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6366f1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="YKS Asistan" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>YKS Sayısal Çalışma Asistanı</title>
+  <style>
+    :root {
+      --bg: #090b12;
+      --surface: rgba(20, 24, 38, 0.78);
+      --surface-solid: #141826;
+      --surface-2: rgba(30, 36, 56, 0.72);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(129, 140, 248, 0.45);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-2: #a855f7;
+      --primary-glow: rgba(99, 102, 241, 0.45);
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --primary-fg: #ffffff;
+      --spotify: #1db954;
+      --spotify-soft: rgba(29, 185, 84, 0.16);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.15);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --radius: 16px;
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: rgba(255, 255, 255, 0.84);
+      --surface-solid: #ffffff;
+      --surface-2: rgba(241, 245, 249, 0.85);
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(79, 70, 229, 0.45);
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #4f46e5;
+      --primary-2: #9333ea;
+      --primary-glow: rgba(79, 70, 229, 0.28);
+      --primary-soft: rgba(79, 70, 229, 0.12);
+      --primary-fg: #ffffff;
+      --spotify: #16a34a;
+      --spotify-soft: rgba(22, 163, 74, 0.12);
+      --success: #16a34a;
+      --success-soft: rgba(22, 163, 74, 0.12);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.14);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    /* Animated Aurora & Particles Background */
+    .bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .aurora {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.34;
+      will-change: transform;
+    }
+    html[data-theme="light"] .aurora { opacity: 0.2; }
+    .aurora-1 {
+      width: 520px; height: 520px;
+      top: -160px; left: -120px;
+      background: radial-gradient(circle, var(--primary), transparent 70%);
+      animation: drift1 18s ease-in-out infinite alternate;
+    }
+    .aurora-2 {
+      width: 480px; height: 480px;
+      bottom: -160px; right: -100px;
+      background: radial-gradient(circle, var(--primary-2), transparent 70%);
+      animation: drift2 22s ease-in-out infinite alternate;
+    }
+    .aurora-3 {
+      width: 360px; height: 360px;
+      top: 40%; left: 48%;
+      background: radial-gradient(circle, var(--spotify), transparent 72%);
+      opacity: 0.14;
+      animation: drift3 26s ease-in-out infinite alternate;
+    }
+    @keyframes drift1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(90px, 60px) scale(1.16); }
+    }
+    @keyframes drift2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-80px, -70px) scale(1.14); }
+    }
+    @keyframes drift3 {
+      0% { transform: translate(-40px, 30px) scale(0.92); }
+      100% { transform: translate(60px, -50px) scale(1.1); }
+    }
+    #bg-canvas, #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #bg-canvas { z-index: 0; opacity: 0.6; }
+    #confetti-canvas { z-index: 2000; }
+
+    /* Entrance & Micro Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 var(--primary-glow); }
+      50% { box-shadow: 0 0 28px 4px var(--primary-glow); }
+    }
+    @keyframes eqBar {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .anim-in { animation: fadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 16px 56px;
+    }
+
+    /* Glassmorphism Cards */
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card { padding: 18px; }
+    .card:hover { border-color: rgba(129, 140, 248, 0.28); }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-icon {
+      width: 42px; height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      box-shadow: 0 6px 20px var(--primary-glow);
+      flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand small { color: var(--muted); font-size: 12px; display: block; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pill strong { color: var(--text); }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 760px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi-card { padding: 13px 15px; }
+    .kpi-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-value { font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+
+    /* Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 6px;
+      margin-bottom: 16px;
+    }
+    .nav-btn {
+      flex: 1 0 auto;
+      padding: 9px 14px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { color: var(--text); background: var(--surface-2); }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: var(--primary-fg);
+      box-shadow: 0 4px 16px var(--primary-glow);
+    }
+
+    /* Mobile Bottom Bar */
+    .mobile-nav { display: none; }
+    @media (max-width: 640px) {
+      .app-shell { padding: 12px 12px calc(86px + env(safe-area-inset-bottom, 0px)); }
+      .nav-tabs { display: none; }
+      .mobile-nav {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        position: fixed; left: 0; right: 0; bottom: 0;
+        background: var(--surface-solid);
+        border-top: 1px solid var(--border);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+        z-index: 900;
+        box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.3);
+      }
+      .mobile-nav-btn {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 2px; padding: 6px 4px; border: none; border-radius: 10px;
+        background: transparent; color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer;
+      }
+      .mobile-nav-btn .m-ico { font-size: 18px; line-height: 1.1; }
+      .mobile-nav-btn.active { color: var(--primary); background: var(--primary-soft); }
+      .toast { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); left: 12px; right: 12px; text-align: center; }
+    }
+
+    /* Grid & Forms */
+    .grid-2 { display: grid; grid-template-columns: 1.08fr 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .card-title { margin: 0; font-size: 15px; font-weight: 700; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .input, .select {
+      width: 100%; padding: 9px 11px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); outline: none; transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    .input:focus, .select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .row-between { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 10px; border: 1px solid transparent;
+      font-weight: 600; font-size: 13px; cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.15s, background 0.15s, border-color 0.15s, box-shadow 0.2s;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: var(--primary-fg);
+      box-shadow: 0 4px 16px var(--primary-glow);
+    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.94; }
+    .btn-spotify {
+      background: var(--spotify);
+      color: #052e16;
+      font-weight: 700;
+    }
+    .btn-spotify:hover:not(:disabled) { opacity: 0.92; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-secondary { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+    .btn-secondary:hover:not(:disabled) { border-color: var(--primary); }
+    .btn-ghost { background: transparent; border-color: var(--border); color: var(--muted); }
+    .btn-ghost:hover:not(:disabled) { color: var(--text); background: var(--surface-2); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-danger:hover:not(:disabled) { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+    .btn-xs { padding: 3px 8px; font-size: 12px; border-radius: 7px; }
+
+    .chip {
+      padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); font-size: 12px;
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .chip:hover { color: var(--text); border-color: var(--primary); }
+    .chip.active {
+      background: var(--primary-soft); border-color: var(--primary);
+      color: var(--text); font-weight: 600;
+    }
+
+    /* Animated Circular Timer Ring */
+    .ring-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 10px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .ring-stage.is-running {
+      border-color: var(--border-strong);
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+    .ring-wrap {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      display: grid;
+      place-items: center;
+    }
+    .ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    .ring-track {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 8;
+    }
+    .ring-fill {
+      fill: none;
+      stroke: url(#ringGrad);
+      stroke-width: 8;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.25s linear;
+    }
+    .ring-center {
+      position: relative;
+      text-align: center;
+      z-index: 2;
+      padding: 0 12px;
+    }
+    .timer-digits {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+    }
+    .timer-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    /* Spotify Dock */
+    .spotify-card {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid rgba(29, 185, 84, 0.32);
+    }
+    .sp-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--spotify);
+      display: inline-block;
+      box-shadow: 0 0 10px var(--spotify);
+    }
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 13px;
+    }
+    .eq-bars span {
+      width: 3px; height: 100%;
+      background: var(--spotify);
+      border-radius: 2px;
+      transform-origin: bottom;
+      animation: eqBar 0.9s ease-in-out infinite;
+    }
+    .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
+    .eq-bars.paused span { animation: none; transform: scaleY(0.35); }
+
+    .sp-now-playing {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+    .sp-cover {
+      width: 52px; height: 52px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--surface-2);
+      flex-shrink: 0;
+    }
+    .sp-track-info { flex: 1; min-width: 0; }
+    .sp-track-name { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sp-track-artist { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sp-ctrl-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: transform 0.14s, background 0.15s;
+    }
+    .sp-ctrl-btn:hover { background: var(--spotify-soft); border-color: var(--spotify); }
+    .sp-ctrl-btn:active { transform: scale(0.92); }
+    .sp-ctrl-btn.play { background: var(--spotify); color: #052e16; border-color: transparent; font-weight: 800; }
+
+    .sp-iframe-wrap {
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #121212;
+    }
+    .sp-tip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .sp-tip-bar a {
+      color: var(--spotify);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .sp-tip-bar a:hover { text-decoration: underline; }
+    .sp-profile-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .sp-avatar {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--spotify-soft);
+      flex-shrink: 0;
+    }
+    .sp-prog-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .sp-prog-fill {
+      height: 100%;
+      background: var(--spotify);
+      transition: width 0.5s linear;
+    }
+    .sp-playlists-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 0 2px;
+    }
+    .sp-pl-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .sp-pl-chip:hover { border-color: var(--spotify); background: var(--spotify-soft); }
+    .sp-pl-chip img { width: 20px; height: 20px; border-radius: 4px; object-fit: cover; }
+    .sp-search-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .sp-search-item:hover { border-color: var(--spotify); background: var(--spotify-soft); }
+    .sp-steps-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .sp-steps-box ol { margin: 6px 0 0 18px; padding: 0; }
+    .sp-steps-box li { margin-bottom: 4px; }
+    .sp-steps-box a { color: var(--spotify); font-weight: 600; }
+
+    /* FULLSCREEN FOCUS OVERLAY */
+    .focus-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: radial-gradient(circle at 25% 20%, rgba(99, 102, 241, 0.25), transparent 55%),
+                  radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.22), transparent 55%),
+                  #07090f;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: max(20px, env(safe-area-inset-top, 20px)) 20px max(22px, env(safe-area-inset-bottom, 22px));
+      animation: fadeUp 0.28s ease both;
+      overflow-y: auto;
+    }
+    .focus-top {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .focus-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 16px;
+      margin: auto 0;
+      padding: 16px 0;
+    }
+    .focus-ring-wrap {
+      position: relative;
+      width: min(330px, 76vw);
+      height: min(330px, 76vw);
+      display: grid;
+      place-items: center;
+    }
+    .focus-digits {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: clamp(3.2rem, 11vw, 5.4rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      text-shadow: 0 0 36px rgba(99, 102, 241, 0.45);
+    }
+    .focus-goal {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-weight: 600;
+      color: #e2e8f0;
+      max-width: 620px;
+    }
+    .focus-bottom {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+    .focus-spotify-dock {
+      width: 100%;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(20, 24, 38, 0.8);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(29, 185, 84, 0.35);
+    }
+
+    /* Badges, Lists, Schedule, Topics */
+    .save-banner {
+      margin-top: 14px; padding: 14px; border-radius: 12px;
+      background: var(--primary-soft); border: 1px solid var(--primary);
+      animation: fadeUp 0.25s ease both;
+    }
+    .badge {
+      display: inline-flex; align-items: center; padding: 2px 9px;
+      border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text); white-space: nowrap;
+    }
+    .badge-tyt { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
+    .badge-ayt { background: var(--warning-soft); border-color: transparent; color: var(--warning); }
+    .badge-done { background: var(--success-soft); border-color: transparent; color: var(--success); }
+    .badge-prog { background: var(--warning-soft); border-color: transparent; color: var(--warning); }
+    .badge-none { background: var(--surface-2); color: var(--muted); }
+
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .log-item, .sched-item, .topic-row {
+      padding: 12px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      transition: transform 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+    }
+    .log-item:hover, .sched-item:hover, .topic-row:hover { border-color: var(--border-strong); }
+    .log-reason { margin: 6px 0 3px; font-weight: 600; font-size: 14px; word-break: break-word; }
+    .log-note { font-size: 12px; color: var(--muted); }
+
+    .sched-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .sched-item.done { opacity: 0.6; }
+    .sched-item.done .sched-title { text-decoration: line-through; }
+    .sched-left { display: flex; align-items: flex-start; gap: 10px; min-width: 0; flex: 1; }
+    .sched-check { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
+    .sched-time { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--muted); }
+    .sched-title { font-weight: 600; font-size: 14px; }
+
+    .topic-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .topic-main { flex: 1 1 220px; min-width: 0; }
+    .topic-name { font-weight: 600; font-size: 14px; }
+    .topic-note-input {
+      margin-top: 5px; width: 100%; padding: 5px 8px; font-size: 12px;
+      border-radius: 7px; border: 1px solid transparent; background: var(--surface); color: var(--text);
+    }
+    .topic-note-input:focus { outline: none; border-color: var(--primary); }
+
+    .progress-track { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-2)); transition: width 0.3s ease; }
+
+    .bar-row { margin-bottom: 10px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+    .bar-track { height: 9px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-2)); border-radius: 999px; }
+
+    .hidden { display: none !important; }
+    .empty-state { text-align: center; padding: 26px 14px; color: var(--muted); font-size: 13px; border: 1px dashed var(--border); border-radius: 12px; }
+    .toast {
+      position: fixed; bottom: 18px; right: 18px;
+      background: var(--surface-solid); color: var(--text);
+      border: 1px solid var(--primary); padding: 10px 16px; border-radius: 12px;
+      font-size: 13px; font-weight: 600; box-shadow: var(--shadow);
+      z-index: 2100; opacity: 0; transform: translateY(10px);
+      pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora, .anim-in, .ring-stage.is-running, .eq-bars span { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hareketli Aurora & Parçacık Arka Plan -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+  </div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- SVG Gradient tanımı (halka sayacı için) -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#6366f1" />
+        <stop offset="55%" stop-color="#a855f7" />
+        <stop offset="100%" stop-color="#22c55e" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="app-shell">
+    <!-- Üst Başlık -->
+    <header class="topbar anim-in">
+      <div class="brand">
+        <div class="brand-icon">YKS</div>
+        <div>
+          <h1>YKS Sayısal Çalışma Asistanı</h1>
+          <small>Animasyonlu Odak Modu · Spotify · Program · Konu Takibi</small>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="pill">🎯 YKS'ye <strong id="yks-days-left">—</strong> gün</span>
+        <button id="btn-open-focus-top" class="btn btn-primary btn-sm" type="button">⛶ Tam Ekran Odak</button>
+        <button id="theme-toggle" class="btn btn-secondary btn-sm" type="button">☀️ Açık</button>
+      </div>
+    </header>
+
+    <!-- Özet Kartlar -->
+    <section class="kpi-grid anim-in">
+      <div class="glass kpi-card">
+        <div class="kpi-label">Bugünkü Net Çalışma</div>
+        <div class="kpi-value" id="kpi-today-time">0 dk</div>
+        <div class="kpi-sub" id="kpi-today-sessions">0 etüt kaydedildi</div>
+      </div>
+      <div class="glass kpi-card">
+        <div class="kpi-label">Bugün Çözülen Soru</div>
+        <div class="kpi-value" id="kpi-today-questions">0</div>
+        <div class="kpi-sub" id="kpi-total-questions">Toplam: 0 soru</div>
+      </div>
+      <div class="glass kpi-card">
+        <div class="kpi-label">Günlük Program</div>
+        <div class="kpi-value" id="kpi-sched-progress">0%</div>
+        <div class="kpi-sub" id="kpi-sched-count">0 / 0 tamamlandı</div>
+      </div>
+      <div class="glass kpi-card">
+        <div class="kpi-label">TYT + AYT Konular</div>
+        <div class="kpi-value" id="kpi-topic-progress">0%</div>
+        <div class="kpi-sub" id="kpi-topic-count">0 / 0 bitti</div>
+      </div>
+    </section>
+
+    <!-- Masaüstü Sekmeler -->
+    <nav class="glass nav-tabs anim-in" role="tablist">
+      <button class="nav-btn active" data-tab="timer" role="tab" type="button">⏱️ Sayaç &amp; Spotify</button>
+      <button class="nav-btn" data-tab="schedule" role="tab" type="button">📅 Günlük Program</button>
+      <button class="nav-btn" data-tab="topics" role="tab" type="button">📚 TYT / AYT Konular</button>
+      <button class="nav-btn" data-tab="stats" role="tab" type="button">📊 İstatistik &amp; Yedek</button>
+    </nav>
+
+    <!-- TAB 1: SAYAÇ + SPOTIFY + ETÜT KAYDI -->
+    <main id="tab-timer" class="tab-panel anim-in">
+      <div class="grid-2">
+        <!-- Sol: Animasyonlu Sayaç + Spotify -->
+        <section class="glass card">
+          <div class="card-header">
+            <h2 class="card-title">Etüt &amp; Pomodoro Sayacı</h2>
+            <div class="row">
+              <button type="button" id="mode-countdown" class="chip active">Geri Sayım</button>
+              <button type="button" id="mode-stopwatch" class="chip">Kronometre</button>
+              <button type="button" id="btn-enter-fullscreen" class="btn btn-secondary btn-xs" title="Tam Ekran Odak Modu (F)">⛶ Tam Ekran</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="timer-subject">Ders</label>
+            <select id="timer-subject" class="select"></select>
+          </div>
+          <div class="field">
+            <label for="timer-reason">Bu zamanı niye tutuyorsun? (Hedef / Konu / Not)</label>
+            <input id="timer-reason" class="input" type="text" placeholder="Örn: 1. Dereceden Denklemler 40 soru + yanlış analizi" />
+            <div class="row" style="margin-top: 6px;">
+              <button type="button" class="chip reason-chip" data-text="Konu çalışması + örnek soru">Konu Çalışma</button>
+              <button type="button" class="chip reason-chip" data-text="Soru çözümü">Soru Çözümü</button>
+              <button type="button" class="chip reason-chip" data-text="Paragraf hız testi">Paragraf</button>
+              <button type="button" class="chip reason-chip" data-text="Yanlış ve boş soru analizi">Yanlış Analizi</button>
+              <button type="button" class="chip reason-chip" data-text="Süreli branş denemesi">Branş Denemesi</button>
+            </div>
+          </div>
+
+          <div id="countdown-presets" class="field">
+            <label>Süre Seçimi</label>
+            <div class="row">
+              <button type="button" class="chip preset-min" data-min="25">25 dk</button>
+              <button type="button" class="chip preset-min" data-min="40">40 dk</button>
+              <button type="button" class="chip preset-min active" data-min="50">50 dk</button>
+              <button type="button" class="chip preset-min" data-min="10">10 dk Mola</button>
+              <button type="button" class="chip preset-min" data-min="15">15 dk Mola</button>
+              <input id="custom-min" class="input" type="number" min="1" max="240" value="50" style="width: 74px; padding: 5px 8px;" aria-label="Özel dakika" />
+              <span style="font-size: 12px; color: var(--muted);">dk</span>
+            </div>
+          </div>
+
+          <!-- Animasyonlu Halka Sayaç -->
+          <div id="ring-stage" class="ring-stage">
+            <div class="ring-wrap">
+              <svg class="ring-svg" viewBox="0 0 200 200">
+                <circle class="ring-track" cx="100" cy="100" r="88"></circle>
+                <circle id="ring-fill" class="ring-fill" cx="100" cy="100" r="88" stroke-dasharray="552.92" stroke-dashoffset="0"></circle>
+              </svg>
+              <div class="ring-center">
+                <div id="timer-display" class="timer-digits">50:00</div>
+                <div id="ring-sub" style="font-size: 12px; color: var(--muted); margin-top: 4px;">Geri Sayım</div>
+              </div>
+            </div>
+            <div id="timer-meta" class="timer-meta">Hazır · Tam ekran odak için <strong>F</strong> tuşuna basabilirsin</div>
+          </div>
+
+          <div class="row" style="justify-content: center;">
+            <button id="btn-start-pause" type="button" class="btn btn-primary" style="min-width: 126px;">▶ Başlat</button>
+            <button id="btn-finish-log" type="button" class="btn btn-success" disabled>✓ Bitir &amp; Not Et</button>
+            <button id="btn-reset-timer" type="button" class="btn btn-ghost">Sıfırla</button>
+          </div>
+
+          <!-- Kayıt Tamamlama Paneli -->
+          <div id="save-session-box" class="save-banner hidden">
+            <div class="row-between" style="margin-bottom: 8px;">
+              <strong>📝 Etüdü Kaydet</strong>
+              <span id="pending-duration-badge" class="badge badge-done">0 dk</span>
+            </div>
+            <div class="field" style="margin-bottom: 8px;">
+              <label for="save-reason-input">Ne çalıştın / Niye tuttun?</label>
+              <input id="save-reason-input" class="input" type="text" />
+            </div>
+            <div class="row" style="margin-bottom: 8px;">
+              <div style="flex: 1; min-width: 120px;">
+                <label style="font-size: 12px; color: var(--muted); font-weight: 600; display: block; margin-bottom: 4px;" for="save-questions-input">Çözülen Soru</label>
+                <input id="save-questions-input" class="input" type="number" min="0" max="1000" placeholder="Örn: 30" />
+              </div>
+              <div style="flex: 2; min-width: 160px;">
+                <label style="font-size: 12px; color: var(--muted); font-weight: 600; display: block; margin-bottom: 4px;" for="save-extra-note">Sonuç / Kendine Not</label>
+                <input id="save-extra-note" class="input" type="text" placeholder="Örn: 2 yanlış çıktı, yarın tekrar et" />
+              </div>
+            </div>
+            <div class="row" style="justify-content: flex-end;">
+              <button id="btn-cancel-save" type="button" class="btn btn-ghost btn-sm">Vazgeç</button>
+              <button id="btn-confirm-save" type="button" class="btn btn-primary btn-sm">Kaydet 🎉</button>
+            </div>
+          </div>
+
+          <!-- SPOTIFY KONTROL PANELİ -->
+          <div class="spotify-card">
+            <div class="row-between" style="margin-bottom: 8px;">
+              <div class="row" style="gap: 8px;">
+                <span class="sp-dot"></span>
+                <strong style="font-size: 13px;">Spotify &amp; Odak Müziği</strong>
+              </div>
+              <div class="row" style="gap: 6px;">
+                <button id="btn-ambient-toggle" type="button" class="chip" title="İnternetsiz odak yağmur/kahverengi gürültü sesi">🌧️ Odak Sesi</button>
+                <button id="btn-sp-mode-api" type="button" class="chip active">🎧 Cihaz Kontrolü</button>
+                <button id="btn-sp-mode-embed" type="button" class="chip">Çalma Listesi</button>
+              </div>
+            </div>
+
+            <!-- Mod A: Anında Çalışan Spotify Embed -->
+            <div id="sp-embed-panel" class="hidden">
+              <div class="row" style="margin-bottom: 8px;">
+                <button type="button" class="chip sp-preset" data-url="https://open.spotify.com/playlist/37i9dQZF1DX8NTLI2TtZa6">🎧 Intense Studying</button>
+                <button type="button" class="chip sp-preset" data-url="https://open.spotify.com/playlist/37i9dQZF1DWWQRwui0ExPn">☕ Lo-Fi Beats</button>
+                <button type="button" class="chip sp-preset" data-url="https://open.spotify.com/playlist/37i9dQZF1DWZeKCadgRdKQ">🧠 Deep Focus</button>
+              </div>
+              <div class="row">
+                <input id="sp-url-input" class="input" type="url" placeholder="Kendi Spotify şarkı / liste linkini yapıştır..." style="flex: 1; padding: 7px 10px; font-size: 12px;" />
+                <button id="btn-sp-load-url" type="button" class="btn btn-spotify btn-sm">Yükle</button>
+              </div>
+              <div class="sp-iframe-wrap">
+                <iframe id="sp-embed-frame" style="border-radius:12px; display:block;"
+                  src="https://open.spotify.com/embed/playlist/37i9dQZF1DWWQRwui0ExPn?utm_source=generator&theme=0"
+                  width="100%" height="152" frameBorder="0"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+              </div>
+              <div class="sp-tip-bar">
+                <span><strong>Preview</strong> (30 sn) görüyorsan önce bu tarayıcıda Spotify hesabına girip sayfayı yenile.</span>
+                <a href="https://open.spotify.com/" target="_blank" rel="noopener">Spotify'da Giriş Yap ↗</a>
+              </div>
+            </div>
+
+            <!-- Mod B: Kendi Spotify Hesabınla Giriş (O An Cihazda Çalan Müziği Yönet) -->
+            <div id="sp-api-panel">
+              <div id="sp-api-disconnected">
+                <div class="sp-steps-box">
+                  <strong style="color: var(--text);">Kendi Spotify Hesabını Bağla (Ücretsiz, 1 Dakika)</strong>
+                  <ol>
+                    <li>Siteyi canlıya aldıktan sonra <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Spotify Developer Dashboard</a>'a kendi hesabınla girip <strong>Create app</strong> de.</li>
+                    <li><strong>Redirect URIs</strong> kutusuna aşağıdaki adresi ekle ve kaydet:</li>
+                    <li>Oluşan <strong>Client ID</strong>'yi aşağıya yapıştırıp <strong>Spotify ile Giriş Yap</strong>'a bas.</li>
+                  </ol>
+                  <div class="row" style="margin-top: 8px; align-items: center;">
+                    <code id="sp-redirect-uri" style="flex:1; font-size: 11px; padding: 4px 7px; border-radius: 6px; background: var(--surface-2); color: var(--text); user-select: all; overflow-x: auto;"></code>
+                    <button id="btn-copy-redirect" type="button" class="btn btn-secondary btn-xs">Kopyala</button>
+                  </div>
+                </div>
+                <div class="row">
+                  <input id="sp-client-id-input" class="input" type="text" placeholder="Spotify Client ID yapıştır..." style="flex: 1; font-size: 12px; padding: 8px 10px;" />
+                  <button id="btn-sp-connect" type="button" class="btn btn-spotify btn-sm">Spotify ile Giriş Yap</button>
+                </div>
+              </div>
+
+              <div id="sp-api-connected" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
+                <!-- Profil Çubuğu -->
+                <div class="sp-profile-bar">
+                  <div class="row" style="gap: 8px; flex-wrap: nowrap; min-width: 0;">
+                    <img id="sp-avatar" class="sp-avatar" src="./icon.svg" alt="Profil" />
+                    <div style="min-width: 0;">
+                      <div id="sp-user-name" style="font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Spotify Hesabım</div>
+                      <div id="sp-user-plan" style="font-size: 11px; color: var(--muted);">Bağlı</div>
+                    </div>
+                  </div>
+                  <div class="row" style="gap: 6px;">
+                    <button id="btn-sp-refresh" type="button" class="btn btn-ghost btn-xs">↻ Yenile</button>
+                    <button id="btn-sp-disconnect" type="button" class="btn btn-danger btn-xs">Çıkış</button>
+                  </div>
+                </div>
+
+                <!-- Aktif Cihaz Seçici (Telefon / PC) -->
+                <div class="row" style="gap: 6px;">
+                  <select id="sp-device-select" class="select" style="flex: 1; font-size: 12px; padding: 6px 9px;" aria-label="Spotify cihazı">
+                    <option value="">🎧 Aktif cihaz aranıyor...</option>
+                  </select>
+                </div>
+
+                <!-- Şu An Çalan + Kontroller -->
+                <div class="sp-now-playing" style="margin-top: 0; flex-direction: column; align-items: stretch; gap: 8px;">
+                  <div class="row-between" style="flex-wrap: nowrap; gap: 10px;">
+                    <div class="row" style="flex: 1; min-width: 0; flex-wrap: nowrap; gap: 10px;">
+                      <img id="sp-cover" class="sp-cover" src="./icon.svg" alt="Albüm kapağı" />
+                      <div class="sp-track-info">
+                        <div class="row" style="gap: 6px; flex-wrap: nowrap;">
+                          <div id="sp-eq" class="eq-bars paused"><span></span><span></span><span></span></div>
+                          <div id="sp-track-name" class="sp-track-name">Spotify'da bir şarkı başlat</div>
+                        </div>
+                        <div id="sp-track-artist" class="sp-track-artist">Bağlı · Cihaz kontrolü hazır</div>
+                      </div>
+                    </div>
+                    <div class="row" style="gap: 4px; flex-wrap: nowrap;">
+                      <button id="btn-sp-shuffle" class="sp-ctrl-btn" type="button" title="Karıştır">🔀</button>
+                      <button id="btn-sp-prev" class="sp-ctrl-btn" type="button" title="Önceki şarkı">⏮</button>
+                      <button id="btn-sp-playpause" class="sp-ctrl-btn play" type="button" title="Oynat / Duraklat">⏯</button>
+                      <button id="btn-sp-next" class="sp-ctrl-btn" type="button" title="Sonraki şarkı">⏭</button>
+                      <button id="btn-sp-repeat" class="sp-ctrl-btn" type="button" title="Tekrarla">🔁</button>
+                    </div>
+                  </div>
+                  <div>
+                    <div id="sp-prog-track" class="sp-prog-track" style="cursor: pointer; height: 7px;" title="Şarkıda ileri/geri sarmak için tıkla"><div id="sp-prog-fill" class="sp-prog-fill" style="width: 0%;"></div></div>
+                    <div class="row-between" style="font-size: 11px; color: var(--muted); margin-top: 4px;">
+                      <span id="sp-time-cur" style="font-family: monospace;">0:00</span>
+                      <label class="row" style="gap: 5px; font-size: 11px;">
+                        🔊 <input id="sp-volume" type="range" min="0" max="100" value="70" style="width: 78px; accent-color: var(--spotify);" aria-label="Ses seviyesi" />
+                      </label>
+                      <span id="sp-time-tot" style="font-family: monospace;">0:00</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Kendi Çalma Listelerin -->
+                <div>
+                  <div style="font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px;">📚 Kendi Çalma Listelerin</div>
+                  <div id="sp-playlists-strip" class="sp-playlists-strip">
+                    <span style="font-size: 12px; color: var(--muted);">Listeler yükleniyor...</span>
+                  </div>
+                </div>
+
+                <!-- Şarkı Ara & Çal -->
+                <div>
+                  <div class="row" style="margin-bottom: 6px;">
+                    <input id="sp-search-input" class="input" type="search" placeholder="Spotify'da şarkı veya sanatçı ara..." style="flex: 1; font-size: 12px; padding: 7px 10px;" />
+                    <button id="btn-sp-search" type="button" class="btn btn-secondary btn-sm">Ara</button>
+                  </div>
+                  <div id="sp-search-results" class="list" style="gap: 5px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sağ: Tutulan Süre ve Not Defteri -->
+        <section class="glass card">
+          <div class="card-header">
+            <h2 class="card-title">Tutulan Süreler &amp; Notlar</h2>
+            <button id="btn-toggle-manual" type="button" class="btn btn-secondary btn-sm">+ Manuel Ekle</button>
+          </div>
+
+          <div id="manual-log-form" class="hidden" style="padding: 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); margin-bottom: 12px;">
+            <div class="row" style="margin-bottom: 8px;">
+              <select id="manual-subject" class="select" style="flex: 1.4; min-width: 130px;"></select>
+              <input id="manual-minutes" class="input" type="number" min="1" max="600" placeholder="Dakika" style="width: 90px;" />
+              <input id="manual-questions" class="input" type="number" min="0" max="1000" placeholder="Soru" style="width: 85px;" />
+            </div>
+            <input id="manual-reason" class="input" type="text" placeholder="Bu süreyi ne için harcadın?" style="margin-bottom: 8px;" />
+            <div class="row" style="justify-content: flex-end;">
+              <button id="btn-manual-cancel" type="button" class="btn btn-ghost btn-sm">İptal</button>
+              <button id="btn-manual-save" type="button" class="btn btn-primary btn-sm">Ekle</button>
+            </div>
+          </div>
+
+          <div class="row" style="margin-bottom: 12px;">
+            <button type="button" class="chip log-filter active" data-range="today">Bugün</button>
+            <button type="button" class="chip log-filter" data-range="all">Tüm Günler</button>
+            <select id="log-subject-filter" class="select" style="flex: 1; min-width: 140px; padding: 6px 9px; font-size: 12px;">
+              <option value="ALL">Tüm Dersler</option>
+            </select>
+          </div>
+
+          <div id="logs-container" class="list"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- TAB 2: GÜNLÜK PROGRAM -->
+    <main id="tab-schedule" class="tab-panel hidden anim-in">
+      <section class="glass card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Günlük Çalışma Programı</h2>
+            <small style="color: var(--muted);">Tik at, düzenle veya tek tıkla sayaca gönder.</small>
+          </div>
+          <div class="row">
+            <button id="btn-reset-checks" type="button" class="btn btn-ghost btn-sm">Tikleri Temizle</button>
+            <button id="btn-restore-schedule" type="button" class="btn btn-secondary btn-sm">Varsayılan Program</button>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <div class="row-between" style="font-size: 12px; color: var(--muted); margin-bottom: 5px;">
+            <span id="sched-summary-text">0 / 0 blok tamamlandı</span>
+            <span id="sched-summary-pct" style="font-weight: 700; color: var(--text);">0%</span>
+          </div>
+          <div class="progress-track"><div id="sched-progress-bar" class="progress-fill" style="width: 0%;"></div></div>
+        </div>
+
+        <form id="add-sched-form" class="row" style="padding: 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); margin-bottom: 14px;">
+          <input id="sched-time-input" class="input" type="text" placeholder="16:20 - 17:10" style="width: 120px;" required />
+          <select id="sched-type-input" class="select" style="width: 125px;">
+            <option value="study">📚 Çalışma</option>
+            <option value="break">☕ Mola</option>
+            <option value="meal">🍽️ Yemek</option>
+          </select>
+          <select id="sched-subject-input" class="select" style="width: 145px;"></select>
+          <input id="sched-title-input" class="input" type="text" placeholder="Görev / hedef (Örn: AYT Fonksiyon 30 soru)" style="flex: 1; min-width: 180px;" required />
+          <input id="sched-dur-input" class="input" type="number" min="5" max="180" value="50" style="width: 72px;" title="Dakika" />
+          <button type="submit" class="btn btn-primary btn-sm">+ Ekle</button>
+        </form>
+
+        <div id="schedule-list" class="list"></div>
+      </section>
+    </main>
+
+    <!-- TAB 3: TYT / AYT SAYISAL KONULAR -->
+    <main id="tab-topics" class="tab-panel hidden anim-in">
+      <section class="glass card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">TYT + AYT Sayısal Konu Takibi</h2>
+            <small style="color: var(--muted);">Durum butonuna tıkla: Başlanmadı → Çalışılıyor → Tamamlandı</small>
+          </div>
+          <div class="row">
+            <button type="button" class="chip exam-filter active" data-exam="TYT">TYT</button>
+            <button type="button" class="chip exam-filter" data-exam="AYT">AYT Sayısal</button>
+            <button type="button" class="chip exam-filter" data-exam="ALL">Hepsi</button>
+          </div>
+        </div>
+
+        <div class="row" style="margin-bottom: 12px;">
+          <div id="topic-subject-chips" class="row" style="flex: 1;"></div>
+          <input id="topic-search" class="input" type="search" placeholder="Konu ara..." style="width: 210px;" />
+        </div>
+
+        <div style="padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); margin-bottom: 14px;">
+          <div class="row-between" style="font-size: 12px; margin-bottom: 5px;">
+            <span id="topic-filter-summary" style="font-weight: 600;">Seçili konular</span>
+            <span id="topic-filter-counts" style="color: var(--muted);">0 bitti · 0 devam</span>
+          </div>
+          <div class="progress-track"><div id="topic-filter-bar" class="progress-fill" style="width: 0%; background: var(--success);"></div></div>
+        </div>
+
+        <div id="topics-container" class="list"></div>
+      </section>
+    </main>
+
+    <!-- TAB 4: İSTATİSTİK & YEDEK -->
+    <main id="tab-stats" class="tab-panel hidden anim-in">
+      <div class="grid-2">
+        <section class="glass card">
+          <div class="card-header">
+            <h2 class="card-title">Derslere Göre Çalışma Süresi</h2>
+            <div class="row">
+              <button type="button" class="chip stats-range active" data-range="today">Bugün</button>
+              <button type="button" class="chip stats-range" data-range="all">Tüm Zamanlar</button>
+            </div>
+          </div>
+          <div id="subject-bars"></div>
+        </section>
+
+        <section class="glass card">
+          <div class="card-header"><h2 class="card-title">Ayarlar &amp; Veri Yedekleme</h2></div>
+          <div class="field">
+            <label for="yks-date-input">Hedef YKS Tarihi</label>
+            <div class="row">
+              <input id="yks-date-input" class="input" type="date" style="flex: 1;" />
+              <button id="btn-save-yks-date" type="button" class="btn btn-secondary btn-sm">Güncelle</button>
+            </div>
+          </div>
+          <div style="padding-top: 12px; border-top: 1px solid var(--border); margin-top: 12px;">
+            <p style="margin: 0 0 10px; font-size: 13px; color: var(--muted);">
+              Verilerin otomatik olarak kaydedilir. Başka cihaza taşırken JSON yedek indirebilirsin.
+            </p>
+            <div class="row">
+              <button id="btn-export-json" type="button" class="btn btn-primary btn-sm">⬇ JSON Yedek İndir</button>
+              <label class="btn btn-secondary btn-sm" style="cursor: pointer;">
+                ⬆ JSON Yedek Yükle
+                <input id="input-import-json" type="file" accept="application/json" class="hidden" />
+              </label>
+              <button id="btn-export-csv" type="button" class="btn btn-ghost btn-sm">📄 CSV İndir</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- TAM EKRAN ODAK MODU -->
+  <div id="focus-overlay" class="focus-overlay hidden" role="dialog" aria-modal="true" aria-label="Tam Ekran Odak Modu">
+    <div class="focus-top">
+      <div class="row">
+        <span id="focus-subject-badge" class="badge badge-tyt" style="font-size: 13px; padding: 4px 12px;">TYT Matematik</span>
+        <span id="focus-mode-badge" class="badge" style="background: rgba(255,255,255,0.08); color: #cbd5e1;">Geri Sayım</span>
+      </div>
+      <div class="row">
+        <button id="focus-ambient-btn" type="button" class="btn btn-secondary btn-sm" style="background: rgba(255,255,255,0.08); color:#f8fafc;">🌧️ Odak Sesi</button>
+        <button id="focus-toggle-sp" type="button" class="btn btn-spotify btn-sm">🎵 Spotify</button>
+        <button id="focus-exit-btn" type="button" class="btn btn-ghost btn-sm" style="color: #e2e8f0; border-color: rgba(255,255,255,0.2);">✕ Çık (Esc)</button>
+      </div>
+    </div>
+
+    <div class="focus-center">
+      <div class="focus-ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 200 200">
+          <circle class="ring-track" cx="100" cy="100" r="88" style="stroke: rgba(255,255,255,0.12);"></circle>
+          <circle id="focus-ring-fill" class="ring-fill" cx="100" cy="100" r="88" stroke-dasharray="552.92" stroke-dashoffset="0"></circle>
+        </svg>
+        <div class="ring-center">
+          <div id="focus-digits" class="focus-digits">50:00</div>
+          <div id="focus-elapsed-sub" style="font-size: 13px; color: #94a3b8; margin-top: 6px; font-family: monospace;">Geçen: 00:00</div>
+        </div>
+      </div>
+
+      <div id="focus-goal-text" class="focus-goal">Hedefini yaz ve odaklan</div>
+
+      <div class="row" style="justify-content: center;">
+        <button id="focus-start-pause" type="button" class="btn btn-primary" style="min-width: 140px; padding: 11px 20px; font-size: 15px;">▶ Başlat</button>
+        <button id="focus-finish-btn" type="button" class="btn btn-success" style="padding: 11px 18px; font-size: 14px;" disabled>✓ Bitir &amp; Not Et</button>
+      </div>
+    </div>
+
+    <div class="focus-bottom">
+      <div id="focus-spotify-dock" class="focus-spotify-dock">
+        <!-- Canlı API bağlıysa üstte mini oynatıcı -->
+        <div id="focus-sp-live" class="hidden">
+          <div class="row-between" style="flex-wrap: nowrap;">
+            <div class="row" style="min-width: 0; flex: 1; flex-wrap: nowrap;">
+              <img id="focus-sp-cover" class="sp-cover" src="./icon.svg" alt="" style="width: 44px; height: 44px;" />
+              <div class="sp-track-info">
+                <div id="focus-sp-track" class="sp-track-name" style="color: #fff;">Şarkı bekleniyor</div>
+                <div id="focus-sp-artist" class="sp-track-artist" style="color: #94a3b8;">Spotify bağlı</div>
+              </div>
+            </div>
+            <div class="row" style="gap: 6px; flex-wrap: nowrap;">
+              <button id="focus-sp-prev" class="sp-ctrl-btn" type="button">⏮</button>
+              <button id="focus-sp-play" class="sp-ctrl-btn play" type="button">⏯</button>
+              <button id="focus-sp-next" class="sp-ctrl-btn" type="button">⏭</button>
+            </div>
+          </div>
+        </div>
+        <!-- Bağlı değilse kompakt Spotify Embed -->
+        <div id="focus-sp-embed-wrap">
+          <iframe id="focus-sp-iframe" style="border-radius:10px; display:block;"
+            src="https://open.spotify.com/embed/playlist/37i9dQZF1DWWQRwui0ExPn?utm_source=generator&theme=0"
+            width="100%" height="80" frameBorder="0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobil Alt Menü -->
+  <nav class="mobile-nav" aria-label="Mobil Menü">
+    <button class="mobile-nav-btn active" data-tab="timer" type="button"><span class="m-ico">⏱️</span><span>Sayaç</span></button>
+    <button class="mobile-nav-btn" data-tab="schedule" type="button"><span class="m-ico">📅</span><span>Program</span></button>
+    <button class="mobile-nav-btn" data-tab="topics" type="button"><span class="m-ico">📚</span><span>Konular</span></button>
+    <button class="mobile-nav-btn" data-tab="stats" type="button"><span class="m-ico">📊</span><span>Özet</span></button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'yks_sayisal_asistan_v1';
+      const SP_TOKEN_KEY = 'yks_spotify_token_v1';
+      const SP_VERIFIER_KEY = 'yks_spotify_verifier_v1';
+      const RING_CIRC = 2 * Math.PI * 88; // 552.92
+
+      const SUBJECTS = [
+        'TYT Türkçe', 'TYT Matematik', 'TYT Geometri', 'TYT Fizik', 'TYT Kimya', 'TYT Biyoloji', 'TYT Sosyal',
+        'AYT Matematik', 'AYT Geometri', 'AYT Fizik', 'AYT Kimya', 'AYT Biyoloji', 'Deneme', 'Genel Tekrar'
+      ];
+
+      const CURRICULUM = [
+        { exam: 'TYT', subject: 'TYT Türkçe', topics: [
+          'Sözcükte Anlam', 'Cümlede Anlam', 'Paragraf', 'Ses Bilgisi', 'Yazım Kuralları',
+          'Noktalama İşaretleri', 'Sözcükte Yapı', 'İsimler ve Zamirler', 'Sıfatlar ve Zarflar',
+          'Edat - Bağlaç - Ünlem', 'Fiiller ve Fiilimsiler', 'Cümlenin Ögeleri', 'Cümle Türleri', 'Anlatım Bozuklukları'
+        ]},
+        { exam: 'TYT', subject: 'TYT Matematik', topics: [
+          'Temel Kavramlar', 'Sayı Basamakları', 'Bölme ve Bölünebilme', 'EBOB - EKOK', 'Rasyonel Sayılar',
+          'Birinci Dereceden Denklemler', 'Basit Eşitsizlikler', 'Mutlak Değer', 'Üslü Sayılar', 'Köklü Sayılar',
+          'Çarpanlara Ayırma', 'Oran - Orantı', 'Sayı - Kesir - Yaş Problemleri', 'İşçi - Hareket - Yüzde - Karışım Problemleri',
+          'Kümeler', 'Mantık', 'Fonksiyonlar', 'Polinomlar', 'İkinci Dereceden Denklemler',
+          'Permütasyon - Kombinasyon - Binom', 'Olasılık', 'Veri ve İstatistik'
+        ]},
+        { exam: 'TYT', subject: 'TYT Geometri', topics: [
+          'Doğruda ve Üçgende Açılar', 'Dik ve Özel Üçgenler', 'İkizkenar ve Eşkenar Üçgen', 'Açıortay ve Kenarortay',
+          'Üçgende Eşlik ve Benzerlik', 'Üçgende Alan', 'Açı - Kenar Bağıntıları', 'Çokgenler ve Dörtgenler',
+          'Çember ve Daire', 'Katı Cisimler', 'Temel Analitik Geometri'
+        ]},
+        { exam: 'TYT', subject: 'TYT Fizik', topics: [
+          'Fizik Bilimine Giriş', 'Madde ve Özellikleri', 'Hareket ve Kuvvet', 'İş - Güç - Enerji',
+          'Isı - Sıcaklık - Genleşme', 'Elektrostatik', 'Elektrik Akımı ve Devreler', 'Basınç ve Kaldırma Kuvveti', 'Optik ve Dalgalar'
+        ]},
+        { exam: 'TYT', subject: 'TYT Kimya', topics: [
+          'Kimya Bilimi', 'Atom ve Periyodik Sistem', 'Kimyasal Türler Arası Etkileşimler', 'Maddenin Halleri',
+          'Doğa ve Kimya', 'Kimyanın Temel Kanunları ve Mol', 'Karışımlar', 'Asitler - Bazlar - Tuzlar & Kimya Her Yerde'
+        ]},
+        { exam: 'TYT', subject: 'TYT Biyoloji', topics: [
+          'Canlıların Ortak Özellikleri & Temel Bileşenler', 'Hücre ve Organeller', 'Canlılar Dünyası (Sınıflandırma)',
+          'Hücre Bölünmeleri (Mitoz - Mayoz)', 'Kalıtım', 'Ekosistem Ekolojisi'
+        ]},
+        { exam: 'TYT', subject: 'TYT Sosyal', topics: [
+          'Tarih (İlk Çağ - İnkılap Temelleri)', 'Coğrafya (Doğa - İklim - Nüfus - Harita)',
+          'Felsefe Kavramları ve Paragraf', 'Din Kültürü Temel Kavramlar'
+        ]},
+        { exam: 'AYT', subject: 'AYT Matematik', topics: [
+          'Polinomlar ve 2. Dereceden Denklemler', 'Parabol', 'Eşitsizlik Sistemleri', 'Fonksiyon Uygulamaları',
+          'Trigonometri', 'Logaritma', 'Diziler', 'Limit ve Süreklilik', 'Türev ve Uygulamaları',
+          'İntegral ve Uygulamaları', 'Permütasyon - Kombinasyon - Binom - Olasılık (İleri)', 'Analitik Geometri ve Çemberin Analitiği'
+        ]},
+        { exam: 'AYT', subject: 'AYT Fizik', topics: [
+          'Vektörler ve Bağıl Hareket', 'Newton Hareket Yasaları', 'Sabit İvmeli Hareket ve Atışlar',
+          'Enerji ve İtme - Momentum', 'Tork - Denge - Kütle Merkezi & Basit Makineler', 'Elektriksel Alan - Potansiyel & Sığa',
+          'Manyetizma ve Elektromanyetik İndüksiyon', 'Alternatif Akım ve Transformatörler', 'Çembersel Hareket ve Kütle Çekim',
+          'Basit Harmonik Hareket', 'Dalga Mekaniği', 'Atom Fiziği ve Radyoaktivite', 'Modern Fizik ve Uygulamaları'
+        ]},
+        { exam: 'AYT', subject: 'AYT Kimya', topics: [
+          'Modern Atom Teorisi', 'Gazlar', 'Sıvı Çözeltiler ve Çözünürlük', 'Kimyasal Tepkimelerde Enerji',
+          'Kimyasal Tepkimelerde Hız', 'Kimyasal Denge (Asit - Baz & Kçç)', 'Kimya ve Elektrik (Redoks - Piller - Elektroliz)',
+          'Karbon Kimyasına Giriş', 'Organik Bileşikler'
+        ]},
+        { exam: 'AYT', subject: 'AYT Biyoloji', topics: [
+          'Sinir Sistemi ve Duyu Organları', 'Endokrin Sistem', 'Destek ve Hareket Sistemi', 'Sindirim Sistemi',
+          'Dolaşım ve Bağışıklık Sistemi', 'Solunum Sistemi', 'Üriner Sistem', 'Üreme Sistemi ve Embriyonik Gelişim',
+          'Komünite ve Popülasyon Ekolojisi', 'Genden Proteine (Nükleik Asitler - Protein Sentezi)', 'Fotosentez - Hücresel Solunum & Bitki Biyolojisi'
+        ]}
+      ];
+
+      function defaultSchedule() {
+        return [
+          { id: 's1', time: '15:15 - 16:05', type: 'study', subject: 'TYT Türkçe', title: '25 Paragraf + Dil Bilgisi Tekrarı', duration: 50, done: false },
+          { id: 's2', time: '16:05 - 16:20', type: 'break', subject: 'Genel Tekrar', title: 'Kısa Mola (su iç, gözünü dinlendir)', duration: 15, done: false },
+          { id: 's3', time: '16:20 - 17:10', type: 'study', subject: 'TYT Matematik', title: '1. Dereceden Denklemler (Konu + Örnek)', duration: 50, done: false },
+          { id: 's4', time: '17:10 - 17:20', type: 'break', subject: 'Genel Tekrar', title: 'Kısa Mola', duration: 10, done: false },
+          { id: 's5', time: '17:20 - 18:10', type: 'study', subject: 'TYT Matematik', title: '1. Dereceden Denklemler (Soru Çözümü)', duration: 50, done: false },
+          { id: 's6', time: '18:10 - 18:25', type: 'break', subject: 'Genel Tekrar', title: 'Ara Öğün & Mola', duration: 15, done: false },
+          { id: 's7', time: '18:25 - 19:15', type: 'study', subject: 'TYT Fizik', title: 'Konu Tekrarı + 2 Test', duration: 50, done: false },
+          { id: 's8', time: '19:15 - 20:05', type: 'meal', subject: 'Genel Tekrar', title: 'Akşam Yemeği (KYK Yemekhane)', duration: 50, done: false },
+          { id: 's9', time: '20:05 - 20:55', type: 'study', subject: 'AYT Matematik', title: 'AYT Konu + Soru Pratiği', duration: 50, done: false },
+          { id: 's10', time: '20:55 - 21:10', type: 'break', subject: 'Genel Tekrar', title: 'Çay / Dinlenme Molası', duration: 15, done: false },
+          { id: 's11', time: '21:10 - 22:00', type: 'study', subject: 'TYT Kimya', title: 'Konu Özeti + Soru Çözümü', duration: 50, done: false },
+          { id: 's12', time: '22:00 - 22:20', type: 'break', subject: 'Genel Tekrar', title: 'Uzun Mola + Hafif Atıştırmalık', duration: 20, done: false },
+          { id: 's13', time: '22:20 - 23:10', type: 'study', subject: 'Deneme', title: 'Süreli Branş Testi (Matematik / Fen)', duration: 50, done: false },
+          { id: 's14', time: '23:10 - 23:20', type: 'break', subject: 'Genel Tekrar', title: 'Kısa Mola', duration: 10, done: false },
+          { id: 's15', time: '23:20 - 00:00', type: 'study', subject: 'Genel Tekrar', title: 'Yanlış Analizi + Yarının Planı', duration: 40, done: false }
+        ];
+      }
+
+      const todayStr = () => {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      };
+
+      function defaultState() {
+        return {
+          theme: 'dark',
+          yksDate: '2027-06-19',
+          spotifyEmbed: 'https://open.spotify.com/embed/playlist/37i9dQZF1DWWQRwui0ExPn?utm_source=generator&theme=0',
+          spotifyClientId: '',
+          logs: [],
+          schedule: defaultSchedule(),
+          topics: {}
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const p = JSON.parse(raw);
+          return {
+            theme: p.theme === 'light' ? 'light' : 'dark',
+            yksDate: p.yksDate || '2027-06-19',
+            spotifyEmbed: p.spotifyEmbed || defaultState().spotifyEmbed,
+            spotifyClientId: p.spotifyClientId || '',
+            logs: Array.isArray(p.logs) ? p.logs : [],
+            schedule: Array.isArray(p.schedule) ? p.schedule : defaultSchedule(),
+            topics: p.topics && typeof p.topics === 'object' ? p.topics : {}
+          };
+        } catch (_) { return defaultState(); }
+      }
+
+      let state = loadState();
+      function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} }
+
+      // Toast
+      let toastTimer = null;
+      const toastEl = document.getElementById('toast');
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2500);
+      }
+
+      // Theme
+      const themeBtn = document.getElementById('theme-toggle');
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        themeBtn.textContent = state.theme === 'dark' ? '☀️ Açık' : '🌙 Koyu';
+      }
+      themeBtn.addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState(); applyTheme();
+      });
+
+      // Helpers
+      const pad = (n) => String(n).padStart(2, '0');
+      const fmtClock = (ts) => { const d = new Date(ts); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+      const fmtDuration = (sec) => {
+        const s = Math.max(0, Math.round(sec));
+        const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+        if (h > 0) return `${h} sa ${m} dk`;
+        if (m > 0) return r > 0 && m < 5 ? `${m} dk ${r} sn` : `${m} dk`;
+        return `${r} sn`;
+      };
+      const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+      ['timer-subject', 'manual-subject', 'sched-subject-input'].forEach((id) => {
+        document.getElementById(id).innerHTML = SUBJECTS.map((s) => `<option value="${s}">${s}</option>`).join('');
+      });
+      document.getElementById('log-subject-filter').innerHTML = '<option value="ALL">Tüm Dersler</option>' +
+        SUBJECTS.map((s) => `<option value="${s}">${s}</option>`).join('');
+
+      // ==================== ANIMATED BACKGROUND PARTICLES ====================
+      (function initParticles() {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0;
+        const dots = [];
+        function resize() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+        const count = Math.min(44, Math.floor((window.innerWidth * window.innerHeight) / 28000));
+        for (let i = 0; i < count; i++) {
+          dots.push({
+            x: Math.random() * w, y: Math.random() * h,
+            r: Math.random() * 1.8 + 0.6,
+            vx: (Math.random() - 0.5) * 0.28,
+            vy: (Math.random() - 0.5) * 0.28,
+            a: Math.random() * 0.45 + 0.15
+          });
+        }
+        function draw() {
+          ctx.clearRect(0, 0, w, h);
+          const color = state.theme === 'light' ? '79, 70, 229' : '165, 180, 252';
+          for (let i = 0; i < dots.length; i++) {
+            const d = dots[i];
+            d.x += d.vx; d.y += d.vy;
+            if (d.x < 0) d.x = w; if (d.x > w) d.x = 0;
+            if (d.y < 0) d.y = h; if (d.y > h) d.y = 0;
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${color}, ${d.a})`;
+            ctx.fill();
+          }
+          requestAnimationFrame(draw);
+        }
+        draw();
+      })();
+
+      // ==================== CONFETTI CELEBRATION ====================
+      function fireConfetti() {
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ['#6366f1', '#a855f7', '#22c55e', '#f59e0b', '#38bdf8'];
+        const pieces = Array.from({ length: 75 }, () => ({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 200,
+          y: canvas.height * 0.45,
+          vx: (Math.random() - 0.5) * 11,
+          vy: -Math.random() * 11 - 4,
+          size: Math.random() * 6 + 4,
+          rot: Math.random() * 360,
+          vr: (Math.random() - 0.5) * 12,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 1
+        }));
+        function step() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let alive = false;
+          pieces.forEach((p) => {
+            if (p.life <= 0) return;
+            alive = true;
+            p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.rot += p.vr; p.life -= 0.015;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            ctx.restore();
+          });
+          if (alive) requestAnimationFrame(step);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        step();
+      }
+
+      // ==================== AMBIENT FOCUS SOUND (WEB AUDIO) ====================
+      let ambientCtx = null, ambientGain = null, ambientOn = false;
+      const btnAmbient = document.getElementById('btn-ambient-toggle');
+      const btnFocusAmbient = document.getElementById('focus-ambient-btn');
+
+      function toggleAmbient() {
+        try {
+          if (ambientOn) {
+            if (ambientCtx) { ambientCtx.close(); ambientCtx = null; }
+            ambientOn = false;
+            btnAmbient.classList.remove('active');
+            btnAmbient.textContent = '🌧️ Odak Sesi';
+            btnFocusAmbient.textContent = '🌧️ Odak Sesi';
+          } else {
+            ambientCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const bufSize = ambientCtx.sampleRate * 2;
+            const buf = ambientCtx.createBuffer(1, bufSize, ambientCtx.sampleRate);
+            const data = buf.getChannelData(0);
+            let lastOut = 0;
+            for (let i = 0; i < bufSize; i++) {
+              const white = Math.random() * 2 - 1;
+              data[i] = (lastOut + 0.02 * white) / 1.02;
+              lastOut = data[i];
+              data[i] *= 2.4;
+            }
+            const src = ambientCtx.createBufferSource();
+            src.buffer = buf; src.loop = true;
+            const filter = ambientCtx.createBiquadFilter();
+            filter.type = 'lowpass'; filter.frequency.value = 420;
+            ambientGain = ambientCtx.createGain();
+            ambientGain.gain.value = 0.14;
+            src.connect(filter); filter.connect(ambientGain); ambientGain.connect(ambientCtx.destination);
+            src.start();
+            ambientOn = true;
+            btnAmbient.classList.add('active');
+            btnAmbient.textContent = '🌧️ Ses Açık';
+            btnFocusAmbient.textContent = '🌧️ Ses Açık';
+          }
+        } catch (_) { showToast('Ses başlatılamadı'); }
+      }
+      btnAmbient.addEventListener('click', toggleAmbient);
+      btnFocusAmbient.addEventListener('click', toggleAmbient);
+
+      // ==================== TAB NAVIGATION ====================
+      const navBtns = document.querySelectorAll('.nav-btn, .mobile-nav-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      function switchTab(name) {
+        navBtns.forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
+        tabPanels.forEach((p) => p.classList.toggle('hidden', p.id !== `tab-${name}`));
+        if (name === 'stats') renderStats();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      navBtns.forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+      // ==================== TIMER + FULLSCREEN FOCUS ====================
+      let timerMode = 'countdown';
+      let targetSeconds = 50 * 60;
+      let elapsedMs = 0;
+      let running = false;
+      let startPerf = 0;
+      let sessionStartEpoch = null;
+      let rafId = null;
+      let pendingSession = null;
+      let isFocusOpen = false;
+
+      const elModeCountdown = document.getElementById('mode-countdown');
+      const elModeStopwatch = document.getElementById('mode-stopwatch');
+      const elPresetsWrap = document.getElementById('countdown-presets');
+      const elCustomMin = document.getElementById('custom-min');
+      const elTimerSubject = document.getElementById('timer-subject');
+      const elTimerReason = document.getElementById('timer-reason');
+      const elTimerDisplay = document.getElementById('timer-display');
+      const elRingStage = document.getElementById('ring-stage');
+      const elRingFill = document.getElementById('ring-fill');
+      const elRingSub = document.getElementById('ring-sub');
+      const elTimerMeta = document.getElementById('timer-meta');
+      const btnStartPause = document.getElementById('btn-start-pause');
+      const btnFinishLog = document.getElementById('btn-finish-log');
+      const btnResetTimer = document.getElementById('btn-reset-timer');
+
+      // Fullscreen elements
+      const focusOverlay = document.getElementById('focus-overlay');
+      const focusDigits = document.getElementById('focus-digits');
+      const focusRingFill = document.getElementById('focus-ring-fill');
+      const focusElapsedSub = document.getElementById('focus-elapsed-sub');
+      const focusSubjectBadge = document.getElementById('focus-subject-badge');
+      const focusModeBadge = document.getElementById('focus-mode-badge');
+      const focusGoalText = document.getElementById('focus-goal-text');
+      const focusStartPause = document.getElementById('focus-start-pause');
+      const focusFinishBtn = document.getElementById('focus-finish-btn');
+      const focusSpotifyDock = document.getElementById('focus-spotify-dock');
+
+      const saveBox = document.getElementById('save-session-box');
+      const pendingDurationBadge = document.getElementById('pending-duration-badge');
+      const saveReasonInput = document.getElementById('save-reason-input');
+      const saveQuestionsInput = document.getElementById('save-questions-input');
+      const saveExtraNote = document.getElementById('save-extra-note');
+
+      function playChime() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          [0, 0.22, 0.44].forEach((offset) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine'; osc.frequency.value = 880;
+            gain.gain.setValueAtTime(0.14, ctx.currentTime + offset);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.18);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + offset); osc.stop(ctx.currentTime + offset + 0.19);
+          });
+        } catch (_) {}
+      }
+
+      const curMs = () => running ? elapsedMs + (performance.now() - startPerf) : elapsedMs;
+
+      function syncFocusHeader() {
+        focusSubjectBadge.textContent = elTimerSubject.value;
+        focusModeBadge.textContent = timerMode === 'countdown' ? `Geri Sayım · ${Math.round(targetSeconds / 60)} dk` : 'Serbest Kronometre';
+        focusGoalText.textContent = elTimerReason.value.trim() || `${elTimerSubject.value} odak etüdü`;
+      }
+      elTimerSubject.addEventListener('change', syncFocusHeader);
+      elTimerReason.addEventListener('input', syncFocusHeader);
+
+      function renderTimer() {
+        const ms = curMs();
+        let displayStr = '00:00';
+        let offset = 0;
+
+        if (timerMode === 'countdown') {
+          const totalMs = targetSeconds * 1000;
+          const remMs = Math.max(0, totalMs - ms);
+          const remSec = Math.ceil(remMs / 1000);
+          const h = Math.floor(remSec / 3600), m = Math.floor((remSec % 3600) / 60), s = remSec % 60;
+          displayStr = h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+          const ratio = totalMs > 0 ? Math.min(1, ms / totalMs) : 0;
+          offset = RING_CIRC * ratio;
+          elRingSub.textContent = 'Kalan Süre';
+
+          if (running && remMs <= 0) {
+            elapsedMs = totalMs; running = false; cancelAnimationFrame(rafId);
+            updatePlayButtons();
+            elRingStage.classList.remove('is-running');
+            playChime();
+            fireConfetti();
+            exitFocusOverlay();
+            openSaveBox(targetSeconds, true);
+            return;
+          }
+        } else {
+          const sec = Math.floor(ms / 1000);
+          const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+          displayStr = h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+          const secRatio = (sec % 60) / 60;
+          offset = RING_CIRC * (1 - secRatio);
+          elRingSub.textContent = 'Kronometre';
+        }
+
+        elTimerDisplay.textContent = displayStr;
+        elRingFill.style.strokeDashoffset = String(offset);
+        focusDigits.textContent = displayStr;
+        focusRingFill.style.strokeDashoffset = String(offset);
+
+        const elapSec = Math.floor(ms / 1000);
+        focusElapsedSub.textContent = `Geçen: ${pad(Math.floor(elapSec / 60))}:${pad(elapSec % 60)}`;
+
+        const hasProgress = ms >= 1000;
+        btnFinishLog.disabled = !hasProgress;
+        focusFinishBtn.disabled = !hasProgress;
+        elRingStage.classList.toggle('is-running', running);
+
+        if (running) {
+          elTimerMeta.textContent = `Çalışılıyor · ${elTimerReason.value.trim() || elTimerSubject.value}`;
+        } else if (hasProgress) {
+          elTimerMeta.textContent = `Duraklatıldı · Geçen süre: ${fmtDuration(ms / 1000)}`;
+        } else {
+          elTimerMeta.innerHTML = 'Hazır · Tam ekran odak için <strong>F</strong> tuşuna basabilirsin';
+        }
+      }
+
+      function updatePlayButtons() {
+        const label = running ? '⏸ Duraklat' : (elapsedMs > 0 ? '▶ Devam Et' : '▶ Başlat');
+        btnStartPause.textContent = label;
+        focusStartPause.textContent = label;
+      }
+
+      function tickTimer() { renderTimer(); if (running) rafId = requestAnimationFrame(tickTimer); }
+
+      function togglePlayPause() {
+        saveBox.classList.add('hidden');
+        if (running) {
+          elapsedMs = curMs(); running = false; cancelAnimationFrame(rafId);
+          updatePlayButtons(); renderTimer();
+        } else {
+          if (timerMode === 'countdown' && elapsedMs >= targetSeconds * 1000) elapsedMs = 0;
+          if (!sessionStartEpoch) sessionStartEpoch = Date.now();
+          startPerf = performance.now(); running = true;
+          updatePlayButtons(); tickTimer();
+        }
+      }
+
+      function finishCurrentSession() {
+        const workedSec = curMs() / 1000;
+        if (workedSec < 1) return;
+        running = false; cancelAnimationFrame(rafId); elapsedMs = workedSec * 1000;
+        updatePlayButtons(); renderTimer();
+        exitFocusOverlay();
+        openSaveBox(workedSec, false);
+      }
+
+      btnStartPause.addEventListener('click', togglePlayPause);
+      focusStartPause.addEventListener('click', togglePlayPause);
+      btnFinishLog.addEventListener('click', finishCurrentSession);
+      focusFinishBtn.addEventListener('click', finishCurrentSession);
+
+      function enterFocusOverlay() {
+        syncFocusHeader();
+        focusOverlay.classList.remove('hidden');
+        isFocusOpen = true;
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+      }
+      function exitFocusOverlay() {
+        if (!isFocusOpen) return;
+        focusOverlay.classList.add('hidden');
+        isFocusOpen = false;
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+      document.getElementById('btn-enter-fullscreen').addEventListener('click', enterFocusOverlay);
+      document.getElementById('btn-open-focus-top').addEventListener('click', enterFocusOverlay);
+      document.getElementById('focus-exit-btn').addEventListener('click', exitFocusOverlay);
+      document.getElementById('focus-toggle-sp').addEventListener('click', () => {
+        focusSpotifyDock.classList.toggle('hidden');
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && isFocusOpen) {
+          focusOverlay.classList.add('hidden');
+          isFocusOpen = false;
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+        if (e.key === 'Escape' && isFocusOpen) exitFocusOverlay();
+        else if ((e.key === 'f' || e.key === 'F') && !isFocusOpen) enterFocusOverlay();
+        else if (e.code === 'Space' && isFocusOpen) { e.preventDefault(); togglePlayPause(); }
+      });
+
+      function setTimerMode(mode) {
+        if (running) { showToast('Mod değiştirmek için önce sayacı duraklat'); return; }
+        timerMode = mode;
+        elModeCountdown.classList.toggle('active', mode === 'countdown');
+        elModeStopwatch.classList.toggle('active', mode === 'stopwatch');
+        elPresetsWrap.classList.toggle('hidden', mode !== 'countdown');
+        elapsedMs = 0; sessionStartEpoch = null; saveBox.classList.add('hidden');
+        updatePlayButtons(); syncFocusHeader(); renderTimer();
+      }
+      elModeCountdown.addEventListener('click', () => setTimerMode('countdown'));
+      elModeStopwatch.addEventListener('click', () => setTimerMode('stopwatch'));
+
+      document.querySelectorAll('.preset-min').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (running) return;
+          const mins = Number(btn.dataset.min);
+          targetSeconds = mins * 60; elCustomMin.value = mins; elapsedMs = 0;
+          document.querySelectorAll('.preset-min').forEach((b) => b.classList.toggle('active', b === btn));
+          updatePlayButtons(); syncFocusHeader(); renderTimer();
+        });
+      });
+      elCustomMin.addEventListener('change', () => {
+        if (running) return;
+        const mins = Math.max(1, Math.min(240, parseInt(elCustomMin.value, 10) || 25));
+        elCustomMin.value = mins; targetSeconds = mins * 60; elapsedMs = 0;
+        document.querySelectorAll('.preset-min').forEach((b) => b.classList.toggle('active', Number(b.dataset.min) === mins));
+        updatePlayButtons(); syncFocusHeader(); renderTimer();
+      });
+
+      document.querySelectorAll('.reason-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const val = elTimerReason.value.trim();
+          elTimerReason.value = val ? `${val} · ${chip.dataset.text}` : chip.dataset.text;
+          syncFocusHeader(); elTimerReason.focus();
+        });
+      });
+
+      function openSaveBox(workedSec, autoCompleted) {
+        const endEpoch = Date.now();
+        pendingSession = {
+          subject: elTimerSubject.value,
+          durationSec: Math.max(1, Math.round(workedSec)),
+          startEpoch: sessionStartEpoch || (endEpoch - workedSec * 1000),
+          endEpoch,
+          mode: timerMode
+        };
+        pendingDurationBadge.textContent = fmtDuration(pendingSession.durationSec);
+        saveReasonInput.value = elTimerReason.value.trim() || `${elTimerSubject.value} çalışması`;
+        saveQuestionsInput.value = '';
+        saveExtraNote.value = autoCompleted ? 'Hedef süre tamamlandı!' : '';
+        saveBox.classList.remove('hidden');
+        saveReasonInput.focus();
+      }
+
+      btnResetTimer.addEventListener('click', () => {
+        running = false; cancelAnimationFrame(rafId); elapsedMs = 0; sessionStartEpoch = null; pendingSession = null;
+        saveBox.classList.add('hidden'); updatePlayButtons(); renderTimer();
+      });
+      document.getElementById('btn-cancel-save').addEventListener('click', () => { saveBox.classList.add('hidden'); pendingSession = null; });
+      document.getElementById('btn-confirm-save').addEventListener('click', () => {
+        if (!pendingSession) return;
+        const entry = {
+          id: 'log_' + Date.now(), date: todayStr(),
+          startTime: fmtClock(pendingSession.startEpoch), endTime: fmtClock(pendingSession.endEpoch),
+          durationSec: pendingSession.durationSec, subject: pendingSession.subject,
+          reason: saveReasonInput.value.trim() || `${pendingSession.subject} etüdü`,
+          questions: Math.max(0, parseInt(saveQuestionsInput.value, 10) || 0),
+          note: saveExtraNote.value.trim(), mode: pendingSession.mode
+        };
+        state.logs.unshift(entry); saveState();
+        pendingSession = null; elapsedMs = 0; sessionStartEpoch = null;
+        saveBox.classList.add('hidden'); updatePlayButtons();
+        renderTimer(); renderAll(); fireConfetti();
+        showToast(`Kaydedildi: ${entry.subject} (${fmtDuration(entry.durationSec)})`);
+      });
+
+      function launchTimerWith(subject, reason, durationMin) {
+        if (running) { showToast('Önce aktif sayacı duraklat veya bitir'); return; }
+        switchTab('timer');
+        if (SUBJECTS.includes(subject)) elTimerSubject.value = subject;
+        elTimerReason.value = reason;
+        if (durationMin && durationMin > 0) {
+          setTimerMode('countdown'); targetSeconds = durationMin * 60; elCustomMin.value = durationMin;
+          document.querySelectorAll('.preset-min').forEach((b) => b.classList.toggle('active', Number(b.dataset.min) === durationMin));
+          renderTimer();
+        }
+        syncFocusHeader();
+        showToast(`Sayaç hazırlandı: ${reason}`);
+      }
+
+      // ==================== SPOTIFY (EMBED + LIVE WEB API PKCE) ====================
+      const spEmbedPanel = document.getElementById('sp-embed-panel');
+      const spApiPanel = document.getElementById('sp-api-panel');
+      const btnSpModeEmbed = document.getElementById('btn-sp-mode-embed');
+      const btnSpModeApi = document.getElementById('btn-sp-mode-api');
+      const spEmbedFrame = document.getElementById('sp-embed-frame');
+      const focusSpIframe = document.getElementById('focus-sp-iframe');
+      const spUrlInput = document.getElementById('sp-url-input');
+      const spClientIdInput = document.getElementById('sp-client-id-input');
+      const spRedirectUriEl = document.getElementById('sp-redirect-uri');
+
+      const redirectUri = location.origin && location.origin !== 'null'
+        ? (location.origin + location.pathname)
+        : 'https://siten.vercel.app/';
+      spRedirectUriEl.textContent = redirectUri;
+      spClientIdInput.value = state.spotifyClientId || '';
+
+      document.getElementById('btn-copy-redirect').addEventListener('click', () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(redirectUri).then(() => showToast('Redirect URI kopyalandı!'));
+        } else {
+          showToast(redirectUri);
+        }
+      });
+
+      function toSpotifyEmbed(rawUrl) {
+        const m = String(rawUrl || '').match(/spotify\.com\/(?:intl-[a-z]+\/)?(track|playlist|album|episode)\/([a-zA-Z0-9]+)/);
+        if (!m) return null;
+        return `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator&theme=0`;
+      }
+
+      function setSpotifyEmbed(embedUrl) {
+        state.spotifyEmbed = embedUrl;
+        saveState();
+        spEmbedFrame.src = embedUrl;
+        focusSpIframe.src = embedUrl;
+      }
+      spEmbedFrame.src = state.spotifyEmbed;
+      focusSpIframe.src = state.spotifyEmbed;
+
+      document.querySelectorAll('.sp-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const emb = toSpotifyEmbed(btn.dataset.url);
+          if (emb) { setSpotifyEmbed(emb); showToast('Spotify listesi yüklendi'); }
+        });
+      });
+
+      document.getElementById('btn-sp-load-url').addEventListener('click', () => {
+        const emb = toSpotifyEmbed(spUrlInput.value.trim());
+        if (!emb) { showToast('Geçerli bir Spotify şarkı veya çalma listesi linki yapıştır'); return; }
+        setSpotifyEmbed(emb);
+        spUrlInput.value = '';
+        showToast('Spotify linki yüklendi!');
+      });
+
+      btnSpModeEmbed.addEventListener('click', () => {
+        btnSpModeEmbed.classList.add('active'); btnSpModeApi.classList.remove('active');
+        spEmbedPanel.classList.remove('hidden'); spApiPanel.classList.add('hidden');
+      });
+      btnSpModeApi.addEventListener('click', () => {
+        btnSpModeApi.classList.add('active'); btnSpModeEmbed.classList.remove('active');
+        spApiPanel.classList.remove('hidden'); spEmbedPanel.classList.add('hidden');
+      });
+
+      // PKCE Helpers + Otomatik Token Yenileme
+      function randomStr(len) {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        const arr = new Uint8Array(len);
+        crypto.getRandomValues(arr);
+        return Array.from(arr, (x) => chars[x % chars.length]).join('');
+      }
+      async function sha256Base64Url(plain) {
+        const data = new TextEncoder().encode(plain);
+        const hash = await crypto.subtle.digest('SHA-256', data);
+        return btoa(String.fromCharCode(...new Uint8Array(hash))).replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
+      }
+
+      function readSpTokenObj() {
+        try {
+          const raw = localStorage.getItem(SP_TOKEN_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) { return null; }
+      }
+
+      async function getSpToken() {
+        const t = readSpTokenObj();
+        if (!t) return null;
+        if (Date.now() < t.expiresAt) return t.accessToken;
+        if (t.refreshToken && state.spotifyClientId) {
+          try {
+            const res = await fetch('https://accounts.spotify.com/api/token', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: new URLSearchParams({
+                client_id: state.spotifyClientId,
+                grant_type: 'refresh_token',
+                refresh_token: t.refreshToken
+              })
+            });
+            const data = await res.json();
+            if (data.access_token) {
+              localStorage.setItem(SP_TOKEN_KEY, JSON.stringify({
+                accessToken: data.access_token,
+                refreshToken: data.refresh_token || t.refreshToken,
+                expiresAt: Date.now() + (data.expires_in - 60) * 1000
+              }));
+              return data.access_token;
+            }
+          } catch (_) {}
+        }
+        return null;
+      }
+
+      document.getElementById('btn-sp-connect').addEventListener('click', async () => {
+        if (location.protocol === 'file:') {
+          showToast('Spotify hesabına giriş için siteyi önce Vercel veya Netlify linkinden açmalısın');
+          return;
+        }
+        const cid = spClientIdInput.value.trim();
+        if (!cid) { showToast('Önce Spotify Client ID yapıştır'); return; }
+        state.spotifyClientId = cid; saveState();
+        const verifier = randomStr(64);
+        localStorage.setItem(SP_VERIFIER_KEY, verifier);
+        const challenge = await sha256Base64Url(verifier);
+        const params = new URLSearchParams({
+          client_id: cid,
+          response_type: 'code',
+          redirect_uri: redirectUri,
+          scope: 'user-read-private playlist-read-private playlist-read-collaborative user-read-playback-state user-modify-playback-state user-read-currently-playing',
+          code_challenge_method: 'S256',
+          code_challenge: challenge
+        });
+        window.location.href = `https://accounts.spotify.com/authorize?${params.toString()}`;
+      });
+
+      async function handleSpotifyCallback() {
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get('code');
+        if (!code) return;
+        const verifier = localStorage.getItem(SP_VERIFIER_KEY);
+        const cid = state.spotifyClientId;
+        if (!verifier || !cid) return;
+        try {
+          const res = await fetch('https://accounts.spotify.com/api/token', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({
+              client_id: cid,
+              grant_type: 'authorization_code',
+              code,
+              redirect_uri: redirectUri,
+              code_verifier: verifier
+            })
+          });
+          const data = await res.json();
+          if (data.access_token) {
+            localStorage.setItem(SP_TOKEN_KEY, JSON.stringify({
+              accessToken: data.access_token,
+              refreshToken: data.refresh_token || '',
+              expiresAt: Date.now() + (data.expires_in - 60) * 1000
+            }));
+            window.history.replaceState({}, document.title, window.location.pathname);
+            showToast('Spotify hesabın bağlandı! 🎵');
+          }
+        } catch (_) { showToast('Spotify bağlantısı tamamlanamadı'); }
+      }
+
+      let spPlayingState = false;
+      let spShuffleState = false;
+      let spRepeatState = 'off';
+      let spTrackDurationMs = 0;
+      let spTrackProgressMs = 0;
+      let spPollTimer = null;
+      let spTickTimer = null;
+
+      async function loadSpotifyDevices() {
+        const res = await spApiFetch('/me/player/devices');
+        const sel = document.getElementById('sp-device-select');
+        const list = res && Array.isArray(res.devices) ? res.devices : [];
+        if (!list.length) {
+          sel.innerHTML = `<option value="">📱 Aktif cihaz yok — Spotify uygulamasını aç</option>`;
+          return;
+        }
+        sel.innerHTML = list.map((d) => {
+          const ico = d.type === 'Smartphone' ? '📱' : (d.type === 'Computer' ? '💻' : '🔊');
+          return `<option value="${esc(d.id)}" ${d.is_active ? 'selected' : ''}>${ico} ${esc(d.name)}${d.is_active ? ' (Aktif)' : ''}</option>`;
+        }).join('');
+      }
+
+      document.getElementById('sp-device-select').addEventListener('change', async (e) => {
+        const devId = e.target.value;
+        if (!devId) return;
+        const res = await spApiFetch('/me/player', 'PUT', { device_ids: [devId], play: true });
+        if (res && res.error === 403) showToast('Cihaz değiştirme Spotify Premium gerektirir');
+        else {
+          showToast('Cihaz değiştirildi 🎧');
+          setTimeout(() => { loadSpotifyDevices(); pollSpotifyNowPlaying(); }, 450);
+        }
+      });
+
+      function fmtMsMinSec(ms) {
+        const s = Math.max(0, Math.floor((ms || 0) / 1000));
+        return `${Math.floor(s / 60)}:${pad(s % 60)}`;
+      }
+
+      async function spApiFetch(endpoint, method = 'GET', bodyObj = null) {
+        const token = await getSpToken();
+        if (!token) return null;
+        try {
+          const headers = { Authorization: `Bearer ${token}` };
+          if (bodyObj) headers['Content-Type'] = 'application/json';
+          const res = await fetch(`https://api.spotify.com/v1${endpoint}`, {
+            method,
+            headers,
+            body: bodyObj ? JSON.stringify(bodyObj) : undefined
+          });
+          if (res.status === 401) {
+            localStorage.removeItem(SP_TOKEN_KEY);
+            updateSpotifyUI();
+            return null;
+          }
+          if (res.status === 204) return { empty: true };
+          if (!res.ok) return { error: res.status };
+          return await res.json();
+        } catch (_) { return null; }
+      }
+
+      async function loadSpotifyProfileAndPlaylists() {
+        const me = await spApiFetch('/me');
+        if (me && !me.error) {
+          document.getElementById('sp-user-name').textContent = me.display_name || 'Spotify Hesabım';
+          document.getElementById('sp-user-plan').textContent = me.product === 'premium' ? 'Spotify Premium · Tam Kontrol' : 'Spotify Free · Listeler Hazır';
+          if (me.images && me.images[0] && me.images[0].url) {
+            document.getElementById('sp-avatar').src = me.images[0].url;
+          }
+        }
+        const pls = await spApiFetch('/me/playlists?limit=15');
+        const strip = document.getElementById('sp-playlists-strip');
+        if (!pls || !Array.isArray(pls.items) || !pls.items.length) {
+          strip.innerHTML = `<span style="font-size: 12px; color: var(--muted);">Kayıtlı çalma listesi bulunamadı.</span>`;
+          return;
+        }
+        strip.innerHTML = pls.items.map((pl) => {
+          const img = (pl.images && pl.images[0] && pl.images[0].url) || './icon.svg';
+          return `<button type="button" class="sp-pl-chip" data-pl-uri="${esc(pl.uri)}" data-pl-id="${esc(pl.id)}"><img src="${esc(img)}" alt="" /><span>${esc(pl.name)}</span></button>`;
+        }).join('');
+        strip.querySelectorAll('[data-pl-uri]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const res = await spApiFetch('/me/player/play', 'PUT', { context_uri: btn.dataset.plUri });
+            if (res && (res.error === 404 || res.error === 403)) {
+              setSpotifyEmbed(`https://open.spotify.com/embed/playlist/${btn.dataset.plId}?utm_source=generator&theme=0`);
+              showToast(res.error === 403 ? 'Uzaktan çalma için Spotify Premium gerekir; liste oynatıcıya yüklendi' : 'Aktif Spotify cihazı bulunamadı; önce Spotify uygulamasını aç');
+            } else {
+              showToast('Çalma listesi başlatıldı 🎵');
+              setTimeout(pollSpotifyNowPlaying, 450);
+            }
+          });
+        });
+      }
+
+      async function pollSpotifyNowPlaying() {
+        const data = await spApiFetch('/me/player');
+        if (!data || data.error) return;
+        const trackNameEl = document.getElementById('sp-track-name');
+        const trackArtistEl = document.getElementById('sp-track-artist');
+        const coverEl = document.getElementById('sp-cover');
+        const eqEl = document.getElementById('sp-eq');
+        const focusTrack = document.getElementById('focus-sp-track');
+        const focusArtist = document.getElementById('focus-sp-artist');
+        const focusCover = document.getElementById('focus-sp-cover');
+
+        if (data.empty || !data.item) {
+          trackNameEl.textContent = "Spotify'da bir şarkı başlat";
+          trackArtistEl.textContent = 'Aktif cihaz bekleniyor';
+          focusTrack.textContent = "Spotify'da bir şarkı başlat";
+          focusArtist.textContent = 'Aktif cihaz bekleniyor';
+          eqEl.classList.add('paused');
+          spPlayingState = false;
+          return;
+        }
+        spPlayingState = Boolean(data.is_playing);
+        spShuffleState = Boolean(data.shuffle_state);
+        spRepeatState = data.repeat_state || 'off';
+        const name = data.item.name || 'Bilinmeyen Şarkı';
+        const artist = (data.item.artists || []).map((a) => a.name).join(', ');
+        const img = (data.item.album && data.item.album.images && data.item.album.images[0] && data.item.album.images[0].url) || './icon.svg';
+        trackNameEl.textContent = name;
+        trackArtistEl.textContent = artist;
+        coverEl.src = img;
+        focusTrack.textContent = name;
+        focusArtist.textContent = artist;
+        focusCover.src = img;
+        eqEl.classList.toggle('paused', !spPlayingState);
+        document.getElementById('btn-sp-playpause').textContent = spPlayingState ? '⏸' : '▶';
+        document.getElementById('focus-sp-play').textContent = spPlayingState ? '⏸' : '▶';
+        document.getElementById('btn-sp-shuffle').style.borderColor = spShuffleState ? 'var(--spotify)' : 'var(--border)';
+        const repBtn = document.getElementById('btn-sp-repeat');
+        repBtn.textContent = spRepeatState === 'track' ? '🔂' : '🔁';
+        repBtn.style.borderColor = spRepeatState !== 'off' ? 'var(--spotify)' : 'var(--border)';
+
+        spTrackDurationMs = data.item.duration_ms || 1;
+        spTrackProgressMs = data.progress_ms || 0;
+        renderSpProgress();
+        if (data.device && typeof data.device.volume_percent === 'number') {
+          document.getElementById('sp-volume').value = String(data.device.volume_percent);
+        }
+      }
+
+      function renderSpProgress() {
+        const dur = spTrackDurationMs || 1;
+        const prog = Math.min(dur, spTrackProgressMs || 0);
+        document.getElementById('sp-prog-fill').style.width = `${Math.min(100, (prog / dur) * 100)}%`;
+        document.getElementById('sp-time-cur').textContent = fmtMsMinSec(prog);
+        document.getElementById('sp-time-tot').textContent = fmtMsMinSec(dur);
+      }
+
+      document.getElementById('sp-prog-track').addEventListener('click', async (e) => {
+        if (!spTrackDurationMs) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const targetMs = Math.floor(spTrackDurationMs * ratio);
+        spTrackProgressMs = targetMs;
+        renderSpProgress();
+        const res = await spApiFetch(`/me/player/seek?position_ms=${targetMs}`, 'PUT');
+        if (res && res.error === 403) showToast('İleri/geri sarma Spotify Premium gerektirir');
+      });
+
+      async function spCommand(action) {
+        let res = null;
+        if (action === 'prev') res = await spApiFetch('/me/player/previous', 'POST');
+        else if (action === 'next') res = await spApiFetch('/me/player/next', 'POST');
+        else if (action === 'toggle') res = await spApiFetch(spPlayingState ? '/me/player/pause' : '/me/player/play', 'PUT');
+        else if (action === 'shuffle') res = await spApiFetch(`/me/player/shuffle?state=${!spShuffleState}`, 'PUT');
+        else if (action === 'repeat') {
+          const nextRep = spRepeatState === 'off' ? 'context' : (spRepeatState === 'context' ? 'track' : 'off');
+          res = await spApiFetch(`/me/player/repeat?state=${nextRep}`, 'PUT');
+        }
+        if (res && res.error === 404) showToast("Önce telefon/PC'de Spotify uygulamasını açıp bir şarkı başlat");
+        else if (res && res.error === 403) showToast('Uzaktan oynatma kontrolü Spotify Premium gerektirir');
+        setTimeout(pollSpotifyNowPlaying, 350);
+      }
+
+      ['btn-sp-prev', 'focus-sp-prev'].forEach((id) => document.getElementById(id).addEventListener('click', () => spCommand('prev')));
+      ['btn-sp-playpause', 'focus-sp-play'].forEach((id) => document.getElementById(id).addEventListener('click', () => spCommand('toggle')));
+      ['btn-sp-next', 'focus-sp-next'].forEach((id) => document.getElementById(id).addEventListener('click', () => spCommand('next')));
+      document.getElementById('btn-sp-shuffle').addEventListener('click', () => spCommand('shuffle'));
+      document.getElementById('btn-sp-repeat').addEventListener('click', () => spCommand('repeat'));
+      document.getElementById('sp-volume').addEventListener('change', (e) => {
+        spApiFetch(`/me/player/volume?volume_percent=${e.target.value}`, 'PUT');
+      });
+
+      // Şarkı Arama
+      async function searchSpotifyTracks() {
+        const q = document.getElementById('sp-search-input').value.trim();
+        const box = document.getElementById('sp-search-results');
+        if (!q) { box.innerHTML = ''; return; }
+        const data = await spApiFetch(`/search?q=${encodeURIComponent(q)}&type=track&limit=5`);
+        const items = data && data.tracks && data.tracks.items ? data.tracks.items : [];
+        if (!items.length) {
+          box.innerHTML = `<div style="font-size:12px; color:var(--muted);">Sonuç bulunamadı.</div>`;
+          return;
+        }
+        box.innerHTML = items.map((tr) => {
+          const art = (tr.artists || []).map((a) => a.name).join(', ');
+          return `<div class="sp-search-item" data-tr-uri="${esc(tr.uri)}" data-tr-id="${esc(tr.id)}">
+            <div style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><strong>${esc(tr.name)}</strong> <span style="color:var(--muted);">· ${esc(art)}</span></div>
+            <span style="color:var(--spotify); font-weight:700;">▶</span>
+          </div>`;
+        }).join('');
+        box.querySelectorAll('[data-tr-uri]').forEach((row) => {
+          row.addEventListener('click', async () => {
+            const res = await spApiFetch('/me/player/play', 'PUT', { uris: [row.dataset.trUri] });
+            if (res && (res.error === 404 || res.error === 403)) {
+              setSpotifyEmbed(`https://open.spotify.com/embed/track/${row.dataset.trId}?utm_source=generator&theme=0`);
+              showToast('Aktif cihaz yok/Premium gerekli — şarkı oynatıcıya yüklendi');
+            } else {
+              showToast('Şarkı çalınıyor 🎵');
+              setTimeout(pollSpotifyNowPlaying, 400);
+            }
+          });
+        });
+      }
+      document.getElementById('btn-sp-search').addEventListener('click', searchSpotifyTracks);
+      document.getElementById('sp-search-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); searchSpotifyTracks(); }
+      });
+
+      document.getElementById('btn-sp-refresh').addEventListener('click', () => {
+        loadSpotifyProfileAndPlaylists();
+        loadSpotifyDevices();
+        pollSpotifyNowPlaying();
+      });
+      document.getElementById('btn-sp-disconnect').addEventListener('click', () => {
+        localStorage.removeItem(SP_TOKEN_KEY);
+        updateSpotifyUI();
+        showToast('Spotify hesabından çıkıldı');
+      });
+
+      async function updateSpotifyUI() {
+        const token = await getSpToken();
+        const connected = Boolean(token);
+        document.getElementById('sp-api-disconnected').classList.toggle('hidden', connected);
+        document.getElementById('sp-api-connected').classList.toggle('hidden', !connected);
+        document.getElementById('focus-sp-live').classList.toggle('hidden', !connected);
+        document.getElementById('focus-sp-embed-wrap').classList.toggle('hidden', connected);
+        clearInterval(spPollTimer);
+        clearInterval(spTickTimer);
+        if (connected) {
+          btnSpModeApi.click();
+          loadSpotifyProfileAndPlaylists();
+          loadSpotifyDevices();
+          pollSpotifyNowPlaying();
+          spPollTimer = setInterval(pollSpotifyNowPlaying, 4000);
+          spTickTimer = setInterval(() => {
+            if (spPlayingState && spTrackDurationMs > 0) {
+              spTrackProgressMs = Math.min(spTrackDurationMs, spTrackProgressMs + 1000);
+              renderSpProgress();
+            }
+          }, 1000);
+        }
+      }
+
+      // ==================== LOGS LIST ====================
+      let logRange = 'today';
+      const logsContainer = document.getElementById('logs-container');
+      const logSubjectFilter = document.getElementById('log-subject-filter');
+
+      document.querySelectorAll('.log-filter').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          logRange = btn.dataset.range;
+          document.querySelectorAll('.log-filter').forEach((b) => b.classList.toggle('active', b === btn));
+          renderLogs();
+        });
+      });
+      logSubjectFilter.addEventListener('change', renderLogs);
+
+      const manualForm = document.getElementById('manual-log-form');
+      document.getElementById('btn-toggle-manual').addEventListener('click', () => manualForm.classList.toggle('hidden'));
+      document.getElementById('btn-manual-cancel').addEventListener('click', () => manualForm.classList.add('hidden'));
+      document.getElementById('btn-manual-save').addEventListener('click', () => {
+        const mins = parseInt(document.getElementById('manual-minutes').value, 10);
+        if (!mins || mins <= 0) { showToast('Geçerli bir dakika gir'); return; }
+        const now = Date.now(), subject = document.getElementById('manual-subject').value;
+        state.logs.unshift({
+          id: 'log_' + now, date: todayStr(),
+          startTime: fmtClock(now - mins * 60000), endTime: fmtClock(now),
+          durationSec: mins * 60, subject,
+          reason: document.getElementById('manual-reason').value.trim() || `${subject} çalışması`,
+          questions: Math.max(0, parseInt(document.getElementById('manual-questions').value, 10) || 0),
+          note: 'Manuel eklendi', mode: 'manual'
+        });
+        document.getElementById('manual-minutes').value = '';
+        document.getElementById('manual-questions').value = '';
+        document.getElementById('manual-reason').value = '';
+        manualForm.classList.add('hidden');
+        saveState(); renderAll(); showToast('Manuel kayıt eklendi');
+      });
+
+      function renderLogs() {
+        const today = todayStr(), subF = logSubjectFilter.value;
+        const filtered = state.logs.filter((l) => (logRange !== 'today' || l.date === today) && (subF === 'ALL' || l.subject === subF));
+        if (!filtered.length) {
+          logsContainer.innerHTML = `<div class="empty-state">Henüz kayıt yok. Soldan zamanını başlatıp <strong>"Bitir &amp; Not Et"</strong> dediğinde burada görünecek.</div>`;
+          return;
+        }
+        logsContainer.innerHTML = filtered.map((l) => `
+          <div class="log-item">
+            <div class="row-between">
+              <div class="row">
+                <span class="badge ${l.subject.startsWith('AYT') ? 'badge-ayt' : 'badge-tyt'}">${esc(l.subject)}</span>
+                <span class="badge badge-done">${fmtDuration(l.durationSec)}</span>
+                ${l.questions > 0 ? `<span class="badge">${l.questions} soru</span>` : ''}
+              </div>
+              <div class="row">
+                <span style="font-size: 12px; color: var(--muted); font-family: monospace;">${esc(l.date === today ? `${l.startTime}–${l.endTime}` : `${l.date} ${l.startTime}`)}</span>
+                <button type="button" class="btn btn-danger btn-xs" data-del-log="${l.id}">Sil</button>
+              </div>
+            </div>
+            <div class="log-reason">${esc(l.reason)}</div>
+            ${l.note ? `<div class="log-note">💬 ${esc(l.note)}</div>` : ''}
+          </div>
+        `).join('');
+        logsContainer.querySelectorAll('[data-del-log]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.logs = state.logs.filter((l) => l.id !== btn.dataset.delLog);
+            saveState(); renderAll(); showToast('Kayıt silindi');
+          });
+        });
+      }
+
+      // ==================== SCHEDULE ====================
+      const scheduleListEl = document.getElementById('schedule-list');
+      document.getElementById('add-sched-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const time = document.getElementById('sched-time-input').value.trim();
+        const title = document.getElementById('sched-title-input').value.trim();
+        if (!time || !title) return;
+        state.schedule.push({
+          id: 's_' + Date.now(), time,
+          type: document.getElementById('sched-type-input').value,
+          subject: document.getElementById('sched-subject-input').value,
+          title, duration: Math.max(5, parseInt(document.getElementById('sched-dur-input').value, 10) || 50), done: false
+        });
+        document.getElementById('sched-time-input').value = '';
+        document.getElementById('sched-title-input').value = '';
+        saveState(); renderAll(); showToast('Programa eklendi');
+      });
+      document.getElementById('btn-reset-checks').addEventListener('click', () => {
+        state.schedule.forEach((i) => { i.done = false; }); saveState(); renderAll(); showToast('Tikler sıfırlandı');
+      });
+      document.getElementById('btn-restore-schedule').addEventListener('click', () => {
+        state.schedule = defaultSchedule(); saveState(); renderAll(); showToast('Varsayılan program yüklendi');
+      });
+
+      function renderSchedule() {
+        const total = state.schedule.length, done = state.schedule.filter((i) => i.done).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        document.getElementById('sched-summary-text').textContent = `${done} / ${total} blok tamamlandı`;
+        document.getElementById('sched-summary-pct').textContent = `${pct}%`;
+        document.getElementById('sched-progress-bar').style.width = `${pct}%`;
+        if (!total) { scheduleListEl.innerHTML = `<div class="empty-state">Program boş.</div>`; return; }
+        scheduleListEl.innerHTML = state.schedule.map((item) => {
+          const typeLabel = item.type === 'meal' ? '🍽️ Yemek' : item.type === 'break' ? '☕ Mola' : item.subject;
+          const badgeClass = item.type === 'study' ? (item.subject.startsWith('AYT') ? 'badge-ayt' : 'badge-tyt') : 'badge-none';
+          return `
+            <div class="sched-item ${item.done ? 'done' : ''}">
+              <div class="sched-left">
+                <input type="checkbox" class="sched-check" data-toggle-sched="${item.id}" ${item.done ? 'checked' : ''} />
+                <div style="min-width: 0;">
+                  <div class="row" style="gap: 6px; margin-bottom: 2px;">
+                    <span class="sched-time">${esc(item.time)}</span>
+                    <span class="badge ${badgeClass}">${esc(typeLabel)}</span>
+                    <span class="sched-time">(${item.duration} dk)</span>
+                  </div>
+                  <div class="sched-title">${esc(item.title)}</div>
+                </div>
+              </div>
+              <div class="row" style="flex-shrink: 0;">
+                ${item.type === 'study' ? `<button type="button" class="btn btn-secondary btn-xs" data-start-sched="${item.id}">▶ Başlat</button>` : ''}
+                <button type="button" class="btn btn-danger btn-xs" data-del-sched="${item.id}">Sil</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        scheduleListEl.querySelectorAll('[data-toggle-sched]').forEach((c) => {
+          c.addEventListener('change', () => {
+            const t = state.schedule.find((i) => i.id === c.dataset.toggleSched);
+            if (t) { t.done = c.checked; saveState(); renderAll(); }
+          });
+        });
+        scheduleListEl.querySelectorAll('[data-start-sched]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const t = state.schedule.find((i) => i.id === b.dataset.startSched);
+            if (t) launchTimerWith(t.subject, t.title, t.duration);
+          });
+        });
+        scheduleListEl.querySelectorAll('[data-del-sched]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.schedule = state.schedule.filter((i) => i.id !== b.dataset.delSched);
+            saveState(); renderAll();
+          });
+        });
+      }
+
+      // ==================== TOPICS ====================
+      let topicExamFilter = 'TYT', topicSubjectFilter = 'ALL';
+      const topicSubjectChipsEl = document.getElementById('topic-subject-chips');
+      const topicSearchEl = document.getElementById('topic-search');
+      const topicsContainerEl = document.getElementById('topics-container');
+
+      document.querySelectorAll('.exam-filter').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          topicExamFilter = btn.dataset.exam; topicSubjectFilter = 'ALL';
+          document.querySelectorAll('.exam-filter').forEach((b) => b.classList.toggle('active', b === btn));
+          renderTopicSubjectChips(); renderTopics();
+        });
+      });
+      topicSearchEl.addEventListener('input', renderTopics);
+      const getRec = (k) => state.topics[k] || { status: 0, note: '' };
+
+      function renderTopicSubjectChips() {
+        const blocks = CURRICULUM.filter((c) => topicExamFilter === 'ALL' || c.exam === topicExamFilter);
+        const chips = [`<button type="button" class="chip ${topicSubjectFilter === 'ALL' ? 'active' : ''}" data-tsub="ALL">Tümü</button>`];
+        blocks.forEach((b) => {
+          chips.push(`<button type="button" class="chip ${topicSubjectFilter === b.subject ? 'active' : ''}" data-tsub="${esc(b.subject)}">${esc(topicExamFilter === 'ALL' ? b.subject : b.subject.replace(/^(TYT|AYT)\s+/, ''))}</button>`);
+        });
+        topicSubjectChipsEl.innerHTML = chips.join('');
+        topicSubjectChipsEl.querySelectorAll('[data-tsub]').forEach((btn) => {
+          btn.addEventListener('click', () => { topicSubjectFilter = btn.dataset.tsub; renderTopicSubjectChips(); renderTopics(); });
+        });
+      }
+
+      function renderTopics() {
+        const q = topicSearchEl.value.trim().toLowerCase(), rows = [];
+        CURRICULUM.forEach((g) => {
+          if (topicExamFilter !== 'ALL' && g.exam !== topicExamFilter) return;
+          if (topicSubjectFilter !== 'ALL' && g.subject !== topicSubjectFilter) return;
+          g.topics.forEach((name) => {
+            if (q && !name.toLowerCase().includes(q) && !g.subject.toLowerCase().includes(q)) return;
+            const key = `${g.exam}::${g.subject}::${name}`;
+            rows.push({ key, exam: g.exam, subject: g.subject, name, rec: getRec(key) });
+          });
+        });
+        const total = rows.length, doneC = rows.filter((r) => r.rec.status === 2).length, progC = rows.filter((r) => r.rec.status === 1).length;
+        const pct = total ? Math.round((doneC / total) * 100) : 0;
+        document.getElementById('topic-filter-summary').textContent = `${topicSubjectFilter === 'ALL' ? (topicExamFilter === 'ALL' ? 'Tüm Konular' : `${topicExamFilter} Konuları`) : topicSubjectFilter} (${pct}%)`;
+        document.getElementById('topic-filter-counts').textContent = `${doneC} bitti · ${progC} çalışılıyor · ${total - doneC - progC} kaldı`;
+        document.getElementById('topic-filter-bar').style.width = `${pct}%`;
+
+        if (!total) { topicsContainerEl.innerHTML = `<div class="empty-state">Aramaya uygun konu bulunamadı.</div>`; return; }
+        const meta = [{ label: 'Başlanmadı', cls: 'badge-none' }, { label: 'Çalışılıyor', cls: 'badge-prog' }, { label: 'Tamamlandı ✓', cls: 'badge-done' }];
+        topicsContainerEl.innerHTML = rows.map((r) => {
+          const st = meta[r.rec.status] || meta[0];
+          return `
+            <div class="topic-row">
+              <div class="topic-main">
+                <div class="row" style="gap: 6px; margin-bottom: 2px;">
+                  <span class="badge ${r.exam === 'AYT' ? 'badge-ayt' : 'badge-tyt'}">${esc(r.subject)}</span>
+                  <span class="topic-name">${esc(r.name)}</span>
+                </div>
+                <input type="text" class="topic-note-input" data-topic-note="${esc(r.key)}" value="${esc(r.rec.note)}" placeholder="Not ekle..." />
+              </div>
+              <div class="row">
+                <button type="button" class="badge ${st.cls}" style="cursor: pointer; padding: 5px 10px;" data-topic-status="${esc(r.key)}">${st.label}</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-topic-timer="${esc(r.subject)}|||${esc(r.name)}">⏱️ Çalış</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        topicsContainerEl.querySelectorAll('[data-topic-status]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const k = btn.dataset.topicStatus, cur = getRec(k);
+            state.topics[k] = { status: (cur.status + 1) % 3, note: cur.note };
+            saveState(); renderTopics(); renderKPIs();
+          });
+        });
+        topicsContainerEl.querySelectorAll('[data-topic-note]').forEach((inp) => {
+          inp.addEventListener('change', () => {
+            const k = inp.dataset.topicNote, cur = getRec(k);
+            state.topics[k] = { status: cur.status, note: inp.value.trim() }; saveState();
+          });
+        });
+        topicsContainerEl.querySelectorAll('[data-topic-timer]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const [sub, name] = btn.dataset.topicTimer.split('|||');
+            launchTimerWith(sub, `${name} çalışması`, 50);
+          });
+        });
+      }
+
+      // ==================== STATS & BACKUP ====================
+      let statsRange = 'today';
+      document.querySelectorAll('.stats-range').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          statsRange = btn.dataset.range;
+          document.querySelectorAll('.stats-range').forEach((b) => b.classList.toggle('active', b === btn));
+          renderStats();
+        });
+      });
+
+      function renderStats() {
+        const today = todayStr(), filtered = statsRange === 'today' ? state.logs.filter((l) => l.date === today) : state.logs;
+        const map = {};
+        filtered.forEach((l) => {
+          if (!map[l.subject]) map[l.subject] = { sec: 0, q: 0 };
+          map[l.subject].sec += l.durationSec; map[l.subject].q += l.questions || 0;
+        });
+        const entries = Object.entries(map).sort((a, b) => b[1].sec - a[1].sec);
+        const box = document.getElementById('subject-bars');
+        if (!entries.length) { box.innerHTML = `<div class="empty-state">Bu aralıkta kaydedilmiş etüt yok.</div>`; return; }
+        const maxSec = entries[0][1].sec || 1;
+        box.innerHTML = entries.map(([sub, val]) => `
+          <div class="bar-row">
+            <div class="bar-head"><strong>${esc(sub)}</strong><span style="color: var(--muted);">${fmtDuration(val.sec)}${val.q > 0 ? ` · ${val.q} soru` : ''}</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width: ${Math.max(4, Math.round((val.sec / maxSec) * 100))}%;"></div></div>
+          </div>
+        `).join('');
+      }
+
+      const yksDateInput = document.getElementById('yks-date-input');
+      document.getElementById('btn-save-yks-date').addEventListener('click', () => {
+        if (!yksDateInput.value) return;
+        state.yksDate = yksDateInput.value; saveState(); renderKPIs(); showToast('YKS tarihi güncellendi');
+      });
+
+      function downloadFile(name, content, mime) {
+        const blob = new Blob([content], { type: mime }), url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = name; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 500);
+      }
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        downloadFile(`yks-yedek-${todayStr()}.json`, JSON.stringify(state, null, 2), 'application/json');
+        showToast('JSON yedeği indirildi');
+      });
+      document.getElementById('input-import-json').addEventListener('change', (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const p = JSON.parse(String(r.result));
+            state = { ...defaultState(), ...p };
+            saveState(); applyTheme(); renderAll(); showToast('Yedek yüklendi!');
+          } catch (_) { showToast('Yedek dosyası okunamadı'); }
+        };
+        r.readAsText(file); e.target.value = '';
+      });
+      document.getElementById('btn-export-csv').addEventListener('click', () => {
+        const header = 'Tarih,Baslangic,Bitis,Sure_Dakika,Ders,Sebep_Not,Soru,Ek_Not\n';
+        const lines = state.logs.map((l) => [
+          l.date, l.startTime, l.endTime, Math.round(l.durationSec / 60),
+          `"${(l.subject || '').replace(/"/g, '""')}"`, `"${(l.reason || '').replace(/"/g, '""')}"`,
+          l.questions || 0, `"${(l.note || '').replace(/"/g, '""')}"`
+        ].join(','));
+        downloadFile(`yks-etut-kayitlari-${todayStr()}.csv`, '\uFEFF' + header + lines.join('\n'), 'text/csv;charset=utf-8');
+        showToast('CSV indirildi');
+      });
+
+      function renderKPIs() {
+        const today = todayStr(), tLogs = state.logs.filter((l) => l.date === today);
+        document.getElementById('kpi-today-time').textContent = fmtDuration(tLogs.reduce((a, l) => a + l.durationSec, 0));
+        document.getElementById('kpi-today-sessions').textContent = `${tLogs.length} etüt kaydedildi`;
+        document.getElementById('kpi-today-questions').textContent = String(tLogs.reduce((a, l) => a + (l.questions || 0), 0));
+        document.getElementById('kpi-total-questions').textContent = `Toplam: ${state.logs.reduce((a, l) => a + (l.questions || 0), 0)} soru`;
+
+        const sTot = state.schedule.length, sDone = state.schedule.filter((i) => i.done).length;
+        document.getElementById('kpi-sched-progress').textContent = `${sTot ? Math.round((sDone / sTot) * 100) : 0}%`;
+        document.getElementById('kpi-sched-count').textContent = `${sDone} / ${sTot} tamamlandı`;
+
+        let allT = 0, doneT = 0;
+        CURRICULUM.forEach((g) => g.topics.forEach((t) => {
+          allT++;
+          const r = state.topics[`${g.exam}::${g.subject}::${t}`];
+          if (r && r.status === 2) doneT++;
+        }));
+        document.getElementById('kpi-topic-progress').textContent = `${allT ? Math.round((doneT / allT) * 100) : 0}%`;
+        document.getElementById('kpi-topic-count').textContent = `${doneT} / ${allT} bitti`;
+
+        yksDateInput.value = state.yksDate;
+        const diffDays = Math.ceil((new Date(state.yksDate + 'T10:15:00').getTime() - Date.now()) / 86400000);
+        document.getElementById('yks-days-left').textContent = diffDays >= 0 ? String(diffDays) : '0';
+      }
+
+      function renderAll() { renderKPIs(); renderLogs(); renderSchedule(); renderTopics(); renderStats(); }
+
+      // Service Worker
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+
+      // Init
+      applyTheme();
+      renderTopicSubjectChips();
+      syncFocusHeader();
+      updatePlayButtons();
+      renderTimer();
+      renderAll();
+      handleSpotifyCallback().then(updateSpotifyUI);
+    })();
+  </script>
+</body>
+</html>
