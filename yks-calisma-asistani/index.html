@@ -7,12 +7,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="YKS Asistan" />
-  <link rel="manifest" href="./manifest.json?v=33" />
-  <link rel="icon" href="./logo-icon.png?v=33" type="image/png" />
-  <link rel="apple-touch-icon" href="./logo-icon.png?v=33" />
+  <link rel="manifest" href="./manifest.json?v=34" />
+  <link rel="icon" href="./logo-icon.png?v=34" type="image/png" />
+  <link rel="apple-touch-icon" href="./logo-icon.png?v=34" />
   <title>YKS Sayısal Çalışma Asistanı</title>
   <style>
     :root {
+      color-scheme: dark;
       --bg: #000000;
       --surface: rgba(14, 14, 18, 0.78);
       --surface-solid: #0e0e12;
@@ -39,6 +40,7 @@
     }
 
     html[data-theme="light"] {
+      color-scheme: light;
       --bg: #e8ecf1;
       --surface: rgba(255, 255, 255, 0.84);
       --surface-solid: #ffffff;
@@ -63,7 +65,8 @@
       --shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    button, a, input, select, textarea, label { touch-action: manipulation; }
     html, body {
       margin: 0;
       padding: 0;
@@ -99,7 +102,7 @@
     .bg-photo {
       position: absolute;
       inset: 0;
-      background-image: url('./bg.jpg?v=33');
+      background-image: url('./bg.jpg?v=34');
       background-size: contain;
       background-repeat: no-repeat;
       background-position: center center;
@@ -112,7 +115,7 @@
     }
     @media (min-aspect-ratio: 6/5), (min-width: 769px) {
       .bg-photo {
-        background-image: url('./bg-desktop.jpg?v=33');
+        background-image: url('./bg-desktop.jpg?v=34');
         background-size: contain;
         background-position: center center;
       }
@@ -136,7 +139,7 @@
       border-style: solid;
       border-color: transparent;
       border-width: 112px;
-      border-image-source: url('./frame-border.png?v=33');
+      border-image-source: url('./frame-border.png?v=34');
       border-image-slice: 340;
       border-image-repeat: round;
       opacity: 0.82;
@@ -152,7 +155,16 @@
       .page-frame { border-width: 68px; }
     }
     @media (max-width: 640px) {
-      .page-frame { border-width: 48px; opacity: 0.75; }
+      .page-frame {
+        border-width: 16px;
+        opacity: 0.55;
+        bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+      }
+      .focus-overlay .page-frame {
+        border-width: 16px;
+        opacity: 0.62;
+        bottom: 0;
+      }
     }
     #confetti-canvas {
       position: fixed;
@@ -354,7 +366,7 @@
       box-shadow: 0 4px 16px var(--primary-glow);
     }
 
-    /* Mobile Bottom Bar & Mobile Polish */
+    /* Mobile Bottom Bar & Spotify Layout */
     .mobile-nav { display: none; }
     .sp-now-top {
       display: flex;
@@ -368,60 +380,6 @@
       align-items: center;
       gap: 4px;
       flex-wrap: nowrap;
-    }
-    @media (max-width: 640px) {
-      .app-shell { padding: max(26px, env(safe-area-inset-top, 26px)) 24px calc(92px + env(safe-area-inset-bottom, 0px)); }
-      .nav-tabs { display: none; }
-      .topbar { gap: 8px; margin-bottom: 10px; }
-      .brand-icon { width: 40px; height: 40px; border-radius: 11px; }
-      .brand h1 { font-size: 15px; }
-      .brand small { font-size: 11px; }
-      .topbar-actions { width: 100%; justify-content: space-between; gap: 6px; }
-      .topbar-actions .pill { flex: 1; justify-content: center; padding: 6px 8px; }
-      .kpi-grid { gap: 8px; margin-bottom: 10px; }
-      .kpi-card { padding: 10px 12px; }
-      .kpi-value { font-size: 18px; }
-      .card { padding: 13px; }
-      .ring-wrap { width: 175px; }
-      .ring-stage { flex-direction: column; gap: 10px; }
-      .ring-side-controls { align-items: center; text-align: center; }
-      .timer-inputs-row { grid-template-columns: 1fr; }
-      .ataturk-banner { padding: 10px 12px; margin-top: 14px; }
-      /* Spotify 5-button layout stacks cleanly on phones */
-      .sp-now-top { flex-direction: column; align-items: stretch; gap: 10px; }
-      .sp-now-controls { justify-content: center; gap: 8px; }
-      .sp-ctrl-btn { width: 40px; height: 40px; font-size: 15px; }
-      /* Mobile schedule & search forms */
-      #add-sched-form > *, #topic-search { width: 100% !important; min-width: 0 !important; flex: 1 1 100% !important; }
-      #sched-dur-input { max-width: 110px; }
-      /* Mobile Fullscreen Focus Mode (çerçevenin içinde, köşelere değmeden) */
-      .focus-overlay { padding: max(30px, env(safe-area-inset-top, 30px)) 34px max(30px, env(safe-area-inset-bottom, 30px)); }
-      .focus-eyes-img { max-height: 115px; }
-      .focus-ring-wrap { height: min(325px, 41vh); }
-      .focus-spotify-dock { padding: 8px 10px; }
-      .mobile-nav {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        position: fixed; left: 0; right: 0; bottom: 0;
-        background: rgba(11, 13, 17, 0.94);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-        border-top: 1px solid var(--border);
-        padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
-        z-index: 900;
-        box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.4);
-      }
-      html[data-theme="light"] .mobile-nav {
-        background: rgba(255, 255, 255, 0.94);
-      }
-      .mobile-nav-btn {
-        display: flex; flex-direction: column; align-items: center; justify-content: center;
-        gap: 2px; padding: 6px 4px; border: none; border-radius: 10px;
-        background: transparent; color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer;
-      }
-      .mobile-nav-btn .m-ico { font-size: 18px; line-height: 1.1; }
-      .mobile-nav-btn.active { color: var(--primary); background: var(--primary-soft); }
-      .toast { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); left: 12px; right: 12px; text-align: center; }
     }
 
     /* Grid & Forms */
@@ -864,7 +822,10 @@
       padding: max(48px, env(safe-area-inset-top, 48px)) 122px max(48px, env(safe-area-inset-bottom, 48px));
       animation: fadeUp 0.28s ease both;
       overflow-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
     }
+    .focus-overlay::-webkit-scrollbar { display: none; width: 0; height: 0; }
     .focus-album-bg {
       position: fixed;
       inset: 0;
@@ -1064,22 +1025,20 @@
       border-color: #f4f0ee !important;
       box-shadow: 0 0 0 2px rgba(244, 240, 238, 0.24);
     }
-    button,
+    button:not(.mobile-nav-btn),
     label.btn,
     .btn,
     .chip,
     .nav-btn,
-    .mobile-nav-btn,
     .sp-ctrl-btn,
     .sp-pl-chip {
       border: 1px solid rgba(244, 240, 238, 0.68) !important;
     }
-    button:hover:not(:disabled),
+    button:not(.mobile-nav-btn):hover:not(:disabled),
     label.btn:hover,
     .btn:hover:not(:disabled),
     .chip:hover,
     .nav-btn:hover,
-    .mobile-nav-btn:hover,
     .sp-ctrl-btn:hover,
     .sp-pl-chip:hover {
       border-color: #f4f0ee !important;
@@ -1102,15 +1061,262 @@
     html[data-theme="light"] .mobile-nav {
       border-color: rgba(30, 41, 59, 0.34) !important;
     }
-    html[data-theme="light"] button,
+    html[data-theme="light"] button:not(.mobile-nav-btn),
     html[data-theme="light"] label.btn,
     html[data-theme="light"] .btn,
     html[data-theme="light"] .chip,
     html[data-theme="light"] .nav-btn,
-    html[data-theme="light"] .mobile-nav-btn,
     html[data-theme="light"] .sp-ctrl-btn,
     html[data-theme="light"] .sp-pl-chip {
       border-color: rgba(30, 41, 59, 0.6) !important;
+    }
+
+    /* ==================== MOBİL TELEFON DÜZENİ (<= 640px) ==================== */
+    @media (max-width: 640px) {
+      .page-frame {
+        border-width: 14px;
+        opacity: 0.45;
+        bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+      }
+      .focus-overlay .page-frame {
+        border-width: 14px;
+        opacity: 0.55;
+        bottom: 0;
+      }
+      .app-shell {
+        padding: max(18px, env(safe-area-inset-top, 18px)) 18px calc(86px + env(safe-area-inset-bottom, 0px));
+      }
+      .nav-tabs { display: none; }
+      .topbar { gap: 8px; margin-bottom: 10px; }
+      .brand { gap: 10px; width: 100%; }
+      .brand-icon { width: 38px; height: 38px; border-radius: 10px; padding: 4px; }
+      .brand h1 { font-size: 15px; line-height: 1.2; }
+      .brand small { display: none; }
+      .topbar-actions { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 6px; }
+      .topbar-actions .pill {
+        flex: 1 1 auto;
+        min-width: 0;
+        justify-content: center;
+        padding: 6px 8px;
+        font-size: 11.5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .topbar-actions .btn {
+        flex: 0 0 auto;
+        padding: 7px 10px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      /* Kompakt 2x2 KPI Kartları */
+      .kpi-grid { gap: 8px; margin-bottom: 10px; }
+      .kpi-card { padding: 9px 11px; border-radius: 12px; }
+      .kpi-label { font-size: 10.5px; }
+      .kpi-value { font-size: 17px; line-height: 1.2; }
+      .kpi-sub { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+      /* Kartlar & Izgara */
+      .card { padding: 13px 12px; border-radius: 14px; }
+      .grid-3, .left-col, .right-col, .grid-2 { gap: 12px; }
+      .card-header { gap: 8px; margin-bottom: 10px; }
+      .card-title { font-size: 14.5px; }
+
+      /* iOS Safari odaklanınca otomatik zoom yapmasın */
+      .input, .select, .topic-note-input, .scratchpad { font-size: 16px; min-height: 40px; }
+      #custom-min { width: 66px !important; min-height: 32px; font-size: 14px !important; }
+      #input-goal-min, #input-goal-q { width: 62px !important; min-height: 32px; font-size: 14px !important; }
+
+      /* Sayaç Kartı Mobil Düzeni */
+      #btn-enter-fullscreen { display: none; }
+      .timer-inputs-row { grid-template-columns: 1fr; gap: 8px; }
+      .reason-chips-row,
+      .preset-min-row,
+      .sp-header-chips,
+      #topic-subject-chips {
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .reason-chips-row::-webkit-scrollbar,
+      .preset-min-row::-webkit-scrollbar,
+      .sp-header-chips::-webkit-scrollbar,
+      #topic-subject-chips::-webkit-scrollbar { display: none; }
+      .reason-chips-row > *,
+      .preset-min-row > *,
+      .sp-header-chips > *,
+      #topic-subject-chips > * { flex-shrink: 0; }
+
+      .ring-stage {
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px 12px;
+        border-radius: 14px;
+      }
+      .ring-wrap { width: 150px; }
+      .ring-side-controls {
+        width: 100%;
+        min-width: 0;
+        align-items: center;
+        text-align: center;
+        gap: 7px;
+      }
+      .timer-small-readout { font-size: 16px; }
+      .timer-meta { font-size: 11.5px; }
+      .timer-actions-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+      }
+      #btn-start-pause { grid-column: 1 / -1; min-height: 44px; font-size: 14px; width: 100%; }
+      #btn-finish-log, #btn-reset-timer { min-height: 40px; width: 100%; }
+      .ataturk-banner { padding: 10px 12px; margin-top: 14px; }
+
+      /* Hedefler & Manuel Kayıt Mobil */
+      .goal-footer-row { flex-direction: column; align-items: stretch; gap: 8px; }
+      .goal-footer-row > .row:first-child { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .goal-footer-row > .row:first-child .btn { min-height: 36px; width: 100%; }
+      .goal-footer-row > .row:last-child { justify-content: center; gap: 6px; }
+      .manual-top-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      #manual-subject { grid-column: 1 / -1; width: 100% !important; min-width: 0 !important; }
+      #manual-minutes, #manual-questions { width: 100% !important; }
+
+      /* Spotify Kartı Mobil */
+      .sp-header-chips { width: 100%; }
+      #sp-api-disconnected > .row { flex-direction: column; align-items: stretch; }
+      #btn-sp-connect { width: 100%; min-height: 42px; }
+      .sp-profile-bar { flex-wrap: wrap; gap: 8px; }
+      .sp-now-top { flex-direction: column; align-items: stretch; gap: 10px; }
+      .sp-now-controls { justify-content: space-between; max-width: 280px; width: 100%; margin: 0 auto; gap: 6px; }
+      .sp-ctrl-btn { width: 42px; height: 42px; font-size: 16px; }
+
+      /* Günlük Program & Konular Mobil */
+      #add-sched-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 10px;
+      }
+      #add-sched-form > * { width: 100% !important; min-width: 0 !important; max-width: none !important; }
+      #sched-time-input { order: 1; }
+      #sched-dur-input { order: 2; }
+      #sched-type-input { order: 3; }
+      #sched-subject-input { order: 4; }
+      #sched-title-input { order: 5; grid-column: 1 / -1; }
+      #add-sched-form button[type="submit"] { order: 6; grid-column: 1 / -1; min-height: 42px; }
+      .sched-item { flex-direction: column; align-items: stretch; gap: 10px; padding: 11px; }
+      .sched-actions { justify-content: flex-end; border-top: 1px solid rgba(244, 240, 238, 0.14); padding-top: 8px; }
+      .sched-actions .btn { min-height: 34px; padding: 5px 12px; }
+      html[data-theme="light"] .sched-actions { border-top-color: rgba(30, 41, 59, 0.14); }
+
+      #topic-search { width: 100% !important; min-width: 0 !important; }
+      .topic-row { flex-direction: column; align-items: stretch; gap: 8px; padding: 11px; }
+      .topic-main { flex: none; width: 100%; }
+      .topic-actions { width: 100%; justify-content: space-between; }
+      .topic-actions .btn, .topic-actions .badge { min-height: 34px; }
+
+      /* İstatistik & Yedek Mobil */
+      #tab-stats .btn, #tab-stats label.btn { flex: 1 1 auto; justify-content: center; min-height: 40px; }
+
+      /* Mobil Tam Ekran Odak Modu (Tek Ekrana Tam Sığan Simetrik Düzen) */
+      .focus-overlay {
+        padding: max(20px, env(safe-area-inset-top, 20px)) 20px max(20px, env(safe-area-inset-bottom, 20px));
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .focus-top {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .focus-top > .row {
+        justify-content: center;
+        gap: 6px;
+      }
+      .focus-top-right {
+        align-items: stretch;
+        max-width: 100%;
+        gap: 8px;
+      }
+      .focus-top-right > .row {
+        justify-content: center !important;
+        flex-wrap: nowrap;
+        gap: 6px;
+      }
+      .focus-top-right > .row .btn {
+        flex: 1 1 0;
+        padding: 7px 6px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .focus-spotify-dock { padding: 8px; border-radius: 12px; }
+      .focus-center {
+        gap: 6px;
+        padding: 0;
+        width: 100%;
+        margin: auto 0;
+      }
+      .focus-eyes-img { width: min(310px, 78vw); max-height: 86px; }
+      .focus-ring-wrap { height: min(275px, 36dvh); }
+      .focus-goal { font-size: 14px; padding: 0 8px; }
+      .focus-actions-row {
+        width: 100%;
+        max-width: 320px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 2px;
+      }
+      .focus-actions-row .btn {
+        min-width: 0 !important;
+        width: 100%;
+        padding: 11px 10px !important;
+        font-size: 13.5px !important;
+      }
+      .focus-kbd-hint { display: none; }
+
+      /* Mobil Alt Navigasyon Barı */
+      .mobile-nav {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+        position: fixed; left: 0; right: 0; bottom: 0;
+        background: rgba(9, 10, 14, 0.94);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-top: 1px solid rgba(244, 240, 238, 0.24) !important;
+        padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+        z-index: 900;
+        box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.55);
+      }
+      html[data-theme="light"] .mobile-nav {
+        background: rgba(255, 255, 255, 0.95);
+        border-top-color: rgba(30, 41, 59, 0.2) !important;
+      }
+      .mobile-nav-btn {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 2px; min-height: 46px; padding: 5px 4px;
+        border: 1px solid transparent !important;
+        border-radius: 12px;
+        background: transparent; color: var(--muted);
+        font-size: 11px; font-weight: 600; cursor: pointer;
+        box-shadow: none !important;
+      }
+      .mobile-nav-btn:hover { border-color: transparent !important; box-shadow: none !important; }
+      .mobile-nav-btn .m-ico { font-size: 18px; line-height: 1.1; }
+      .mobile-nav-btn.active {
+        color: var(--primary);
+        background: var(--primary-soft);
+        border-color: rgba(244, 240, 238, 0.32) !important;
+      }
+      html[data-theme="light"] .mobile-nav-btn.active {
+        border-color: rgba(30, 41, 59, 0.3) !important;
+      }
+      .toast { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); left: 14px; right: 14px; text-align: center; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1142,7 +1348,7 @@
     <!-- Üst Başlık -->
     <header class="topbar anim-in">
       <div class="brand">
-        <div class="brand-icon"><img src="./logo.png?v=33" alt="Logo" /></div>
+        <div class="brand-icon"><img src="./logo.png?v=34" alt="Logo" /></div>
         <div>
           <h1>YKS Sayısal Çalışma Asistanı</h1>
           <small>Animasyonlu Odak Modu · Spotify · Program · Konu Takibi</small>
@@ -1215,7 +1421,7 @@
               <div class="progress-track"><div id="goal-q-bar" class="progress-fill" style="width: 0%; background: var(--spotify);"></div></div>
             </div>
 
-            <div class="row-between" style="gap: 6px; padding-top: 8px; border-top: 1px solid var(--border);">
+            <div class="row-between goal-footer-row" style="gap: 6px; padding-top: 8px; border-top: 1px solid var(--border);">
               <div class="row" style="gap: 4px;">
                 <button type="button" id="btn-quick-q10" class="btn btn-secondary btn-xs">+10 Soru</button>
                 <button type="button" id="btn-quick-q20" class="btn btn-secondary btn-xs">+20</button>
@@ -1262,7 +1468,7 @@
               <input id="timer-reason" class="input" type="text" style="padding: 7px 10px;" placeholder="Örn: 1. Dereceden Denklemler 40 soru" />
             </div>
           </div>
-          <div class="row" style="margin-bottom: 8px; gap: 5px;">
+          <div class="row reason-chips-row" style="margin-bottom: 8px; gap: 5px;">
             <button type="button" class="chip reason-chip" data-text="Konu çalışması + örnek soru">Konu Çalışma</button>
             <button type="button" class="chip reason-chip" data-text="Soru çözümü">Soru Çözümü</button>
             <button type="button" class="chip reason-chip" data-text="Paragraf hız testi">Paragraf</button>
@@ -1271,7 +1477,7 @@
           </div>
 
           <div id="countdown-presets" class="field" style="margin-bottom: 8px;">
-            <div class="row" style="gap: 5px;">
+            <div class="row preset-min-row" style="gap: 5px;">
               <button type="button" class="chip preset-min" data-min="25">25 dk</button>
               <button type="button" class="chip preset-min" data-min="40">40 dk</button>
               <button type="button" class="chip preset-min active" data-min="50">50 dk</button>
@@ -1285,18 +1491,18 @@
           <!-- Kompakt Antika Analog Saat (Barok İbreler + Beyaz Halka) -->
           <div id="ring-stage" class="ring-stage">
             <div class="ring-wrap">
-              <img class="clock-frame-img" src="./clock-frame.png?v=33" alt="" />
+              <img class="clock-frame-img" src="./clock-frame.png?v=34" alt="" />
               <div class="clock-dial-inner">
                 <svg class="analog-svg" viewBox="0 0 200 200">
                   <circle class="ring-track" cx="100" cy="100" r="75.5" transform="rotate(-90 100 100)"></circle>
                   <circle id="ring-fill" class="ring-fill" cx="100" cy="100" r="75.5" stroke-dasharray="474.38" stroke-dashoffset="0" transform="rotate(-90 100 100)"></circle>
                   <!-- Barok Akrep -->
                   <g id="hand-hour" transform="rotate(0 100 100)">
-                    <image class="analog-hand-img" href="./hand-hour.png?v=33" x="17" y="17" width="166" height="166" />
+                    <image class="analog-hand-img" href="./hand-hour.png?v=34" x="17" y="17" width="166" height="166" />
                   </g>
                   <!-- Barok Yelkovan -->
                   <g id="hand-min" transform="rotate(300 100 100)">
-                    <image class="analog-hand-img" href="./hand-min.png?v=33" x="17" y="17" width="166" height="166" />
+                    <image class="analog-hand-img" href="./hand-min.png?v=34" x="17" y="17" width="166" height="166" />
                   </g>
                   <!-- İnce Saniye İbresi -->
                   <g id="hand-sec" transform="rotate(0 100 100)">
@@ -1312,7 +1518,7 @@
               <div id="ring-sub" class="badge badge-tyt">Geri Sayım</div>
               <div id="timer-display" class="timer-small-readout">50:00</div>
               <div id="timer-meta" class="timer-meta">Hazır · Tam ekran odak için <strong>F</strong> tuşuna bas</div>
-              <div class="row" style="gap: 6px; margin-top: 2px;">
+              <div class="row timer-actions-row" style="gap: 6px; margin-top: 2px;">
                 <button id="btn-start-pause" type="button" class="btn btn-primary btn-sm" style="min-width: 106px;">▶ Başlat</button>
                 <button id="btn-finish-log" type="button" class="btn btn-success btn-sm" disabled>✓ Bitir &amp; Not Et</button>
                 <button id="btn-reset-timer" type="button" class="btn btn-ghost btn-sm">Sıfırla</button>
@@ -1356,7 +1562,7 @@
                 <span class="sp-dot"></span>
                 <strong style="font-size: 13px;">Spotify &amp; Odak Müziği</strong>
               </div>
-              <div class="row" style="gap: 6px;">
+              <div class="row sp-header-chips" style="gap: 6px;">
                 <button id="btn-ambient-toggle" type="button" class="chip" title="İnternetsiz odak yağmur/kahverengi gürültü sesi">🌧️ Odak Sesi</button>
                 <button id="btn-sp-mode-api" type="button" class="chip active">🎧 Cihaz Kontrolü</button>
                 <button id="btn-sp-mode-embed" type="button" class="chip">Çalma Listesi</button>
@@ -1491,7 +1697,7 @@
           </div>
 
           <div id="manual-log-form" class="hidden" style="padding: 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); margin-bottom: 12px;">
-            <div class="row" style="margin-bottom: 8px;">
+            <div class="row manual-top-row" style="margin-bottom: 8px;">
               <select id="manual-subject" class="select" style="flex: 1.4; min-width: 130px;"></select>
               <input id="manual-minutes" class="input" type="number" min="1" max="600" placeholder="Dakika" style="width: 90px;" />
               <input id="manual-questions" class="input" type="number" min="0" max="1000" placeholder="Soru" style="width: 85px;" />
@@ -1674,22 +1880,22 @@
 
     <div class="focus-center">
       <!-- ÜSTTE ATATÜRK'ÜN GÖZÜ (Şeffaf, Işık Sızmasız, Büyük) -->
-      <img class="focus-eyes-img" src="./ataturk-goz.png?v=33" alt="Atatürk'ün gözleri — açtığın yolda gösterdiğin hedefe" />
+      <img class="focus-eyes-img" src="./ataturk-goz.png?v=34" alt="Atatürk'ün gözleri — açtığın yolda gösterdiğin hedefe" />
 
       <!-- ORTADA ANTİKA ANALOG SAAT (Barok Akrep + Yelkovan + Beyaz Halka) -->
       <div class="focus-ring-wrap">
-        <img class="clock-frame-img" src="./clock-frame.png?v=33" alt="" />
+        <img class="clock-frame-img" src="./clock-frame.png?v=34" alt="" />
         <div class="clock-dial-inner">
           <svg class="analog-svg" viewBox="0 0 200 200">
             <circle class="ring-track" cx="100" cy="100" r="75.5" transform="rotate(-90 100 100)"></circle>
             <circle id="focus-ring-fill" class="ring-fill" cx="100" cy="100" r="75.5" stroke-dasharray="474.38" stroke-dashoffset="0" transform="rotate(-90 100 100)"></circle>
             <!-- Barok Akrep -->
             <g id="focus-hand-hour" transform="rotate(0 100 100)">
-              <image href="./hand-hour.png?v=33" x="17" y="17" width="166" height="166" />
+              <image href="./hand-hour.png?v=34" x="17" y="17" width="166" height="166" />
             </g>
             <!-- Barok Yelkovan -->
             <g id="focus-hand-min" transform="rotate(300 100 100)">
-              <image href="./hand-min.png?v=33" x="17" y="17" width="166" height="166" />
+              <image href="./hand-min.png?v=34" x="17" y="17" width="166" height="166" />
             </g>
             <!-- İnce Saniye İbresi -->
             <g id="focus-hand-sec" transform="rotate(0 100 100)">
@@ -1704,13 +1910,13 @@
       <div id="focus-goal-text" class="focus-goal">Hedefini yaz ve odaklan</div>
       <div id="focus-elapsed-sub" style="font-size: 12px; color: #94a3b8; font-family: monospace;">Geçen: 00:00</div>
 
-      <div class="row" style="justify-content: center;">
+      <div class="row focus-actions-row" style="justify-content: center;">
         <button id="focus-start-pause" type="button" class="btn btn-primary" style="min-width: 140px; padding: 10px 20px; font-size: 15px;">▶ Başlat</button>
         <button id="focus-finish-btn" type="button" class="btn btn-success" style="padding: 10px 18px; font-size: 14px;" disabled>✓ Bitir &amp; Not Et</button>
       </div>
     </div>
 
-    <div style="font-size: 12px; color: rgba(226, 232, 240, 0.72); text-align: center;">
+    <div class="focus-kbd-hint" style="font-size: 12px; color: rgba(226, 232, 240, 0.72); text-align: center;">
       Space: Başlat / Duraklat · Esc: Tam ekrandan çık
     </div>
   </div>
@@ -2143,7 +2349,9 @@
         } else if (hasProgress) {
           elTimerMeta.textContent = `Duraklatıldı · Geçen süre: ${fmtDuration(ms / 1000)}`;
         } else {
-          elTimerMeta.innerHTML = 'Hazır · Tam ekran odak için <strong>F</strong> tuşuna basabilirsin';
+          elTimerMeta.innerHTML = window.innerWidth <= 640
+            ? 'Hazır · Başlat veya Tam Ekran Odak\'a dokun'
+            : 'Hazır · Tam ekran odak için <strong>F</strong> tuşuna basabilirsin';
         }
       }
 
@@ -2184,6 +2392,9 @@
 
       function enterFocusOverlay() {
         syncFocusHeader();
+        if (window.innerWidth <= 640) {
+          focusSpotifyDock.classList.add('hidden');
+        }
         focusOverlay.classList.remove('hidden');
         isFocusOpen = true;
         if (document.documentElement.requestFullscreen) {
@@ -2917,7 +3128,7 @@
                   <div class="sched-title">${esc(item.title)}</div>
                 </div>
               </div>
-              <div class="row" style="flex-shrink: 0;">
+              <div class="row sched-actions" style="flex-shrink: 0;">
                 ${item.type === 'study' ? `<button type="button" class="btn btn-secondary btn-xs" data-start-sched="${item.id}">▶ Başlat</button>` : ''}
                 <button type="button" class="btn btn-danger btn-xs" data-del-sched="${item.id}">Sil</button>
               </div>
@@ -3002,7 +3213,7 @@
                 </div>
                 <input type="text" class="topic-note-input" data-topic-note="${esc(r.key)}" value="${esc(r.rec.note)}" placeholder="Not ekle..." />
               </div>
-              <div class="row">
+              <div class="row topic-actions">
                 <button type="button" class="badge ${st.cls}" style="cursor: pointer; padding: 5px 10px;" data-topic-status="${esc(r.key)}">${st.label}</button>
                 <button type="button" class="btn btn-secondary btn-xs" data-topic-timer="${esc(r.subject)}|||${esc(r.name)}">⏱️ Çalış</button>
               </div>
@@ -3215,7 +3426,7 @@
 
       // Service Worker (eski önbellekleri temizleyip en güncel sürümü yükler)
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js?v=33').then((reg) => { reg.update(); }).catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=34').then((reg) => { reg.update(); }).catch(() => {});
       }
 
       // Init
