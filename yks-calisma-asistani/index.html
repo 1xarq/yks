@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="YKS Asistan" />
-  <link rel="manifest" href="./manifest.json?v=35" />
-  <link rel="icon" href="./logo-icon.png?v=35" type="image/png" />
-  <link rel="apple-touch-icon" href="./logo-icon.png?v=35" />
+  <link rel="manifest" href="./manifest.json?v=36" />
+  <link rel="icon" href="./logo-icon.png?v=36" type="image/png" />
+  <link rel="apple-touch-icon" href="./logo-icon.png?v=36" />
   <title>YKS Sayısal Çalışma Asistanı</title>
   <style>
     :root {
@@ -865,11 +865,11 @@
       max-width: 340px;
       width: 100%;
     }
-    .focus-subject-select {
-      appearance: auto;
-      -webkit-appearance: menulist;
+    .focus-subject-wrap {
+      position: relative;
       display: inline-flex;
       align-items: center;
+      gap: 6px;
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 13px;
@@ -878,14 +878,30 @@
       color: #f4f0ee;
       border: 1px solid rgba(244, 240, 238, 0.58) !important;
       cursor: pointer;
-      outline: none;
+      white-space: nowrap;
       transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
-    .focus-subject-select:hover,
-    .focus-subject-select:focus {
+    .focus-subject-wrap:hover,
+    .focus-subject-wrap:focus-within {
       background: rgba(244, 240, 238, 0.22);
       border-color: #f4f0ee !important;
       box-shadow: 0 0 12px rgba(244, 240, 238, 0.3);
+    }
+    .focus-subject-caret {
+      font-size: 11px;
+      opacity: 0.85;
+      line-height: 1;
+    }
+    .focus-subject-select {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      font-size: 16px;
+      border: none !important;
+      margin: 0;
     }
     .focus-subject-select option {
       background: #0e0e12;
@@ -1867,7 +1883,11 @@
     <div class="page-frame" aria-hidden="true"></div>
     <div class="focus-top">
       <div class="row">
-        <select id="focus-subject-badge" class="focus-subject-select" aria-label="Ders seç" title="Dersi değiştir"></select>
+        <div class="focus-subject-wrap" title="Dersi değiştir">
+          <span id="focus-subject-label">TYT Türkçe</span>
+          <span class="focus-subject-caret" aria-hidden="true">▾</span>
+          <select id="focus-subject-badge" class="focus-subject-select" aria-label="Ders seç"></select>
+        </div>
         <span id="focus-mode-badge" class="badge" style="background: rgba(255,255,255,0.08); color: #cbd5e1;">Geri Sayım</span>
       </div>
       <div class="focus-top-right">
@@ -2264,6 +2284,7 @@
       const focusRingFill = document.getElementById('focus-ring-fill');
       const focusElapsedSub = document.getElementById('focus-elapsed-sub');
       const focusSubjectBadge = document.getElementById('focus-subject-badge');
+      const focusSubjectLabel = document.getElementById('focus-subject-label');
       const focusModeBadge = document.getElementById('focus-mode-badge');
       const focusGoalText = document.getElementById('focus-goal-text');
       const focusStartPause = document.getElementById('focus-start-pause');
@@ -2295,6 +2316,7 @@
 
       function syncFocusHeader() {
         focusSubjectBadge.value = elTimerSubject.value;
+        if (focusSubjectLabel) focusSubjectLabel.textContent = elTimerSubject.value;
         focusModeBadge.textContent = timerMode === 'countdown' ? `Geri Sayım · ${Math.round(targetSeconds / 60)} dk` : 'Serbest Kronometre';
         focusGoalText.textContent = elTimerReason.value.trim() || `${elTimerSubject.value} odak etüdü`;
       }
@@ -3458,7 +3480,7 @@
 
       // Service Worker (eski önbellekleri temizleyip en güncel sürümü yükler)
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js?v=35').then((reg) => { reg.update(); }).catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=36').then((reg) => { reg.update(); }).catch(() => {});
       }
 
       // Init
