@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="YKS Asistan" />
-  <link rel="manifest" href="./manifest.json?v=34" />
-  <link rel="icon" href="./logo-icon.png?v=34" type="image/png" />
-  <link rel="apple-touch-icon" href="./logo-icon.png?v=34" />
+  <link rel="manifest" href="./manifest.json?v=35" />
+  <link rel="icon" href="./logo-icon.png?v=35" type="image/png" />
+  <link rel="apple-touch-icon" href="./logo-icon.png?v=35" />
   <title>YKS Sayısal Çalışma Asistanı</title>
   <style>
     :root {
@@ -864,6 +864,32 @@
       gap: 8px;
       max-width: 340px;
       width: 100%;
+    }
+    .focus-subject-select {
+      appearance: auto;
+      -webkit-appearance: menulist;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(244, 240, 238, 0.14);
+      color: #f4f0ee;
+      border: 1px solid rgba(244, 240, 238, 0.58) !important;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .focus-subject-select:hover,
+    .focus-subject-select:focus {
+      background: rgba(244, 240, 238, 0.22);
+      border-color: #f4f0ee !important;
+      box-shadow: 0 0 12px rgba(244, 240, 238, 0.3);
+    }
+    .focus-subject-select option {
+      background: #0e0e12;
+      color: #f4f0ee;
     }
     @media (min-width: 960px) {
       .focus-top {
@@ -1841,7 +1867,7 @@
     <div class="page-frame" aria-hidden="true"></div>
     <div class="focus-top">
       <div class="row">
-        <span id="focus-subject-badge" class="badge badge-tyt" style="font-size: 13px; padding: 4px 12px;">TYT Matematik</span>
+        <select id="focus-subject-badge" class="focus-subject-select" aria-label="Ders seç" title="Dersi değiştir"></select>
         <span id="focus-mode-badge" class="badge" style="background: rgba(255,255,255,0.08); color: #cbd5e1;">Geri Sayım</span>
       </div>
       <div class="focus-top-right">
@@ -2100,7 +2126,7 @@
       };
       const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-      ['timer-subject', 'manual-subject', 'sched-subject-input'].forEach((id) => {
+      ['timer-subject', 'manual-subject', 'sched-subject-input', 'focus-subject-badge'].forEach((id) => {
         document.getElementById(id).innerHTML = SUBJECTS.map((s) => `<option value="${s}">${s}</option>`).join('');
       });
       document.getElementById('log-subject-filter').innerHTML = '<option value="ALL">Tüm Dersler</option>' +
@@ -2268,12 +2294,18 @@
       const curMs = () => running ? elapsedMs + (performance.now() - startPerf) : elapsedMs;
 
       function syncFocusHeader() {
-        focusSubjectBadge.textContent = elTimerSubject.value;
+        focusSubjectBadge.value = elTimerSubject.value;
         focusModeBadge.textContent = timerMode === 'countdown' ? `Geri Sayım · ${Math.round(targetSeconds / 60)} dk` : 'Serbest Kronometre';
         focusGoalText.textContent = elTimerReason.value.trim() || `${elTimerSubject.value} odak etüdü`;
       }
       elTimerSubject.addEventListener('change', syncFocusHeader);
       elTimerReason.addEventListener('input', syncFocusHeader);
+      focusSubjectBadge.addEventListener('change', () => {
+        elTimerSubject.value = focusSubjectBadge.value;
+        syncFocusHeader();
+        renderTimer();
+        showToast(`Ders değiştirildi: ${elTimerSubject.value}`);
+      });
 
       function setClockHands(totalSecFloat) {
         const safeSec = Math.max(0, totalSecFloat);
@@ -3426,7 +3458,7 @@
 
       // Service Worker (eski önbellekleri temizleyip en güncel sürümü yükler)
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js?v=34').then((reg) => { reg.update(); }).catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=35').then((reg) => { reg.update(); }).catch(() => {});
       }
 
       // Init
