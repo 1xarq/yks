@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="YKS Asistan" />
-  <link rel="manifest" href="./manifest.json?v=40" />
-  <link rel="icon" href="./logo-icon.png?v=40" type="image/png" />
-  <link rel="apple-touch-icon" href="./logo-icon.png?v=40" />
+  <link rel="manifest" href="./manifest.json?v=41" />
+  <link rel="icon" href="./logo-icon.png?v=41" type="image/png" />
+  <link rel="apple-touch-icon" href="./logo-icon.png?v=41" />
   <title>YKS Sayısal Çalışma Asistanı</title>
   <style>
     :root {
@@ -2221,7 +2221,7 @@
               <button type="button" class="chip gsearch-mode" data-gmode="yks">📝 YKS Soru</button>
             </div>
 
-            <div id="google-recent-wrap" style="margin-top: auto; padding-top: 4px;"></div>
+            <div id="google-recent-wrap" class="hidden" style="margin-top: auto; padding-top: 4px;"></div>
           </section>
         </div>
       </div>
@@ -4444,12 +4444,6 @@
       const googleSearchForm = document.getElementById('google-search-form');
       const googleSearchInput = document.getElementById('google-search-input');
       const googleRecentWrap = document.getElementById('google-recent-wrap');
-      const QUICK_YKS_SEARCHES = [
-        'TYT Matematik formülleri',
-        'AYT Fizik formülleri',
-        'TDK yazım kuralları',
-        'Organik kimya özet'
-      ];
 
       function buildGoogleSearchUrl(query, mode) {
         const q = encodeURIComponent(query);
@@ -4462,31 +4456,28 @@
       function renderGoogleRecent() {
         if (!googleRecentWrap) return;
         const recents = Array.isArray(state.recentSearches) ? state.recentSearches : [];
-        if (recents.length) {
-          googleRecentWrap.innerHTML = `
-            <div class="gsearch-section-head">
-              <span>Son Aramalar</span>
-              <button type="button" id="btn-clear-gsearch" class="btn btn-ghost btn-xs" style="padding: 1px 7px; font-size: 11px;">Temizle</button>
-            </div>
-            <div class="gsearch-chips">
-              ${recents.map((item) => `<button type="button" class="chip gsearch-recent-chip" data-gquery="${esc(item)}">🕒 ${esc(item)}</button>`).join('')}
-            </div>
-          `;
-          const clrBtn = document.getElementById('btn-clear-gsearch');
-          if (clrBtn) {
-            clrBtn.addEventListener('click', () => {
-              state.recentSearches = [];
-              saveState();
-              renderGoogleRecent();
-            });
-          }
-        } else {
-          googleRecentWrap.innerHTML = `
-            <div class="gsearch-section-head"><span>Hızlı YKS Aramaları</span></div>
-            <div class="gsearch-chips">
-              ${QUICK_YKS_SEARCHES.map((item) => `<button type="button" class="chip gsearch-recent-chip" data-gquery="${esc(item)}">🔎 ${esc(item)}</button>`).join('')}
-            </div>
-          `;
+        if (!recents.length) {
+          googleRecentWrap.innerHTML = '';
+          googleRecentWrap.classList.add('hidden');
+          return;
+        }
+        googleRecentWrap.classList.remove('hidden');
+        googleRecentWrap.innerHTML = `
+          <div class="gsearch-section-head">
+            <span>Son Aramalar</span>
+            <button type="button" id="btn-clear-gsearch" class="btn btn-ghost btn-xs" style="padding: 1px 7px; font-size: 11px;">Temizle</button>
+          </div>
+          <div class="gsearch-chips">
+            ${recents.map((item) => `<button type="button" class="chip gsearch-recent-chip" data-gquery="${esc(item)}">🕒 ${esc(item)}</button>`).join('')}
+          </div>
+        `;
+        const clrBtn = document.getElementById('btn-clear-gsearch');
+        if (clrBtn) {
+          clrBtn.addEventListener('click', () => {
+            state.recentSearches = [];
+            saveState();
+            renderGoogleRecent();
+          });
         }
         googleRecentWrap.querySelectorAll('[data-gquery]').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -4527,7 +4518,7 @@
 
       // Service Worker (eski önbellekleri temizleyip en güncel sürümü yükler)
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js?v=40').then((reg) => { reg.update(); }).catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=41').then((reg) => { reg.update(); }).catch(() => {});
       }
 
       // Init
