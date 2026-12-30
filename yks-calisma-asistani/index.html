@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="YKS Asistan" />
-  <link rel="manifest" href="./manifest.json?v=36" />
-  <link rel="icon" href="./logo-icon.png?v=36" type="image/png" />
-  <link rel="apple-touch-icon" href="./logo-icon.png?v=36" />
+  <link rel="manifest" href="./manifest.json?v=39" />
+  <link rel="icon" href="./logo-icon.png?v=39" type="image/png" />
+  <link rel="apple-touch-icon" href="./logo-icon.png?v=39" />
   <title>YKS Sayısal Çalışma Asistanı</title>
   <style>
     :root {
@@ -887,6 +887,19 @@
       border-color: #f4f0ee !important;
       box-shadow: 0 0 12px rgba(244, 240, 238, 0.3);
     }
+    .focus-subject-wrap.is-mode {
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      font-weight: 600;
+      font-size: 12px;
+      border-color: rgba(244, 240, 238, 0.44) !important;
+    }
+    .focus-subject-wrap.is-mode:hover,
+    .focus-subject-wrap.is-mode:focus-within {
+      background: rgba(255, 255, 255, 0.16);
+      color: #f4f0ee;
+      border-color: #f4f0ee !important;
+    }
     .focus-subject-caret {
       font-size: 11px;
       opacity: 0.85;
@@ -906,6 +919,46 @@
     .focus-subject-select option {
       background: #0e0e12;
       color: #f4f0ee;
+    }
+    .focus-subject-select optgroup {
+      background: #0e0e12;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    .focus-custom-popover {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px 4px 10px;
+      border-radius: 999px;
+      background: rgba(14, 14, 18, 0.94);
+      border: 1px solid rgba(244, 240, 238, 0.68) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      animation: fadeUp 0.16s ease both;
+    }
+    .focus-custom-popover input {
+      width: 62px;
+      padding: 3px 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(244, 240, 238, 0.44);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .focus-custom-popover input:focus {
+      outline: none;
+      border-color: #f4f0ee;
+    }
+    .focus-custom-popover span {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .focus-custom-popover .btn {
+      padding: 3px 9px;
+      font-size: 12px;
+      border-radius: 999px;
     }
     @media (min-width: 960px) {
       .focus-top {
@@ -1067,7 +1120,7 @@
       border-color: #f4f0ee !important;
       box-shadow: 0 0 0 2px rgba(244, 240, 238, 0.24);
     }
-    button:not(.mobile-nav-btn),
+    button:not(.mobile-nav-btn):not(.cal-day):not(.cal-icon-btn):not(.cal-head-date),
     label.btn,
     .btn,
     .chip,
@@ -1076,7 +1129,7 @@
     .sp-pl-chip {
       border: 1px solid rgba(244, 240, 238, 0.68) !important;
     }
-    button:not(.mobile-nav-btn):hover:not(:disabled),
+    button:not(.mobile-nav-btn):not(.cal-day):not(.cal-icon-btn):not(.cal-head-date):hover:not(:disabled),
     label.btn:hover,
     .btn:hover:not(:disabled),
     .chip:hover,
@@ -1103,7 +1156,7 @@
     html[data-theme="light"] .mobile-nav {
       border-color: rgba(30, 41, 59, 0.34) !important;
     }
-    html[data-theme="light"] button:not(.mobile-nav-btn),
+    html[data-theme="light"] button:not(.mobile-nav-btn):not(.cal-day):not(.cal-icon-btn):not(.cal-head-date),
     html[data-theme="light"] label.btn,
     html[data-theme="light"] .btn,
     html[data-theme="light"] .chip,
@@ -1111,6 +1164,345 @@
     html[data-theme="light"] .sp-ctrl-btn,
     html[data-theme="light"] .sp-pl-chip {
       border-color: rgba(30, 41, 59, 0.6) !important;
+    }
+
+    /* ==================== TÜM ZAMANLAR ÇALIŞMA TAKVİMİ MENÜSÜ ==================== */
+    .study-cal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(0, 0, 0, 0.38);
+    }
+    .study-cal-flyout {
+      position: fixed;
+      z-index: 1210;
+      width: min(382px, calc(100vw - 24px));
+      max-height: min(84vh, 700px);
+      display: flex;
+      flex-direction: column;
+      border-radius: 14px;
+      background: rgba(24, 24, 28, 0.96);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(244, 240, 238, 0.34);
+      box-shadow: 0 24px 58px rgba(0, 0, 0, 0.72);
+      color: #f3f4f6;
+      overflow: hidden;
+      animation: fadeUp 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .cal-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border-bottom: 1px solid rgba(244, 240, 238, 0.12);
+    }
+    .cal-head-date {
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      color: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: opacity 0.15s ease;
+    }
+    .cal-head-date:hover { opacity: 0.8; }
+    .cal-top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cal-month-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(244, 240, 238, 0.18);
+      border-radius: 999px;
+      padding: 2px 9px;
+      white-space: nowrap;
+    }
+    .cal-icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid rgba(244, 240, 238, 0.22);
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 11px;
+      line-height: 1;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .cal-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(244, 240, 238, 0.55);
+      color: #ffffff;
+    }
+    .cal-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px 8px;
+    }
+    .cal-month-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .cal-nav-arrows {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cal-nav-arrows .cal-icon-btn {
+      border-color: transparent;
+      background: transparent;
+      width: 28px;
+      height: 28px;
+      font-size: 10px;
+    }
+    .cal-nav-arrows .cal-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(244, 240, 238, 0.25);
+    }
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      padding: 0 12px 4px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      padding: 2px 12px 10px;
+    }
+    .cal-day {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 44px;
+      padding: 4px 2px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #f3f4f6;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .cal-day:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(244, 240, 238, 0.24);
+    }
+    .cal-day.is-other-month {
+      color: rgba(161, 168, 181, 0.48);
+    }
+    .cal-day.has-study {
+      background: rgba(244, 240, 238, 0.08);
+    }
+    .cal-day.has-study.lvl-2 {
+      background: rgba(244, 240, 238, 0.14);
+    }
+    .cal-day.has-study.lvl-3 {
+      background: rgba(240, 128, 96, 0.22);
+      border-color: rgba(240, 128, 96, 0.36);
+    }
+    .cal-day.is-today {
+      background: #f08060;
+      color: #0b0b0e;
+      border-color: #f08060;
+    }
+    .cal-day.is-today:hover {
+      background: #f39073;
+      border-color: #f4f0ee;
+    }
+    .cal-day.is-today .cal-day-dur {
+      color: rgba(11, 11, 14, 0.88);
+    }
+    .cal-day.is-selected:not(.is-today) {
+      background: rgba(244, 240, 238, 0.18);
+      border-color: #f4f0ee;
+      box-shadow: 0 0 0 1px rgba(244, 240, 238, 0.55);
+    }
+    .cal-day.is-selected.is-today {
+      box-shadow: 0 0 0 2px #f4f0ee;
+    }
+    .cal-day-num {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+    .cal-day-dur {
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #f0a38b;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cal-day.is-other-month .cal-day-dur {
+      opacity: 0.6;
+    }
+    .cal-detail {
+      border-top: 1px solid rgba(244, 240, 238, 0.14);
+      background: rgba(12, 12, 16, 0.55);
+      padding: 12px 14px 14px;
+      overflow-y: auto;
+      flex: 1 1 auto;
+      min-height: 120px;
+      scrollbar-width: thin;
+    }
+    .cal-detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .cal-detail-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .cal-summary-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .cal-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(244, 240, 238, 0.2);
+      color: #e2e8f0;
+    }
+    .cal-subj-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .cal-subj-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: rgba(240, 128, 96, 0.14);
+      border: 1px solid rgba(240, 128, 96, 0.34);
+      color: #fbd0c2;
+    }
+    .cal-log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .cal-log-card {
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(244, 240, 238, 0.16);
+    }
+    .cal-log-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cal-log-reason {
+      margin-top: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #f3f4f6;
+      word-break: break-word;
+    }
+    .cal-log-meta {
+      margin-top: 3px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .cal-empty {
+      text-align: center;
+      padding: 16px 10px;
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+    html[data-theme="light"] .study-cal-flyout {
+      background: rgba(255, 255, 255, 0.97);
+      border-color: rgba(30, 41, 59, 0.22);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+      color: #0f172a;
+    }
+    html[data-theme="light"] .cal-top-bar {
+      background: rgba(15, 23, 42, 0.04);
+      border-bottom-color: rgba(15, 23, 42, 0.1);
+    }
+    html[data-theme="light"] .cal-month-pill,
+    html[data-theme="light"] .cal-stat-pill {
+      background: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.14);
+      color: #334155;
+    }
+    html[data-theme="light"] .cal-icon-btn {
+      border-color: rgba(15, 23, 42, 0.16);
+      background: rgba(15, 23, 42, 0.04);
+      color: #1e293b;
+    }
+    html[data-theme="light"] .cal-icon-btn:hover {
+      background: rgba(15, 23, 42, 0.1);
+      color: #0f172a;
+    }
+    html[data-theme="light"] .cal-weekdays { color: #475569; }
+    html[data-theme="light"] .cal-day { color: #0f172a; }
+    html[data-theme="light"] .cal-day:hover { background: rgba(15, 23, 42, 0.06); border-color: rgba(15, 23, 42, 0.2); }
+    html[data-theme="light"] .cal-day.is-other-month { color: rgba(100, 116, 139, 0.45); }
+    html[data-theme="light"] .cal-day.has-study { background: rgba(240, 128, 96, 0.12); }
+    html[data-theme="light"] .cal-day.has-study.lvl-2 { background: rgba(240, 128, 96, 0.2); }
+    html[data-theme="light"] .cal-day.has-study.lvl-3 { background: rgba(240, 128, 96, 0.3); }
+    html[data-theme="light"] .cal-day.is-today { background: #e86b4a; color: #ffffff; border-color: #e86b4a; }
+    html[data-theme="light"] .cal-day.is-today .cal-day-dur { color: rgba(255, 255, 255, 0.92); }
+    html[data-theme="light"] .cal-day.is-selected:not(.is-today) { background: rgba(30, 41, 59, 0.1); border-color: #1e293b; box-shadow: 0 0 0 1px rgba(30, 41, 59, 0.35); }
+    html[data-theme="light"] .cal-day-dur { color: #c2410c; }
+    html[data-theme="light"] .cal-detail { background: rgba(241, 245, 249, 0.72); border-top-color: rgba(15, 23, 42, 0.1); }
+    html[data-theme="light"] .cal-detail-title,
+    html[data-theme="light"] .cal-log-reason { color: #0f172a; }
+    html[data-theme="light"] .cal-subj-chip { background: rgba(232, 107, 74, 0.12); border-color: rgba(232, 107, 74, 0.32); color: #9a3412; }
+    html[data-theme="light"] .cal-log-card { background: #ffffff; border-color: rgba(15, 23, 42, 0.12); }
+    @media (max-width: 640px) {
+      .study-cal-flyout {
+        left: 50% !important;
+        top: 50% !important;
+        right: auto !important;
+        transform: translate(-50%, -50%);
+        width: min(390px, calc(100vw - 20px));
+        max-height: 84dvh;
+        animation: none;
+      }
+      .cal-day { min-height: 42px; }
     }
 
     /* ==================== MOBİL TELEFON DÜZENİ (<= 640px) ==================== */
@@ -1166,7 +1558,8 @@
       .card-title { font-size: 14.5px; }
 
       /* iOS Safari odaklanınca otomatik zoom yapmasın */
-      .input, .select, .topic-note-input, .scratchpad { font-size: 16px; min-height: 40px; }
+      .input, .select, .topic-note-input, .scratchpad, #focus-custom-min-input { font-size: 16px; min-height: 40px; }
+      #focus-custom-min-input { min-height: 30px; }
       #custom-min { width: 66px !important; min-height: 32px; font-size: 14px !important; }
       #input-goal-min, #input-goal-q { width: 62px !important; min-height: 32px; font-size: 14px !important; }
 
@@ -1318,6 +1711,11 @@
         width: 100%;
         padding: 11px 10px !important;
         font-size: 13.5px !important;
+      }
+      #focus-reset-btn {
+        grid-column: 1 / -1;
+        padding: 8px 10px !important;
+        font-size: 12.5px !important;
       }
       .focus-kbd-hint { display: none; }
 
@@ -1844,7 +2242,7 @@
             <h2 class="card-title">Derslere Göre Çalışma Süresi</h2>
             <div class="row">
               <button type="button" class="chip stats-range active" data-range="today">Bugün</button>
-              <button type="button" class="chip stats-range" data-range="all">Tüm Zamanlar</button>
+              <button type="button" id="btn-stats-all" class="chip stats-range" data-range="all" aria-haspopup="dialog" aria-expanded="false">Tüm Zamanlar ▾</button>
             </div>
           </div>
           <div id="subject-bars"></div>
@@ -1888,7 +2286,35 @@
           <span class="focus-subject-caret" aria-hidden="true">▾</span>
           <select id="focus-subject-badge" class="focus-subject-select" aria-label="Ders seç"></select>
         </div>
-        <span id="focus-mode-badge" class="badge" style="background: rgba(255,255,255,0.08); color: #cbd5e1;">Geri Sayım</span>
+        <div class="focus-subject-wrap is-mode" title="Kronometre / Geri Sayım modunu veya süreyi değiştir">
+          <span id="focus-mode-label">Geri Sayım · 50 dk</span>
+          <span class="focus-subject-caret" aria-hidden="true">▾</span>
+          <select id="focus-mode-badge" class="focus-subject-select" aria-label="Sayaç modu ve süresi seç">
+            <optgroup label="Kronometre">
+              <option value="stopwatch">Serbest Kronometre</option>
+            </optgroup>
+            <optgroup label="Geri Sayım (Etüt)">
+              <option value="countdown:25">Geri Sayım · 25 dk</option>
+              <option value="countdown:40">Geri Sayım · 40 dk</option>
+              <option value="countdown:50" selected>Geri Sayım · 50 dk</option>
+              <option value="countdown:60">Geri Sayım · 60 dk</option>
+              <option value="countdown:75">Geri Sayım · 75 dk</option>
+              <option value="countdown:90">Geri Sayım · 90 dk</option>
+              <option value="countdown:custom">Özel süre gir...</option>
+            </optgroup>
+            <optgroup label="Mola">
+              <option value="countdown:10">Mola · 10 dk</option>
+              <option value="countdown:15">Mola · 15 dk</option>
+            </optgroup>
+            <option id="focus-mode-active-custom" value="" hidden></option>
+          </select>
+        </div>
+        <div id="focus-custom-popover" class="focus-custom-popover hidden">
+          <input id="focus-custom-min-input" type="number" min="1" max="240" value="50" aria-label="Özel dakika" />
+          <span>dk</span>
+          <button id="focus-custom-apply" type="button" class="btn btn-primary btn-xs">Tamam</button>
+          <button id="focus-custom-cancel" type="button" class="btn btn-ghost btn-xs" aria-label="İptal">✕</button>
+        </div>
       </div>
       <div class="focus-top-right">
         <div class="row" style="justify-content: flex-end;">
@@ -1959,6 +2385,7 @@
       <div class="row focus-actions-row" style="justify-content: center;">
         <button id="focus-start-pause" type="button" class="btn btn-primary" style="min-width: 140px; padding: 10px 20px; font-size: 15px;">▶ Başlat</button>
         <button id="focus-finish-btn" type="button" class="btn btn-success" style="padding: 10px 18px; font-size: 14px;" disabled>✓ Bitir &amp; Not Et</button>
+        <button id="focus-reset-btn" type="button" class="btn btn-ghost hidden" style="padding: 10px 14px; font-size: 13px; color: #cbd5e1;">↺ Sıfırla</button>
       </div>
     </div>
 
@@ -1974,6 +2401,30 @@
     <button class="mobile-nav-btn" data-tab="topics" type="button"><span class="m-ico">📚</span><span>Konular</span></button>
     <button class="mobile-nav-btn" data-tab="stats" type="button"><span class="m-ico">📊</span><span>Özet</span></button>
   </nav>
+
+  <!-- TÜM ZAMANLAR ÇALIŞMA TAKVİMİ MENÜSÜ -->
+  <div id="study-cal-backdrop" class="study-cal-backdrop hidden" aria-hidden="true"></div>
+  <div id="study-cal-flyout" class="study-cal-flyout hidden" role="dialog" aria-modal="true" aria-label="Çalışma Takvimi">
+    <div class="cal-top-bar">
+      <button id="cal-head-date" type="button" class="cal-head-date" title="Bugüne git">30 Aralık Çarşamba</button>
+      <div class="cal-top-right">
+        <span id="cal-month-pill" class="cal-month-pill">Bu ay: 0 dk</span>
+        <button id="cal-close-btn" type="button" class="cal-icon-btn" title="Kapat" aria-label="Takvimi kapat">⌄</button>
+      </div>
+    </div>
+    <div class="cal-nav-row">
+      <span id="cal-month-title" class="cal-month-title">Aralık 2026</span>
+      <div class="cal-nav-arrows">
+        <button id="cal-prev-month" type="button" class="cal-icon-btn" title="Önceki ay" aria-label="Önceki ay">▲</button>
+        <button id="cal-next-month" type="button" class="cal-icon-btn" title="Sonraki ay" aria-label="Sonraki ay">▼</button>
+      </div>
+    </div>
+    <div class="cal-weekdays" aria-hidden="true">
+      <span>Pt</span><span>Sa</span><span>Ça</span><span>Pe</span><span>Cu</span><span>Ct</span><span>Pa</span>
+    </div>
+    <div id="cal-grid" class="cal-grid"></div>
+    <div id="cal-detail" class="cal-detail"></div>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -2238,6 +2689,7 @@
       const navBtns = document.querySelectorAll('.nav-btn, .mobile-nav-btn');
       const tabPanels = document.querySelectorAll('.tab-panel');
       function switchTab(name) {
+        if (typeof closeStudyCalendar === 'function') closeStudyCalendar();
         navBtns.forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
         tabPanels.forEach((p) => p.classList.toggle('hidden', p.id !== `tab-${name}`));
         if (name === 'stats') renderStats();
@@ -2286,9 +2738,16 @@
       const focusSubjectBadge = document.getElementById('focus-subject-badge');
       const focusSubjectLabel = document.getElementById('focus-subject-label');
       const focusModeBadge = document.getElementById('focus-mode-badge');
+      const focusModeLabel = document.getElementById('focus-mode-label');
+      const focusModeActiveCustom = document.getElementById('focus-mode-active-custom');
+      const focusCustomPopover = document.getElementById('focus-custom-popover');
+      const focusCustomMinInput = document.getElementById('focus-custom-min-input');
+      const focusCustomApply = document.getElementById('focus-custom-apply');
+      const focusCustomCancel = document.getElementById('focus-custom-cancel');
       const focusGoalText = document.getElementById('focus-goal-text');
       const focusStartPause = document.getElementById('focus-start-pause');
       const focusFinishBtn = document.getElementById('focus-finish-btn');
+      const focusResetBtn = document.getElementById('focus-reset-btn');
       const focusSpotifyDock = document.getElementById('focus-spotify-dock');
 
       const saveBox = document.getElementById('save-session-box');
@@ -2317,8 +2776,42 @@
       function syncFocusHeader() {
         focusSubjectBadge.value = elTimerSubject.value;
         if (focusSubjectLabel) focusSubjectLabel.textContent = elTimerSubject.value;
-        focusModeBadge.textContent = timerMode === 'countdown' ? `Geri Sayım · ${Math.round(targetSeconds / 60)} dk` : 'Serbest Kronometre';
+        const mins = Math.round(targetSeconds / 60);
+        const modeText = timerMode === 'countdown'
+          ? ((mins === 10 || mins === 15) ? `Mola · ${mins} dk` : `Geri Sayım · ${mins} dk`)
+          : 'Serbest Kronometre';
+        if (focusModeLabel) focusModeLabel.textContent = modeText;
+        if (timerMode === 'stopwatch') {
+          focusModeBadge.value = 'stopwatch';
+        } else {
+          const val = `countdown:${mins}`;
+          const hasOpt = Array.from(focusModeBadge.options).some((o) => !o.hidden && o.value === val);
+          if (hasOpt) {
+            focusModeBadge.value = val;
+          } else if (focusModeActiveCustom) {
+            focusModeActiveCustom.value = val;
+            focusModeActiveCustom.textContent = modeText;
+            focusModeBadge.value = val;
+          }
+        }
         focusGoalText.textContent = elTimerReason.value.trim() || `${elTimerSubject.value} odak etüdü`;
+      }
+      function closeFocusCustomPopover() {
+        if (focusCustomPopover) focusCustomPopover.classList.add('hidden');
+      }
+      function applyCountdownMinutesFromFocus(rawMins) {
+        const mins = Math.max(1, Math.min(240, rawMins));
+        if (timerMode !== 'countdown') setTimerMode('countdown');
+        targetSeconds = mins * 60;
+        elCustomMin.value = mins;
+        elapsedMs = 0;
+        sessionStartEpoch = null;
+        document.querySelectorAll('.preset-min').forEach((b) => b.classList.toggle('active', Number(b.dataset.min) === mins));
+        closeFocusCustomPopover();
+        updatePlayButtons();
+        syncFocusHeader();
+        renderTimer();
+        showToast(`Süre ayarlandı: ${mins} dk`);
       }
       elTimerSubject.addEventListener('change', syncFocusHeader);
       elTimerReason.addEventListener('input', syncFocusHeader);
@@ -2328,6 +2821,50 @@
         renderTimer();
         showToast(`Ders değiştirildi: ${elTimerSubject.value}`);
       });
+      focusModeBadge.addEventListener('change', () => {
+        const val = focusModeBadge.value;
+        if (running) {
+          syncFocusHeader();
+          showToast('Mod veya süreyi değiştirmek için önce sayacı duraklat');
+          return;
+        }
+        if (val === 'stopwatch') {
+          closeFocusCustomPopover();
+          setTimerMode('stopwatch');
+          showToast('Serbest Kronometre moduna geçildi');
+          return;
+        }
+        if (val === 'countdown:custom') {
+          syncFocusHeader();
+          if (focusCustomPopover && focusCustomMinInput) {
+            focusCustomMinInput.value = String(Math.round(targetSeconds / 60));
+            focusCustomPopover.classList.remove('hidden');
+            focusCustomMinInput.focus();
+            focusCustomMinInput.select();
+          }
+          return;
+        }
+        if (val.startsWith('countdown:')) {
+          const mins = parseInt(val.split(':')[1], 10) || 50;
+          applyCountdownMinutesFromFocus(mins);
+        }
+      });
+      if (focusCustomApply && focusCustomMinInput) {
+        const submitCustom = () => {
+          if (running) { closeFocusCustomPopover(); showToast('Süreyi değiştirmek için önce sayacı duraklat'); return; }
+          const parsed = parseInt(focusCustomMinInput.value, 10);
+          if (!parsed || parsed < 1) { showToast('1 - 240 arası geçerli bir dakika gir'); focusCustomMinInput.focus(); return; }
+          applyCountdownMinutesFromFocus(parsed);
+        };
+        focusCustomApply.addEventListener('click', submitCustom);
+        focusCustomMinInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); submitCustom(); }
+          else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeFocusCustomPopover(); }
+        });
+      }
+      if (focusCustomCancel) {
+        focusCustomCancel.addEventListener('click', closeFocusCustomPopover);
+      }
 
       function setClockHands(totalSecFloat) {
         const safeSec = Math.max(0, totalSecFloat);
@@ -2396,6 +2933,7 @@
         const hasProgress = ms >= 1000;
         btnFinishLog.disabled = !hasProgress;
         focusFinishBtn.disabled = !hasProgress;
+        if (focusResetBtn) focusResetBtn.classList.toggle('hidden', !hasProgress);
         elRingStage.classList.toggle('is-running', running);
 
         if (running) {
@@ -2419,6 +2957,7 @@
 
       function togglePlayPause() {
         saveBox.classList.add('hidden');
+        closeFocusCustomPopover();
         if (running) {
           elapsedMs = curMs(); running = false; cancelAnimationFrame(rafId);
           updatePlayButtons(); renderTimer();
@@ -2457,6 +2996,7 @@
       }
       function exitFocusOverlay() {
         if (!isFocusOpen) return;
+        closeFocusCustomPopover();
         focusOverlay.classList.add('hidden');
         isFocusOpen = false;
         if (document.fullscreenElement && document.exitFullscreen) {
@@ -2472,6 +3012,7 @@
 
       document.addEventListener('fullscreenchange', () => {
         if (!document.fullscreenElement && isFocusOpen) {
+          closeFocusCustomPopover();
           focusOverlay.classList.add('hidden');
           isFocusOpen = false;
         }
@@ -2479,6 +3020,7 @@
 
       window.addEventListener('keydown', (e) => {
         if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+        if (e.key === 'Escape' && typeof isStudyCalOpen !== 'undefined' && isStudyCalOpen) { closeStudyCalendar(); return; }
         if (e.key === 'Escape' && isFocusOpen) exitFocusOverlay();
         else if ((e.key === 'f' || e.key === 'F') && !isFocusOpen) enterFocusOverlay();
         else if (e.code === 'Space' && isFocusOpen) { e.preventDefault(); togglePlayPause(); }
@@ -2538,10 +3080,17 @@
         saveReasonInput.focus();
       }
 
-      btnResetTimer.addEventListener('click', () => {
+      function resetCurrentTimer() {
         running = false; cancelAnimationFrame(rafId); elapsedMs = 0; sessionStartEpoch = null; pendingSession = null;
         saveBox.classList.add('hidden'); updatePlayButtons(); renderTimer();
-      });
+      }
+      btnResetTimer.addEventListener('click', resetCurrentTimer);
+      if (focusResetBtn) {
+        focusResetBtn.addEventListener('click', () => {
+          resetCurrentTimer();
+          showToast('Sayaç sıfırlandı');
+        });
+      }
       document.getElementById('btn-cancel-save').addEventListener('click', () => { saveBox.classList.add('hidden'); pendingSession = null; });
       document.getElementById('btn-confirm-save').addEventListener('click', () => {
         if (!pendingSession) return;
@@ -3296,13 +3845,323 @@
         });
       }
 
-      // ==================== STATS & BACKUP ====================
+      // ==================== STATS, STUDY CALENDAR & BACKUP ====================
       let statsRange = 'today';
+      let isStudyCalOpen = false;
+      const nowInit = new Date();
+      let calYear = nowInit.getFullYear();
+      let calMonth = nowInit.getMonth();
+      let calSelectedDate = todayStr();
+
+      const TR_MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+      const TR_DAYS = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+
+      const btnStatsAll = document.getElementById('btn-stats-all');
+      const studyCalBackdrop = document.getElementById('study-cal-backdrop');
+      const studyCalFlyout = document.getElementById('study-cal-flyout');
+      const calHeadDateBtn = document.getElementById('cal-head-date');
+      const calMonthPill = document.getElementById('cal-month-pill');
+      const calMonthTitle = document.getElementById('cal-month-title');
+      const calGridEl = document.getElementById('cal-grid');
+      const calDetailEl = document.getElementById('cal-detail');
+
+      function dateStrFromParts(y, m, d) {
+        return `${y}-${pad(m + 1)}-${pad(d)}`;
+      }
+      function parseDateStr(str) {
+        const parts = String(str || '').split('-').map(Number);
+        if (parts.length !== 3 || !parts[0]) return new Date();
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+      function formatTurkishLongDate(str, includeYear) {
+        const dt = parseDateStr(str);
+        const base = `${dt.getDate()} ${TR_MONTHS[dt.getMonth()]} ${TR_DAYS[dt.getDay()]}`;
+        return includeYear ? `${base} ${dt.getFullYear()}` : base;
+      }
+      function fmtCalDur(sec) {
+        const s = Math.max(0, Math.round(sec));
+        if (s < 60) return `${s} sn`;
+        const totalMin = Math.round(s / 60);
+        if (totalMin < 60) return `${totalMin} dk`;
+        const h = Math.floor(totalMin / 60);
+        const m = totalMin % 60;
+        return m > 0 ? `${h}s ${m}d` : `${h} sa`;
+      }
+      function buildLogsByDateMap() {
+        const byDate = {};
+        state.logs.forEach((l) => {
+          if (!l || !l.date) return;
+          if (!byDate[l.date]) byDate[l.date] = { totalSec: 0, totalQ: 0, logs: [] };
+          byDate[l.date].totalSec += Number(l.durationSec) || 0;
+          byDate[l.date].totalQ += Number(l.questions) || 0;
+          byDate[l.date].logs.push(l);
+        });
+        return byDate;
+      }
+
+      function positionStudyCalendar() {
+        if (!isStudyCalOpen || !studyCalFlyout || !btnStatsAll) return;
+        if (window.innerWidth <= 640) {
+          studyCalFlyout.style.left = '';
+          studyCalFlyout.style.top = '';
+          return;
+        }
+        const rect = btnStatsAll.getBoundingClientRect();
+        const w = Math.min(382, window.innerWidth - 24);
+        let left = rect.right - w;
+        if (left < 12) left = Math.max(12, rect.left);
+        if (left + w > window.innerWidth - 12) left = window.innerWidth - w - 12;
+
+        let top = rect.bottom + 8;
+        const estH = Math.min(studyCalFlyout.offsetHeight || 540, window.innerHeight - 24);
+        if (top + estH > window.innerHeight - 12) {
+          top = Math.max(12, window.innerHeight - estH - 12);
+        }
+        studyCalFlyout.style.left = `${Math.round(left)}px`;
+        studyCalFlyout.style.top = `${Math.round(top)}px`;
+      }
+
+      function renderStudyCalendar() {
+        if (!calGridEl || !calDetailEl) return;
+        const today = todayStr();
+        const byDate = buildLogsByDateMap();
+        const selectedDt = parseDateStr(calSelectedDate);
+        const showYearInHead = selectedDt.getFullYear() !== new Date().getFullYear();
+
+        calHeadDateBtn.textContent = formatTurkishLongDate(calSelectedDate, showYearInHead);
+        calMonthTitle.textContent = `${TR_MONTHS[calMonth]} ${calYear}`;
+
+        // Bu ayki toplam süre
+        const monthPrefix = `${calYear}-${pad(calMonth + 1)}-`;
+        let monthSec = 0;
+        let monthDays = 0;
+        Object.entries(byDate).forEach(([dStr, info]) => {
+          if (dStr.startsWith(monthPrefix) && info.totalSec > 0) {
+            monthSec += info.totalSec;
+            monthDays++;
+          }
+        });
+        calMonthPill.textContent = monthSec > 0 ? `Bu ay: ${fmtDuration(monthSec)}` : 'Bu ay: 0 dk';
+        calMonthPill.title = monthDays > 0 ? `${monthDays} gün çalışıldı` : 'Bu ayda kayıt yok';
+
+        // Pazartesi başlangıçlı 6x7 takvim ızgarası
+        const firstOfMonth = new Date(calYear, calMonth, 1);
+        const startOffset = (firstOfMonth.getDay() + 6) % 7;
+        const gridStart = new Date(calYear, calMonth, 1 - startOffset);
+
+        const cells = [];
+        for (let i = 0; i < 42; i++) {
+          const d = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
+          const dStr = dateStrFromParts(d.getFullYear(), d.getMonth(), d.getDate());
+          const isOther = d.getMonth() !== calMonth;
+          const isToday = dStr === today;
+          const isSelected = dStr === calSelectedDate;
+          const dayInfo = byDate[dStr];
+          const sec = dayInfo ? dayInfo.totalSec : 0;
+
+          let lvlClass = '';
+          if (sec >= 3 * 3600) lvlClass = 'has-study lvl-3';
+          else if (sec >= 3600) lvlClass = 'has-study lvl-2';
+          else if (sec > 0) lvlClass = 'has-study';
+
+          const cls = [
+            'cal-day',
+            isOther ? 'is-other-month' : '',
+            lvlClass,
+            isToday ? 'is-today' : '',
+            isSelected ? 'is-selected' : ''
+          ].filter(Boolean).join(' ');
+
+          const durText = sec > 0 ? fmtCalDur(sec) : '';
+          const ariaLabel = `${formatTurkishLongDate(dStr, true)}${sec > 0 ? ', ' + fmtDuration(sec) : ', kayıt yok'}`;
+          cells.push(`
+            <button type="button" class="${cls}" data-cal-date="${dStr}" aria-label="${esc(ariaLabel)}" aria-pressed="${isSelected ? 'true' : 'false'}">
+              <span class="cal-day-num">${d.getDate()}</span>
+              ${durText ? `<span class="cal-day-dur">${esc(durText)}</span>` : ''}
+            </button>
+          `);
+        }
+        calGridEl.innerHTML = cells.join('');
+
+        calGridEl.querySelectorAll('[data-cal-date]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const picked = btn.dataset.calDate;
+            const dt = parseDateStr(picked);
+            calSelectedDate = picked;
+            calYear = dt.getFullYear();
+            calMonth = dt.getMonth();
+            renderStudyCalendar();
+          });
+        });
+
+        // Seçili gün detay alanı
+        const dayInfo = byDate[calSelectedDate];
+        const isTodaySel = calSelectedDate === today;
+        const extraQ = (isTodaySel && state.extraQuestionsToday && state.extraQuestionsToday.date === today)
+          ? (Number(state.extraQuestionsToday.count) || 0)
+          : 0;
+        const dayLogs = dayInfo ? dayInfo.logs : [];
+        const totalSec = dayInfo ? dayInfo.totalSec : 0;
+        const totalQ = (dayInfo ? dayInfo.totalQ : 0) + extraQ;
+
+        const detailHeader = `
+          <div class="cal-detail-head">
+            <span class="cal-detail-title">${esc(formatTurkishLongDate(calSelectedDate, true))}${isTodaySel ? ' · Bugün' : ''}</span>
+            <div class="row" style="gap: 5px;">
+              ${!isTodaySel ? `<button type="button" id="cal-back-today" class="btn btn-ghost btn-xs" style="padding: 2px 7px; font-size: 11px;">Bugün</button>` : ''}
+              ${totalSec > 0 ? `<span class="badge badge-done">${esc(fmtDuration(totalSec))}</span>` : ''}
+            </div>
+          </div>
+        `;
+
+        const bindBackToday = () => {
+          const bt = document.getElementById('cal-back-today');
+          if (bt) {
+            bt.addEventListener('click', () => {
+              const now = new Date();
+              calSelectedDate = todayStr();
+              calYear = now.getFullYear();
+              calMonth = now.getMonth();
+              renderStudyCalendar();
+            });
+          }
+        };
+
+        if (!dayLogs.length && extraQ <= 0) {
+          const latestLog = state.logs.find((l) => l && l.date);
+          const allDaysCount = Object.keys(byDate).length;
+          const allTotalSec = state.logs.reduce((a, l) => a + (Number(l.durationSec) || 0), 0);
+          calDetailEl.innerHTML = `
+            ${detailHeader}
+            <div class="cal-empty">
+              <div>Bu günde kaydedilmiş çalışma yok.</div>
+              ${allDaysCount > 0 ? `<div style="margin-top: 6px; font-size: 11.5px;">Toplam ${allDaysCount} günde <strong>${esc(fmtDuration(allTotalSec))}</strong> çalışıldı.</div>` : ''}
+              ${latestLog && latestLog.date !== calSelectedDate ? `<button type="button" id="cal-jump-latest" class="btn btn-secondary btn-xs" style="margin-top: 8px;">Son çalıştığın güne git (${esc(formatTurkishLongDate(latestLog.date, false))})</button>` : ''}
+            </div>
+          `;
+          bindBackToday();
+          const jumpBtn = document.getElementById('cal-jump-latest');
+          if (jumpBtn && latestLog) {
+            jumpBtn.addEventListener('click', () => {
+              const dt = parseDateStr(latestLog.date);
+              calSelectedDate = latestLog.date;
+              calYear = dt.getFullYear();
+              calMonth = dt.getMonth();
+              renderStudyCalendar();
+            });
+          }
+          requestAnimationFrame(positionStudyCalendar);
+          return;
+        }
+
+        // Ders bazlı kırılım
+        const subjMap = {};
+        dayLogs.forEach((l) => {
+          if (!subjMap[l.subject]) subjMap[l.subject] = { sec: 0, q: 0 };
+          subjMap[l.subject].sec += Number(l.durationSec) || 0;
+          subjMap[l.subject].q += Number(l.questions) || 0;
+        });
+        const subjEntries = Object.entries(subjMap).sort((a, b) => b[1].sec - a[1].sec);
+
+        const modeLabel = (m) => m === 'stopwatch' ? 'Kronometre' : (m === 'manual' ? 'Manuel' : 'Geri Sayım');
+        const logCards = dayLogs.map((l) => {
+          const isAYT = String(l.subject || '').startsWith('AYT');
+          const timeRange = (l.startTime && l.endTime) ? `${l.startTime} - ${l.endTime}` : (l.startTime || '');
+          return `
+            <div class="cal-log-card">
+              <div class="cal-log-top">
+                <div class="row" style="gap: 5px;">
+                  <span class="badge ${isAYT ? 'badge-ayt' : 'badge-tyt'}">${esc(l.subject)}</span>
+                  <span class="badge">${esc(fmtDuration(l.durationSec))}</span>
+                </div>
+                <span style="font-size: 11px; color: var(--muted); font-family: monospace;">${esc(modeLabel(l.mode))}${timeRange ? ` · ${esc(timeRange)}` : ''}</span>
+              </div>
+              <div class="cal-log-reason">${esc(l.reason || `${l.subject} etüdü`)}</div>
+              ${(l.questions > 0 || l.note) ? `
+                <div class="cal-log-meta">
+                  ${l.questions > 0 ? `✏️ ${l.questions} soru` : ''}${l.questions > 0 && l.note ? ' · ' : ''}${l.note ? `📝 ${esc(l.note)}` : ''}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        calDetailEl.innerHTML = `
+          ${detailHeader}
+          <div class="cal-summary-row">
+            <span class="cal-stat-pill">⏱️ ${esc(fmtDuration(totalSec))}</span>
+            <span class="cal-stat-pill">📚 ${dayLogs.length} etüt</span>
+            <span class="cal-stat-pill">✏️ ${totalQ} soru${extraQ > 0 ? ` (+${extraQ} hızlı)` : ''}</span>
+          </div>
+          ${subjEntries.length ? `
+            <div class="cal-subj-chips">
+              ${subjEntries.map(([sub, v]) => `<span class="cal-subj-chip">${esc(sub)} · ${esc(fmtDuration(v.sec))}${v.q > 0 ? ` · ${v.q}s` : ''}</span>`).join('')}
+            </div>
+          ` : ''}
+          <div class="cal-log-list">
+            ${logCards || `<div class="cal-empty">Bu günde sadece hızlı soru girişi (+${extraQ} soru) var.</div>`}
+          </div>
+        `;
+        bindBackToday();
+        requestAnimationFrame(positionStudyCalendar);
+      }
+
+      function openStudyCalendar() {
+        const dt = parseDateStr(calSelectedDate || todayStr());
+        calYear = dt.getFullYear();
+        calMonth = dt.getMonth();
+        isStudyCalOpen = true;
+        studyCalBackdrop.classList.remove('hidden');
+        studyCalFlyout.classList.remove('hidden');
+        if (btnStatsAll) btnStatsAll.setAttribute('aria-expanded', 'true');
+        renderStudyCalendar();
+        positionStudyCalendar();
+      }
+      function closeStudyCalendar() {
+        if (!isStudyCalOpen) return;
+        isStudyCalOpen = false;
+        studyCalBackdrop.classList.add('hidden');
+        studyCalFlyout.classList.add('hidden');
+        if (btnStatsAll) btnStatsAll.setAttribute('aria-expanded', 'false');
+      }
+
+      document.getElementById('cal-close-btn').addEventListener('click', closeStudyCalendar);
+      studyCalBackdrop.addEventListener('click', closeStudyCalendar);
+      calHeadDateBtn.addEventListener('click', () => {
+        const now = new Date();
+        calSelectedDate = todayStr();
+        calYear = now.getFullYear();
+        calMonth = now.getMonth();
+        renderStudyCalendar();
+      });
+      document.getElementById('cal-prev-month').addEventListener('click', () => {
+        calMonth--;
+        if (calMonth < 0) { calMonth = 11; calYear--; }
+        renderStudyCalendar();
+      });
+      document.getElementById('cal-next-month').addEventListener('click', () => {
+        calMonth++;
+        if (calMonth > 11) { calMonth = 0; calYear++; }
+        renderStudyCalendar();
+      });
+
       document.querySelectorAll('.stats-range').forEach((btn) => {
         btn.addEventListener('click', () => {
-          statsRange = btn.dataset.range;
+          const nextRange = btn.dataset.range;
+          const wasAll = statsRange === 'all';
+          statsRange = nextRange;
           document.querySelectorAll('.stats-range').forEach((b) => b.classList.toggle('active', b === btn));
           renderStats();
+          if (nextRange === 'all') {
+            if (wasAll && isStudyCalOpen) {
+              closeStudyCalendar();
+            } else {
+              calSelectedDate = todayStr();
+              openStudyCalendar();
+            }
+          } else {
+            closeStudyCalendar();
+          }
         });
       });
 
@@ -3315,14 +4174,18 @@
         });
         const entries = Object.entries(map).sort((a, b) => b[1].sec - a[1].sec);
         const box = document.getElementById('subject-bars');
-        if (!entries.length) { box.innerHTML = `<div class="empty-state">Bu aralıkta kaydedilmiş etüt yok.</div>`; return; }
-        const maxSec = entries[0][1].sec || 1;
-        box.innerHTML = entries.map(([sub, val]) => `
-          <div class="bar-row">
-            <div class="bar-head"><strong>${esc(sub)}</strong><span style="color: var(--muted);">${fmtDuration(val.sec)}${val.q > 0 ? ` · ${val.q} soru` : ''}</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width: ${Math.max(4, Math.round((val.sec / maxSec) * 100))}%;"></div></div>
-          </div>
-        `).join('');
+        if (!entries.length) {
+          box.innerHTML = `<div class="empty-state">Bu aralıkta kaydedilmiş etüt yok.</div>`;
+        } else {
+          const maxSec = entries[0][1].sec || 1;
+          box.innerHTML = entries.map(([sub, val]) => `
+            <div class="bar-row">
+              <div class="bar-head"><strong>${esc(sub)}</strong><span style="color: var(--muted);">${fmtDuration(val.sec)}${val.q > 0 ? ` · ${val.q} soru` : ''}</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width: ${Math.max(4, Math.round((val.sec / maxSec) * 100))}%;"></div></div>
+            </div>
+          `).join('');
+        }
+        if (isStudyCalOpen) renderStudyCalendar();
       }
 
       const yksDateInput = document.getElementById('yks-date-input');
@@ -3476,11 +4339,12 @@
           lastTallMode = isTall;
           renderMiniSchedule();
         }
+        if (isStudyCalOpen) positionStudyCalendar();
       });
 
       // Service Worker (eski önbellekleri temizleyip en güncel sürümü yükler)
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js?v=36').then((reg) => { reg.update(); }).catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=39').then((reg) => { reg.update(); }).catch(() => {});
       }
 
       // Init
